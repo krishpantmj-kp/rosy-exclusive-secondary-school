@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container hero-animate">
+    <span class="eyebrow" style="color: #FEF6DC;">Enroll at {{ school.school_name }}</span>
+    <h1>Admissions</h1>
+    <p>Begin your child's journey at {{ school.school_name }}. Submit an enquiry below or visit our campus in {{ school.address }}.</p>
+  </div>
+</section>
+
+<!-- Admission Process Steps -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">How to Apply</span>
+      <h2>Admission Process</h2>
+      <p>Simple, transparent steps for new student enrollment.</p>
+    </div>
+    <div class="info-strip">
+      <div class="info-tile reveal stagger-1">
+        <span class="eyebrow">Step 1</span>
+        <h3>Submit Enquiry</h3>
+        <p>Fill out the online admission enquiry form below or visit the school office.</p>
+      </div>
+      <div class="info-tile reveal stagger-2">
+        <span class="eyebrow">Step 2</span>
+        <h3>Campus Visit &amp; Interaction</h3>
+        <p>Meet with our academic team for grade placement and campus orientation.</p>
+      </div>
+      <div class="info-tile reveal stagger-3">
+        <span class="eyebrow">Step 3</span>
+        <h3>Document Verification</h3>
+        <p>Submit previous academic records, birth certificate, and transfer certificate (if applicable).</p>
+      </div>
+      <div class="info-tile reveal stagger-4">
+        <span class="eyebrow">Step 4</span>
+        <h3>Enrollment Confirmation</h3>
+        <p>Complete registration at the administration office during {{ school.office_hours }}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry Form + Office Info -->
+<section class="section">
+  <div class="container split">
+    <div class="reveal-left">
+      <h2>Submit Admission Enquiry</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              <div style="color: var(--crimson); font-size: 0.85rem; margin-top: 0.25rem;">{{ field.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Submit Enquiry</button>
+      </form>
+    </div>
+    <div class="reveal-right" style="display:grid; gap:1.25rem; align-content:start;">
+      <div class="card section-cream">
+        <h3>Admission Office</h3>
+        <p><strong>Address:</strong> {{ school.address }}</p>
+        {% if school.plus_code %}<p><strong>Plus Code:</strong> {{ school.plus_code }}</p>{% endif %}
+        <p><strong>Phone:</strong> <a href="tel:{{ school.phone }}">{{ school.phone }}</a></p>
+        <p><strong>Office Hours:</strong> {{ school.office_hours }}</p>
+      </div>
+      <div class="card">
+        <h3>Helpful Links</h3>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:0.5rem;">
+          <a href="{% url 'academics' %}" class="btn btn-outline">Academic Programs</a>
+          <a href="{% url 'faq' %}" class="btn btn-outline">Admission FAQs</a>
+          <a href="{% url 'downloads' %}" class="btn btn-outline">Downloads</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

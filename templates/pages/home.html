@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- 1. Cinematic Hero -->
+<section class="hero">
+  {% if school.hero_image %}
+    <img src="{{ school.hero_image.url }}" alt="{{ school.school_name }} Campus" class="hero-bg" fetchpriority="high">
+  {% endif %}
+  <div class="hero-overlay"></div>
+  <div class="container hero-content hero-animate">
+    <span class="hero-kicker"><span></span> Admissions for 2083 B.S. are open</span>
+    <h1>{{ school.hero_headline }}</h1>
+    <p>{{ school.hero_subheadline }}</p>
+    <div class="hero-actions">
+      <a href="{% url 'admissions' %}" class="btn btn-primary">Apply for Admission</a>
+      <a href="{% url 'about' %}" class="btn btn-outline">Explore Our School</a>
+    </div>
+  </div>
+</section>
+
+<section class="quick-facts" aria-label="School highlights">
+  <div class="container quick-facts-grid">
+    <a href="{% url 'academics' %}" class="quick-fact">
+      <span class="quick-fact-label">Learning</span>
+      <strong>Pre-primary to +2</strong>
+    </a>
+    <a href="{% url 'achievements' %}" class="quick-fact">
+      <span class="quick-fact-label">Established</span>
+      <strong>{{ school.established_bs }}</strong>
+    </a>
+    <a href="{% url 'contact' %}" class="quick-fact">
+      <span class="quick-fact-label">Location</span>
+      <strong>Krishnapur-04</strong>
+    </a>
+    <a href="{% url 'admissions' %}" class="quick-fact quick-fact-action">
+      <span class="quick-fact-label">Admissions</span>
+      <strong>Start an enquiry</strong>
+    </a>
+  </div>
+</section>
+
+<!-- 2. School Introduction (Asymmetrical Split) -->
+<section class="section">
+  <div class="container split reveal">
+    <div>
+      <span class="eyebrow">Welcome to Rosy Exclusive</span>
+      <h2>A Legacy of Discipline &amp; Academic Excellence</h2>
+      <p style="color: var(--text-muted); font-size: 1.05rem;">{{ school.about_intro }}</p>
+      <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="{% url 'about' %}" class="btn btn-navy">About Us</a>
+        <a href="{% url 'contact' %}" class="btn btn-outline-navy">Visit Campus</a>
+      </div>
+    </div>
+    <div>
+      {% if school.hero_image %}
+        <img src="{{ school.hero_image.url }}" alt="{{ school.school_name }} Building" class="split-img" loading="lazy">
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- 3. Principal's Message (Only when verified & populated in CMS) -->
+{% if school.principal_message %}
+<section class="section section-cream">
+  <div class="container split reveal">
+    <div>
+      {% if school.principal_photo %}
+        <img src="{{ school.principal_photo.url }}" alt="{{ school.principal_name }}" class="split-img" loading="lazy">
+      {% endif %}
+    </div>
+    <div>
+      <span class="eyebrow">Leadership</span>
+      <h2>Message from the {{ school.principal_title }}</h2>
+      <p style="font-size: 1.05rem;">{{ school.principal_message|linebreaksbr }}</p>
+      {% if school.principal_name %}
+        <p style="font-weight: 700; color: var(--navy-dark); margin-top: 1rem;">— {{ school.principal_name }}, {{ school.principal_title }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 4. Academic Programs -->
+{% if programs %}
+<section class="section section-surface">
+  <div class="container reveal">
+    <span class="eyebrow">Curriculum</span>
+    <h2>Academic Programs</h2>
+    <div class="programs-row" style="margin-top: 2rem;">
+      {% for prog in programs %}
+        <article class="card reveal stagger-{{ forloop.counter }}" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="badge">{{ prog.get_level_display }}</span>
+            <h3 style="margin-top: 0.75rem; font-size: 1.08rem;">{{ prog.name }}</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">{{ prog.summary }}</p>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 1.25rem; flex-wrap: wrap;">
+            <a href="{% url 'program_detail' prog.slug %}" style="font-weight: 600; font-size: 0.85rem; white-space: nowrap;">Curriculum &rsaquo;</a>
+            <a href="{% url 'admissions' %}" class="btn btn-navy" style="padding: 0.4rem 0.85rem; font-size: 0.82rem; white-space: nowrap;">Enroll Now</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <div style="margin-top: 2rem;">
+      <a href="{% url 'academics' %}" class="btn btn-outline-navy">View All Programs</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 5. Why Choose Rosy -->
+{% if why_items %}
+<section class="section">
+  <div class="container reveal">
+    <span class="eyebrow">Our Strengths</span>
+    <h2>Why Choose Rosy Exclusive</h2>
+    <div class="why-slider-viewport" style="margin-top: 2rem;">
+      <div class="why-slider-track">
+        {% for item in why_items %}
+          <div class="feature-card why-slide-card">
+            <div class="feature-icon" aria-hidden="true">★</div>
+            <h3>{{ item.title }}</h3>
+            <p style="color: var(--text-muted); margin: 0; font-size: 0.92rem;">{{ item.description }}</p>
+          </div>
+        {% endfor %}
+        {% for item in why_items %}
+          <div class="feature-card why-slide-card" aria-hidden="true">
+            <div class="feature-icon">★</div>
+            <h3>{{ item.title }}</h3>
+            <p style="color: var(--text-muted); margin: 0; font-size: 0.92rem;">{{ item.description }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 6. Verified Statistics & Achievements -->
+{% if stats or achievements %}
+<section class="section section-navy">
+  <div class="container reveal">
+    <span class="eyebrow" style="color: #FEF6DC;">Verified Milestones</span>
+    <h2>Achievements &amp; Recognition</h2>
+    {% if stats %}
+      <div class="grid grid-4" style="margin-top: 2.25rem; text-align: center;">
+        {% for s in stats %}
+          <div class="reveal-scale stagger-{{ forloop.counter }}" style="padding: 1.25rem 0.75rem;">
+            <div style="font-size: 2.1rem; color: #F59E0B; margin-bottom: 0.65rem;" aria-hidden="true">
+              {% if forloop.counter == 1 %}🎓{% elif forloop.counter == 2 %}👩‍🏫{% elif forloop.counter == 3 %}🏅{% else %}⭐{% endif %}
+            </div>
+            <div style="font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; color: #FFFFFF; line-height: 1.1;" data-count-target="{{ s.value }}{{ s.suffix }}">{{ s.value }}{{ s.suffix }}</div>
+            <div style="color: #E2E8F0; font-size: 0.95rem; margin-top: 0.45rem;">{{ s.label }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if achievements %}
+      <div class="grid grid-2" style="margin-top: 2rem;">
+        {% for ach in achievements %}
+          <div style="background: rgba(255,255,255,0.08); padding: 1.5rem; border-radius: 14px;">
+            <span class="badge">{{ ach.year }} • {{ ach.category }}</span>
+            <h3 style="margin-top: 0.75rem;">{{ ach.title }}</h3>
+            <p style="color: #CBD5E1; margin: 0;">{{ ach.description }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- 7. Facilities -->
+{% if facilities %}
+<section class="section section-surface">
+  <div class="container reveal">
+    <span class="eyebrow">Campus Infrastructure</span>
+    <h2>Facilities</h2>
+    <div class="grid grid-3" style="margin-top: 2rem;">
+      {% for fac in facilities %}
+        <article class="card">
+          {% if fac.image %}
+            <img src="{{ fac.image.url }}" alt="{{ fac.name }}" class="card-img" loading="lazy">
+          {% endif %}
+          <h3>{{ fac.name }}</h3>
+          <p style="color: var(--text-muted); margin: 0;">{{ fac.description|truncatewords:24 }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 8. Latest Notices & Upcoming Events -->
+<section class="section">
+  <div class="container grid grid-2 reveal">
+    <div>
+      <span class="eyebrow">Announcements</span>
+      <h2>Latest Notices</h2>
+      <div style="display: grid; gap: 1rem; margin-top: 1.5rem;">
+        {% for notice in notices %}
+          <a href="{% url 'notice_detail' notice.slug %}" class="card" style="display: block;">
+            <span class="badge">{{ notice.get_category_display }}</span>
+            <h3 style="margin-top: 0.6rem;">{{ notice.title }}</h3>
+            <p style="color: var(--text-muted); margin: 0;">{{ notice.summary }}</p>
+          </a>
+        {% empty %}
+          <p style="color: var(--text-muted);">No notices published yet. Check back soon.</p>
+        {% endfor %}
+      </div>
+      <div style="margin-top: 1.5rem;">
+        <a href="{% url 'notices' %}" class="btn btn-outline-navy">All Notices</a>
+      </div>
+    </div>
+
+    <div>
+      <span class="eyebrow">Calendar</span>
+      <h2>Upcoming Events</h2>
+      <div style="display: grid; gap: 1rem; margin-top: 1.5rem;">
+        {% for ev in events %}
+          <div class="card">
+            <span class="badge">{{ ev.start_date|date:"M d, Y" }}</span>
+            <h3 style="margin-top: 0.6rem;">{{ ev.title }}</h3>
+            <p style="color: var(--text-muted); margin: 0;">{{ ev.location }}</p>
+          </div>
+        {% empty %}
+          <p style="color: var(--text-muted);">No upcoming events scheduled at the moment.</p>
+        {% endfor %}
+      </div>
+      <div style="margin-top: 1.5rem;">
+        <a href="{% url 'events' %}" class="btn btn-outline-navy">View Events</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Photo & Video Gallery -->
+{% if albums %}
+<section class="section section-cream">
+  <div class="container reveal">
+    <span class="eyebrow">Campus Life</span>
+    <h2>Photo &amp; Video Gallery</h2>
+    <div class="grid grid-4" style="margin-top: 2rem;">
+      {% for album in albums %}
+        <a href="{% url 'gallery' %}" class="card" style="padding: 1rem;">
+          {% if album.cover_image %}
+            <img src="{{ album.cover_image.url }}" alt="{{ album.title }}" class="card-img" loading="lazy">
+          {% endif %}
+          <h3 style="font-size: 1.05rem; margin: 0;">{{ album.title }}</h3>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 10. Approved Testimonials -->
+{% if testimonials %}
+<section class="section">
+  <div class="container reveal">
+    <span class="eyebrow">Community Voices</span>
+    <h2>Testimonials</h2>
+    <div class="grid grid-2" style="margin-top: 2rem;">
+      {% for t in testimonials %}
+        <blockquote class="card" style="margin: 0;">
+          <p style="font-style: italic;">"{{ t.quote }}"</p>
+          <footer style="font-weight: 700; color: var(--navy-dark);">— {{ t.author_name }}, <span style="font-weight: 400; color: var(--text-muted);">{{ t.author_role }}</span></footer>
+        </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 11. Admissions CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-banner reveal-scale">
+      <div>
+        <h2>Admissions Open at {{ school.school_name }}</h2>
+        <p>Join a disciplined, student-centered learning environment in Krishnapur-04, Kanchanpur. Submit an enquiry or visit our campus office.</p>
+      </div>
+      <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+        <a href="{% url 'admissions' %}" class="btn btn-primary" style="background: #fff; color: #1B3278;">Apply for Admission</a>
+        <a href="{% url 'contact' %}" class="btn btn-outline" style="border-color: #fff; color: #fff;">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

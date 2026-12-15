@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container hero-animate">
+    <span class="eyebrow" style="color: #FEF6DC;">Help &amp; Information</span>
+    <h1>Frequently Asked Questions</h1>
+    <p>Answers to common questions about admissions, academics, and school life at {{ school.school_name }}.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Quick Answers</span>
+      <h2>Common Questions</h2>
+    </div>
+    <div class="faq-list">
+      {% for item in faqs %}
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>{{ item.question }}</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            <p>{{ item.answer }}</p>
+          </div>
+        </div>
+      {% empty %}
+        <div class="card">
+          <h3>FAQs</h3>
+          <p>Frequently asked questions will appear here once published in the school CMS.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="cta-banner reveal-scale">
+      <div>
+        <h2>Still Have Questions?</h2>
+        <p>Contact our school office directly or submit an admission enquiry online.</p>
+      </div>
+      <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+        <a href="{% url 'contact' %}" class="btn btn-primary" style="background:#fff; color:#1B3278;">Contact Us</a>
+        <a href="{% url 'admissions' %}" class="btn btn-outline" style="border-color:#fff; color:#fff;">Admissions</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

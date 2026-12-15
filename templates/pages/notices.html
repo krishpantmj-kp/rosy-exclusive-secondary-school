@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container hero-animate">
+    <span class="eyebrow" style="color: #FEF6DC;">Announcements &amp; Circulars</span>
+    <h1>Notices &amp; Updates</h1>
+    <p>Official school notices, holiday announcements, and academic circulars from {{ school.school_name }}.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Latest Circulars</span>
+      <h2>Published Notices</h2>
+    </div>
+    <div class="grid grid-2">
+      {% for notice in notices %}
+        <article class="card reveal stagger-{{ forloop.counter }}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <span class="eyebrow" style="margin:0;">{{ notice.category|default:"Notice" }}</span>
+            <span style="font-size:0.85rem; color:var(--text-muted);">{{ notice.published_at|date:"M d, Y" }}</span>
+          </div>
+          <h3><a href="{% url 'notice_detail' notice.slug %}">{{ notice.title }}</a></h3>
+          <p>{{ notice.summary|default:notice.content|truncatewords:28 }}</p>
+          <a href="{% url 'notice_detail' notice.slug %}" class="btn btn-outline">Read Full Notice</a>
+        </article>
+      {% empty %}
+        <div class="card">
+          <h3>No Notices Yet</h3>
+          <p>Official notices will appear here as soon as they are published.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="info-strip">
+      <div class="info-tile reveal stagger-1">
+        <h3>📅 Exam Routines</h3>
+        <p>View and download upcoming examination schedules.</p>
+        <a href="{% url 'exam_routines' %}" class="btn btn-outline" style="margin-top:0.5rem;">View Routines</a>
+      </div>
+      <div class="info-tile reveal stagger-2">
+        <h3>📊 Exam Results</h3>
+        <p>Check published term and board examination result notices.</p>
+        <a href="{% url 'exam_results' %}" class="btn btn-outline" style="margin-top:0.5rem;">View Results</a>
+      </div>
+      <div class="info-tile reveal stagger-3">
+        <h3>📥 Downloads</h3>
+        <p>Access academic calendars, forms, and school documents.</p>
+        <a href="{% url 'downloads' %}" class="btn btn-outline" style="margin-top:0.5rem;">View Downloads</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color: #FEF6DC;">Academic Evaluation</span>
+    <h1>Examination Results</h1>
+    <p>Official result publication notices. Private student records are protected and never exposed publicly.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <form method="get" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem;">
+      <input type="search" name="q" value="{{ q }}" placeholder="Search result notice..." class="form-input" style="max-width: 320px;">
+      <input type="text" name="level" value="{{ level }}" placeholder="Academic level..." class="form-input" style="max-width: 240px;">
+      <button type="submit" class="btn btn-navy">Filter</button>
+    </form>
+    <div class="grid grid-2">
+      {% for res in results %}
+        <article class="card">
+          <span class="badge">{{ res.academic_level }} • {{ res.grade_class }} • {{ res.exam_year }}</span>
+          <h3 style="margin-top: 0.75rem;">{{ res.title }}</h3>
+          {% if res.summary %}<p style="color: var(--text-muted);">{{ res.summary }}</p>{% endif %}
+          {% if res.file %}
+            <a href="{{ res.file.url }}" class="btn btn-navy" download>Download Result Notice</a>
+          {% endif %}
+        </article>
+      {% empty %}
+        <p>No examination result notices published yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

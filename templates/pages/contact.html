@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container hero-animate">
+    <span class="eyebrow" style="color: #FEF6DC;">Get in Touch</span>
+    <h1>Contact Us</h1>
+    <p>We welcome parents, guardians, and visitors to our campus in {{ school.address }}.</p>
+  </div>
+</section>
+
+<!-- Quick Contact Tiles -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="info-strip">
+      <div class="info-tile reveal stagger-1">
+        <h3>📍 Address</h3>
+        <p>{{ school.address }}</p>
+      </div>
+      <div class="info-tile reveal stagger-2">
+        <h3>📞 Phone</h3>
+        <p><a href="tel:{{ school.phone }}">{{ school.phone }}</a></p>
+      </div>
+      <div class="info-tile reveal stagger-3">
+        <h3>🕒 Office Hours</h3>
+        <p>{{ school.office_hours }}</p>
+      </div>
+      {% if school.email %}
+      <div class="info-tile reveal stagger-4">
+        <h3>✉️ Email</h3>
+        <p><a href="mailto:{{ school.email }}">{{ school.email }}</a></p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form + Office Card -->
+<section class="section">
+  <div class="container split">
+    <div class="reveal-left">
+      <h2>Send a Message</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              <div style="color: var(--crimson); font-size: 0.85rem; margin-top: 0.25rem;">{{ field.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+    <div class="card section-cream reveal-right" style="align-content:start;">
+      <h3>School Office</h3>
+      <p><strong>Address:</strong> {{ school.address }}</p>
+      {% if school.plus_code %}<p><strong>Plus Code:</strong> {{ school.plus_code }}</p>{% endif %}
+      <p><strong>Phone:</strong> <a href="tel:{{ school.phone }}">{{ school.phone }}</a></p>
+      <p><strong>Office Hours:</strong> {{ school.office_hours }}</p>
+      {% if school.email %}<p><strong>Email:</strong> {{ school.email }}</p>{% endif %}
+      <div style="margin-top:1.25rem; display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <a href="{% url 'admissions' %}" class="btn btn-primary">Admissions Enquiry</a>
+        <a href="{% url 'faq' %}" class="btn btn-outline">View FAQs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Google Map -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Location Map</span>
+      <h2>Find {{ school.school_name }}</h2>
+      <p>{{ school.address }}</p>
+    </div>
+    <div class="card reveal-scale" style="padding: 0.75rem; overflow: hidden;">
+      <iframe
+        title="{{ school.school_name }} Location Map"
+        src="https://maps.google.com/maps?q=Rosy%20Exclusive%20Secondary%20School%20Krishnapur%20Kanchanpur&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        width="100%"
+        height="380"
+        style="border:0; border-radius: 10px; display: block;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+{% endblock %}

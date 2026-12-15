@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color: #FEF6DC;">Examinations</span>
+    <h1>Examination Routines</h1>
+    <p>Official examination schedules and routines published by {{ school.school_name }}.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <form method="get" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem;">
+      <input type="search" name="q" value="{{ q }}" placeholder="Search routine by title..." class="form-input" style="max-width: 320px;">
+      <input type="text" name="level" value="{{ level }}" placeholder="Academic level (e.g. Secondary)" class="form-input" style="max-width: 240px;">
+      <button type="submit" class="btn btn-navy">Filter</button>
+    </form>
+    <div class="grid grid-2">
+      {% for r in routines %}
+        <article class="card">
+          <span class="badge">{{ r.academic_level }} • {{ r.grade_class }} • {{ r.exam_year }}</span>
+          <h3 style="margin-top: 0.75rem;">{{ r.title }}</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Published: {{ r.published_at|date:"M d, Y" }}</p>
+          <a href="{{ r.file.url }}" class="btn btn-primary" download>Download Routine</a>
+        </article>
+      {% empty %}
+        <p>No examination routines published yet. Check back closer to exam dates.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

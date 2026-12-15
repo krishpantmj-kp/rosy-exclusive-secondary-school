@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container hero-animate">
+    <span class="eyebrow" style="color: #FEF6DC;">Excellence &amp; Recognition</span>
+    <h1>School Achievements</h1>
+    <p>Academic milestones, awards, and student accomplishments at {{ school.school_name }}.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Our Pride</span>
+      <h2>Achievements &amp; Milestones</h2>
+    </div>
+    <div class="grid grid-3">
+      {% for item in achievements %}
+        <article class="card reveal stagger-{{ forloop.counter }}">
+          {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.title }}" style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:1rem;" loading="lazy">
+          {% endif %}
+          {% if item.year %}<span class="eyebrow">{{ item.year }}</span>{% endif %}
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </article>
+      {% empty %}
+        <div class="card">
+          <h3>Achievements</h3>
+          <p>School achievements and student awards will be displayed here once published.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="cta-banner reveal-scale">
+      <div>
+        <h2>Be Part of Our Next Chapter</h2>
+        <p>Explore our academic programs or apply for admission at {{ school.school_name }}.</p>
+      </div>
+      <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+        <a href="{% url 'admissions' %}" class="btn btn-primary" style="background:#fff; color:#1B3278;">Admissions</a>
+        <a href="{% url 'academics' %}" class="btn btn-outline" style="border-color:#fff; color:#fff;">Academics</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

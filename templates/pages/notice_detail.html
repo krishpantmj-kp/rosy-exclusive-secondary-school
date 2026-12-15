@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="badge">{{ notice.get_category_display }} • {{ notice.published_at|date:"M d, Y" }}</span>
+    <h1 style="margin-top: 0.75rem;">{{ notice.title }}</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container" style="max-width: 820px;">
+    <div class="card">
+      <p style="font-size: 1.08rem;">{{ notice.body|linebreaksbr }}</p>
+      {% if notice.attachment %}
+        <div style="margin-top: 1.5rem;">
+          <a href="{{ notice.attachment.url }}" class="btn btn-navy" download>Download Attachment</a>
+        </div>
+      {% endif %}
+    </div>
+    <div style="margin-top: 1.5rem;">
+      <a href="{% url 'notices' %}" class="btn btn-outline-navy">&larr; Back to All Notices</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>Careers at {{ school.short_name }}</h1>
+    <p>Join our team of dedicated educators and staff in Krishnapur-04, Kanchanpur.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2>Current Vacancies</h2>
+      <div style="display: grid; gap: 1.25rem; margin-top: 1.25rem;">
+        {% for job in openings %}
+          <article class="card">
+            <span class="badge">{{ job.department }} • {{ job.employment_type }}</span>
+            <h3 style="margin-top: 0.75rem;">{{ job.title }}</h3>
+            <p>{{ job.description }}</p>
+            {% if job.deadline %}<p style="font-size: 0.88rem; color: var(--crimson);"><strong>Deadline:</strong> {{ job.deadline }}</p>{% endif %}
+          </article>
+        {% empty %}
+          <p>There are currently no open positions. You may still submit a general application with your CV.</p>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card section-cream">
+      <h2>Apply Online</h2>
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              <div style="color: var(--crimson); font-size: 0.85rem; margin-top: 0.25rem;">{{ field.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Submit Application</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

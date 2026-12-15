@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container hero-animate">
+    <span class="eyebrow" style="color: #FEF6DC;">Curriculum &amp; Learning</span>
+    <h1>Academic Programs</h1>
+    <p>Structured, student-focused education from foundational grades through secondary level at {{ school.school_name }}.</p>
+  </div>
+</section>
+
+<!-- Programs Grid -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Programs Offered</span>
+      <h2>Our Academic Levels</h2>
+      <p>Explore the grade levels and streams available at {{ school.school_name }}.</p>
+    </div>
+    <div class="why-slider-viewport">
+      <div class="why-slider-track">
+        {% for program in programs %}
+          <article class="card why-slide-card" style="text-align: left; align-items: flex-start; justify-content: space-between;">
+            <div>
+              {% if program.image %}
+                <img src="{{ program.image.url }}" alt="{{ program.name }}" style="width:100%; height:150px; object-fit:cover; border-radius:10px; margin-bottom:0.85rem;" loading="lazy">
+              {% endif %}
+              <div class="feature-icon mv-icon" style="margin-bottom: 0.75rem;" aria-hidden="true">
+                {% if program.level == 'pre_primary' %}🌱{% elif program.level == 'primary' %}📚{% elif program.level == 'lower_secondary' %}🔬{% elif program.level == 'secondary' %}🎓{% else %}🏛️{% endif %}
+              </div>
+              <h3>{{ program.name }}</h3>
+              <p style="font-size:0.9rem; color:var(--text-muted);">{{ program.summary|truncatewords:22 }}</p>
+            </div>
+            <a href="{% url 'program_detail' program.slug %}" class="btn btn-outline" style="margin-top:0.75rem;">View Program Details</a>
+          </article>
+        {% empty %}
+          <div class="card">
+            <h3>Academic Programs</h3>
+            <p>Program details are being updated. Please contact the school office for current grade offerings.</p>
+          </div>
+        {% endfor %}
+        {% for program in programs %}
+          <article class="card why-slide-card" aria-hidden="true" style="text-align: left; align-items: flex-start; justify-content: space-between;">
+            <div>
+              {% if program.image %}
+                <img src="{{ program.image.url }}" alt="{{ program.name }}" style="width:100%; height:150px; object-fit:cover; border-radius:10px; margin-bottom:0.85rem;" loading="lazy">
+              {% endif %}
+              <div class="feature-icon mv-icon" style="margin-bottom: 0.75rem;" aria-hidden="true">
+                {% if program.level == 'pre_primary' %}🌱{% elif program.level == 'primary' %}📚{% elif program.level == 'lower_secondary' %}🔬{% elif program.level == 'secondary' %}🎓{% else %}🏛️{% endif %}
+              </div>
+              <h3>{{ program.name }}</h3>
+              <p style="font-size:0.9rem; color:var(--text-muted);">{{ program.summary|truncatewords:22 }}</p>
+            </div>
+            <a href="{% url 'program_detail' program.slug %}" class="btn btn-outline" style="margin-top:0.75rem;" tabindex="-1">View Program Details</a>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Exam Routines Preview -->
+{% if routines %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Examinations</span>
+      <h2>Recent Exam Routines</h2>
+      <p>Stay updated with upcoming assessment schedules.</p>
+    </div>
+    <div class="grid grid-3">
+      {% for r in routines %}
+        <div class="card reveal stagger-{{ forloop.counter }}">
+          <h3>{{ r.title }}</h3>
+          {% if r.exam_date %}<p style="font-size:0.9rem; color:var(--text-muted);">Date: {{ r.exam_date }}</p>{% endif %}
+          {% if r.file %}
+            <a href="{{ r.file.url }}" class="btn btn-outline" target="_blank" rel="noopener">Download Routine</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="{% url 'exam_routines' %}" class="btn btn-primary">All Exam Routines</a>
+      <a href="{% url 'exam_results' %}" class="btn btn-outline" style="margin-left:0.5rem;">Exam Results</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Academic FAQs -->
+{% if faqs %}
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Common Questions</span>
+      <h2>Academic FAQs</h2>
+    </div>
+    <div class="faq-list">
+      {% for f in faqs %}
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>{{ f.question }}</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            <p>{{ f.answer }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Admissions CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-banner reveal-scale">
+      <div>
+        <h2>Ready to Enroll?</h2>
+        <p>Submit an online admission enquiry or visit our campus office for guidance on grade placement.</p>
+      </div>
+      <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+        <a href="{% url 'admissions' %}" class="btn btn-primary" style="background:#fff; color:#1B3278;">Admissions</a>
+        <a href="{% url 'downloads' %}" class="btn btn-outline" style="border-color:#fff; color:#fff;">Downloads</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

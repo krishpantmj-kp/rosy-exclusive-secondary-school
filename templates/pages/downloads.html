@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container hero-animate">
+    <span class="eyebrow" style="color: #FEF6DC;">Resources &amp; Forms</span>
+    <h1>Downloads</h1>
+    <p>Official school documents, academic calendars, forms, and circulars from {{ school.school_name }}.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Documents</span>
+      <h2>Available Downloads</h2>
+    </div>
+    <div class="grid grid-3">
+      {% for doc in documents %}
+        <article class="card reveal stagger-{{ forloop.counter }}">
+          {% if doc.category %}<span class="eyebrow">{{ doc.category }}</span>{% endif %}
+          <h3>{{ doc.title }}</h3>
+          {% if doc.description %}<p>{{ doc.description }}</p>{% endif %}
+          {% if doc.file %}
+            <a href="{{ doc.file.url }}" class="btn btn-primary" target="_blank" rel="noopener">Download File</a>
+          {% endif %}
+        </article>
+      {% empty %}
+        <div class="card">
+          <h3>No Documents Yet</h3>
+          <p>Downloadable forms and documents will appear here once uploaded in the school CMS.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="info-strip">
+      <div class="info-tile reveal stagger-1">
+        <h3>📅 Exam Routines</h3>
+        <p>Check upcoming examination schedules and timetables.</p>
+        <a href="{% url 'exam_routines' %}" class="btn btn-outline" style="margin-top:0.5rem;">View Routines</a>
+      </div>
+      <div class="info-tile reveal stagger-2">
+        <h3>📢 Latest Notices</h3>
+        <p>Read recent school announcements and circulars.</p>
+        <a href="{% url 'notices' %}" class="btn btn-outline" style="margin-top:0.5rem;">View Notices</a>
+      </div>
+      <div class="info-tile reveal stagger-3">
+        <h3>📝 Admissions</h3>
+        <p>Submit an online admission enquiry for your child.</p>
+        <a href="{% url 'admissions' %}" class="btn btn-outline" style="margin-top:0.5rem;">Apply Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

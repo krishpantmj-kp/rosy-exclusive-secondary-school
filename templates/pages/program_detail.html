@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="badge">{{ program.get_level_display }}</span>
+    <h1 style="margin-top: 0.75rem;">{{ program.name }}</h1>
+    <p>{{ program.summary }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2>Program Overview</h2>
+      <p>{{ program.description|linebreaksbr }}</p>
+      {% if program.curriculum_highlights %}
+        <h3 style="margin-top: 1.5rem;">Curriculum Highlights</h3>
+        <p>{{ program.curriculum_highlights|linebreaksbr }}</p>
+      {% endif %}
+      {% if program.eligibility %}
+        <p style="margin-top: 1rem;"><strong>Eligibility:</strong> {{ program.eligibility }}</p>
+      {% endif %}
+      <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="{% url 'admissions' %}" class="btn btn-primary">Apply for Admission</a>
+        <a href="{% url 'academics' %}" class="btn btn-outline-navy">&larr; All Programs</a>
+      </div>
+    </div>
+    <div class="card section-cream">
+      <h3>Other Academic Programs</h3>
+      <ul style="list-style: none; padding: 0; display: grid; gap: 0.75rem;">
+        {% for op in other_programs %}
+          <li><a href="{% url 'program_detail' op.slug %}" style="font-weight: 600;">{{ op.name }} &rarr;</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}
