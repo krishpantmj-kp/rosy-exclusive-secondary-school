@@ -1,20 +1,53 @@
+document.documentElement.classList.add("js");
+
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Mobile Navigation Toggle
   const toggle = document.getElementById("navToggle");
   const navLinks = document.getElementById("navLinks");
   if (toggle && navLinks) {
+    const backdrop = document.getElementById("navBackdrop");
+    const closeNav = () => {
+      navLinks.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "☰";
+      if (backdrop) {
+        backdrop.classList.remove("visible");
+        backdrop.setAttribute("aria-hidden", "true");
+      }
+      navLinks.querySelectorAll(".nav-dropdown").forEach((dropdown) => {
+        dropdown.classList.remove("open");
+        dropdown.querySelector(".nav-dropdown-trigger")?.setAttribute("aria-expanded", "false");
+      });
+    };
+
     toggle.addEventListener("click", () => {
       const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      navLinks.classList.toggle("open");
-      toggle.textContent = expanded ? "☰" : "×";
+      if (expanded) {
+        closeNav();
+      } else {
+        toggle.setAttribute("aria-expanded", "true");
+        navLinks.classList.add("open");
+        toggle.textContent = "×";
+        if (backdrop) {
+          backdrop.classList.add("visible");
+          backdrop.setAttribute("aria-hidden", "false");
+        }
+      }
     });
+    if (backdrop) backdrop.addEventListener("click", closeNav);
     navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.textContent = "☰";
-      });
+      link.addEventListener("click", closeNav);
+    });
+    document.addEventListener("click", (event) => {
+      if (navLinks.classList.contains("open") && !navLinks.contains(event.target) && !toggle.contains(event.target)) {
+        closeNav();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navLinks.classList.contains("open")) {
+        closeNav();
+        toggle.focus();
+      }
     });
   }
 
@@ -49,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 3. PWA Service Worker Registration
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch((err) => {
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch((err) => {
       console.warn("SW registration failed:", err);
     });
   }
@@ -261,40 +294,230 @@ document.addEventListener("DOMContentLoaded", () => {
       const isOpen = item.classList.contains("open");
       item.classList.toggle("open", !isOpen);
       btn.setAttribute("aria-expanded", String(!isOpen));
+      const answer = document.getElementById(btn.getAttribute("aria-controls"));
+      if (answer) answer.setAttribute("aria-hidden", String(isOpen));
+      const icon = btn.querySelector(".faq-icon");
+      if (icon) icon.textContent = isOpen ? "+" : "−";
     });
+  });
+
+  document.querySelectorAll("[data-auto-slider]").forEach((carousel) => {
+    const track = carousel.querySelector(".auto-carousel-track");
+    const slides = [...carousel.querySelectorAll("[data-slider-slide]")];
+    const dots = [...carousel.querySelectorAll("[data-slider-go]")];
+    const controls = carousel.querySelector("[data-slider-controls]");
+    const pauseButton = carousel.querySelector("[data-slider-pause]");
+    const uninterrupted = carousel.hasAttribute("data-slider-uninterrupted");
+    if (!track || !slides.length) return;
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reducedMotion = motionPreference.matches;
+    let isVisible = false;
+    let activeIndex = 0;
+    let rotationTimer = null;
+    let rotationPaused = false;
+    let wrappingForward = false;
+    const wrapSlide = slides.length > 1 ? slides[0].cloneNode(true) : null;
+
+    if (wrapSlide) {
+      wrapSlide.removeAttribute("id");
+      wrapSlide.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+      wrapSlide.setAttribute("data-slider-clone", "");
+      wrapSlide.setAttribute("aria-hidden", "true");
+      wrapSlide.setAttribute("inert", "");
+      track.append(wrapSlide);
+    }
+
+    const updateSlideAccessibility = (cloneIsActive = false) => {
+      slides.forEach((slide, slideIndex) => {
+        const inactive = cloneIsActive || slideIndex !== activeIndex;
+        slide.setAttribute("aria-hidden", String(inactive));
+        slide.toggleAttribute("inert", inactive);
+      });
+      if (wrapSlide) {
+        wrapSlide.setAttribute("aria-hidden", String(!cloneIsActive));
+        wrapSlide.toggleAttribute("inert", !cloneIsActive);
+      }
+      dots.forEach((dot, dotIndex) => {
+        dot.setAttribute("aria-pressed", String(dotIndex === activeIndex));
+      });
+    };
+
+    const finishForwardWrap = () => {
+      if (!wrappingForward) return;
+      track.style.transition = "none";
+      track.style.transform = "translateX(0%)";
+      wrappingForward = false;
+      updateSlideAccessibility();
+      void track.offsetWidth;
+      track.style.removeProperty("transition");
+    };
+
+    const showSlide = (index) => {
+      activeIndex = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${activeIndex * 100}%)`;
+      updateSlideAccessibility();
+    };
+
+    const advanceSlide = () => {
+      if (activeIndex === slides.length - 1 && wrapSlide && !reducedMotion) {
+        activeIndex = 0;
+        wrappingForward = true;
+        track.style.transform = `translateX(-${slides.length * 100}%)`;
+        updateSlideAccessibility(true);
+        return;
+      }
+      showSlide(activeIndex + 1);
+    };
+
+    const stopRotation = () => {
+      window.clearInterval(rotationTimer);
+      rotationTimer = null;
+    };
+
+    const startRotation = () => {
+      if (
+        reducedMotion ||
+        rotationPaused ||
+        rotationTimer ||
+        slides.length < 2 ||
+        document.hidden ||
+        !isVisible ||
+        (!uninterrupted && (carousel.matches(":hover") || carousel.contains(document.activeElement)))
+      ) return;
+      rotationTimer = window.setInterval(advanceSlide, Number(carousel.dataset.sliderInterval) || 5500);
+    };
+
+    const moveTo = (index) => {
+      finishForwardWrap();
+      showSlide(index);
+      stopRotation();
+      startRotation();
+    };
+
+    showSlide(activeIndex);
+    track.addEventListener("transitionend", (event) => {
+      if (event.target === track && event.propertyName === "transform") {
+        finishForwardWrap();
+      }
+    });
+    if (controls && slides.length < 2) controls.hidden = true;
+    carousel.querySelector("[data-slider-previous]")?.addEventListener("click", () => moveTo(activeIndex - 1));
+    carousel.querySelector("[data-slider-next]")?.addEventListener("click", () => {
+      finishForwardWrap();
+      advanceSlide();
+      stopRotation();
+      startRotation();
+    });
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => moveTo(Number(dot.dataset.sliderGo)));
+    });
+
+    if (pauseButton) {
+      pauseButton.hidden = reducedMotion;
+      pauseButton.addEventListener("click", () => {
+        rotationPaused = !rotationPaused;
+        pauseButton.setAttribute("aria-pressed", String(rotationPaused));
+        pauseButton.setAttribute("aria-label", rotationPaused ? "Resume automatic rotation" : "Pause automatic rotation");
+        pauseButton.textContent = rotationPaused ? "Play" : "Pause";
+        if (rotationPaused) stopRotation();
+        else startRotation();
+      });
+    }
+
+    if (!uninterrupted) {
+      carousel.addEventListener("pointerenter", stopRotation);
+      carousel.addEventListener("pointerleave", startRotation);
+      carousel.addEventListener("focusin", stopRotation);
+      carousel.addEventListener("focusout", (event) => {
+        if (!carousel.contains(event.relatedTarget) && !carousel.matches(":hover")) {
+          startRotation();
+        }
+      });
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopRotation();
+      else startRotation();
+    });
+    motionPreference.addEventListener("change", (event) => {
+      reducedMotion = event.matches;
+      if (pauseButton) pauseButton.hidden = reducedMotion;
+      if (reducedMotion) stopRotation();
+      else startRotation();
+    });
+    if ("IntersectionObserver" in window) {
+      const visibilityObserver = new IntersectionObserver((entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting);
+        if (isVisible) startRotation();
+        else stopRotation();
+      }, { threshold: 0.25 });
+      visibilityObserver.observe(carousel);
+    } else {
+      isVisible = true;
+    }
+    startRotation();
   });
 });
 
-// PWA Install Button (Android, Desktop Chrome/Edge, and iOS Safari)
+// PWA installation (native prompt where available, platform guidance otherwise)
 (function () {
   let deferredPrompt = null;
   const installBtn = document.getElementById("installAppBtn");
   if (!installBtn) return;
 
-  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-  if (isStandalone) {
-    installBtn.style.display = "none";
-    return;
-  }
+  const installItem = installBtn.closest(".nav-install-item");
+  const helpDialog = document.getElementById("installHelpDialog");
+  const helpText = document.getElementById("installHelpText");
+  const closeHelp = document.getElementById("closeInstallHelp");
+  const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const isAppleTouchDevice = () =>
+    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const setInstallVisibility = (installed) => {
+    if (installItem) installItem.hidden = installed;
+    else installBtn.hidden = installed;
+  };
+  const showInstallHelp = (message) => {
+    if (!helpDialog || !helpText || typeof helpDialog.showModal !== "function") {
+      window.alert(message);
+      return;
+    }
+    helpText.textContent = message;
+    if (!helpDialog.open) helpDialog.showModal();
+  };
+
+  setInstallVisibility(isStandalone());
+  closeHelp?.addEventListener("click", () => helpDialog?.close());
+  helpDialog?.addEventListener("close", () => installBtn.focus());
 
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    installBtn.style.display = "inline-flex";
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    setInstallVisibility(true);
   });
 
   installBtn.addEventListener("click", async () => {
     if (deferredPrompt) {
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
+      const promptEvent = deferredPrompt;
       deferredPrompt = null;
+      try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice.outcome === "accepted") setInstallVisibility(true);
+      } catch (error) {
+        console.error("The PWA installation prompt could not be opened:", error);
+        showInstallHelp("Your browser could not open the installation prompt. Try the browser menu and choose Install app or Add to Home Screen.");
+      }
       return;
     }
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-    if (isIOS) {
-      alert("To install on iPhone/iPad: tap the Share button in Safari, then choose 'Add to Home Screen'.");
+    if (isAppleTouchDevice()) {
+      showInstallHelp("iPhone and iPad do not let websites open the install sheet directly. In Safari, tap Share, choose Add to Home Screen, then tap Add.");
     } else {
-      alert("To install this app: open your browser menu and select 'Install App' or 'Add to Home Screen'.");
+      showInstallHelp("Open your browser menu and choose Install app or Add to Home Screen. Installation requires this site to be served securely over HTTPS.");
     }
   });
 })();

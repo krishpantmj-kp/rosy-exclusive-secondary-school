@@ -3,40 +3,72 @@
 
 {% block content %}
 <!-- 1. Cinematic Hero -->
-<section class="hero">
-  {% if school.hero_image %}
-    <img src="{{ school.hero_image.url }}" alt="{{ school.school_name }} Campus" class="hero-bg" fetchpriority="high">
-  {% endif %}
-  <div class="hero-overlay"></div>
-  <div class="container hero-content hero-animate">
-    <span class="hero-kicker"><span></span> Admissions for 2083 B.S. are open</span>
-    <h1>{{ school.hero_headline }}</h1>
-    <p>{{ school.hero_subheadline }}</p>
-    <div class="hero-actions">
-      <a href="{% url 'admissions' %}" class="btn btn-primary">Apply for Admission</a>
-      <a href="{% url 'about' %}" class="btn btn-outline">Explore Our School</a>
-    </div>
-  </div>
-</section>
+<section class="hero hero-cinematic">
+  <img src="{% static 'images/hero-school-bg.jpg' %}" alt="{{ school.school_name }} Campus" class="hero-bg" fetchpriority="high">
+  <div class="hero-overlay hero-gradient-animated"></div>
 
-<section class="quick-facts" aria-label="School highlights">
-  <div class="container quick-facts-grid">
-    <a href="{% url 'academics' %}" class="quick-fact">
-      <span class="quick-fact-label">Learning</span>
-      <strong>Pre-primary to +2</strong>
-    </a>
-    <a href="{% url 'achievements' %}" class="quick-fact">
-      <span class="quick-fact-label">Established</span>
-      <strong>{{ school.established_bs }}</strong>
-    </a>
-    <a href="{% url 'contact' %}" class="quick-fact">
-      <span class="quick-fact-label">Location</span>
-      <strong>Krishnapur-04</strong>
-    </a>
-    <a href="{% url 'admissions' %}" class="quick-fact quick-fact-action">
-      <span class="quick-fact-label">Admissions</span>
-      <strong>Start an enquiry</strong>
-    </a>
+  <!-- Flowing Light Trail & Floating Academic Elements -->
+  <svg class="hero-light-trail" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,260 C320,180 580,300 960,190 C1180,125 1320,150 1440,95" fill="none" stroke="url(#heroTrailGrad)" stroke-width="2.5" />
+    <defs>
+      <linearGradient id="heroTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="rgba(99,102,241,0)" />
+        <stop offset="50%" stop-color="rgba(167,139,250,0.85)" />
+        <stop offset="100%" stop-color="rgba(56,189,248,0)" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="container hero-content">
+    <div class="hero-badge-glass hero-animate">
+      <span aria-hidden="true">🎓</span>
+      <span>ADMISSIONS FOR 2083 B.S. ARE OPEN</span>
+    </div>
+
+    <h1 class="hero-title-modern hero-animate">
+      Shaping Bright <span class="hero-gradient-text">Futures</span> in Krishnapur
+    </h1>
+    <div class="hero-since hero-animate-delay">Since {{ school.established_bs }}</div>
+    <p class="hero-animate-delay">{{ school.hero_subheadline }}</p>
+
+    <div class="hero-actions hero-animate-delay">
+      <a href="{% url 'admissions' %}" class="btn btn-hero-glow">Apply for Admission &rarr;</a>
+      <a href="{% url 'about' %}" class="btn btn-hero-ghost">▶ Explore Our School</a>
+    </div>
+
+    <!-- Glassmorphism Floating Statistics Panel -->
+    <div class="hero-stats-glass hero-stats-slider hero-animate-delay">
+      <div class="hero-stats-track">
+        <div class="hero-stat-item">
+          <span class="hero-stat-icon" aria-hidden="true">👥</span>
+          <div>
+            <strong data-count-target="580+">580+</strong>
+            <span>Happy Students</span>
+          </div>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-icon" aria-hidden="true">🏆</span>
+          <div>
+            <strong>Proven</strong>
+            <span>Academic Excellence</span>
+          </div>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-icon" aria-hidden="true">🏛️</span>
+          <div>
+            <strong>Experienced</strong>
+            <span>Faculty</span>
+          </div>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-icon" aria-hidden="true">⭐</span>
+          <div>
+            <strong>A Brighter</strong>
+            <span>Tomorrow</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -87,6 +119,7 @@
   <div class="container reveal">
     <span class="eyebrow">Curriculum</span>
     <h2>Academic Programs</h2>
+    <p class="section-intro">Explore Rosy's learning journey, from foundational years through higher secondary study.</p>
     <div class="programs-row" style="margin-top: 2rem;">
       {% for prog in programs %}
         <article class="card reveal stagger-{{ forloop.counter }}" style="display: flex; flex-direction: column; justify-content: space-between;">
@@ -109,28 +142,65 @@
 </section>
 {% endif %}
 
+<!-- Student and Staff Details -->
+<section class="section section-cream">
+  <div class="container reveal school-community-section" aria-labelledby="communityTitle">
+    <div class="section-header">
+      <span class="eyebrow">Our School Community</span>
+      <h2 id="communityTitle">Student &amp; Staff Details</h2>
+      <p>Meet the people and learning community that make Rosy a welcoming place to grow.</p>
+    </div>
+    <div class="community-metrics-grid">
+      {% for metric in community_metrics %}
+        <article class="community-metric-card reveal-scale stagger-{{ forloop.counter }}">
+          <span class="community-metric-index" aria-hidden="true">0{{ forloop.counter }}</span>
+          <strong>{{ metric.value }}</strong>
+          <span>{{ metric.label }}</span>
+        </article>
+      {% endfor %}
+    </div>
+    <div class="community-distributions-grid">
+      {% for distribution in community_distributions %}
+        <article class="community-distribution-card reveal-scale {% if forloop.first %}stagger-5{% else %}stagger-6{% endif %}">
+          <h3>{{ distribution.title }}</h3>
+          <div class="community-distribution-labels">
+            <p>
+              <span>{{ distribution.first_label }}</span>
+              <strong>{{ distribution.first_value }}{% if distribution.first_percent %} ({{ distribution.first_percent }}){% endif %}</strong>
+            </p>
+            <p>
+              <span>{{ distribution.second_label }}</span>
+              <strong>{{ distribution.second_value }}{% if distribution.second_percent %} ({{ distribution.second_percent }}){% endif %}</strong>
+            </p>
+          </div>
+          <div class="community-distribution-bar" aria-hidden="true">
+            <span class="community-bar-first" style="--distribution-width: {{ distribution.first_width }}"></span>
+            <span class="community-bar-second" style="--distribution-width: {{ distribution.second_width }}"></span>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 <!-- 5. Why Choose Rosy -->
 {% if why_items %}
 <section class="section">
   <div class="container reveal">
     <span class="eyebrow">Our Strengths</span>
     <h2>Why Choose Rosy Exclusive</h2>
-    <div class="why-slider-viewport" style="margin-top: 2rem;">
-      <div class="why-slider-track">
-        {% for item in why_items %}
-          <div class="feature-card why-slide-card">
-            <div class="feature-icon" aria-hidden="true">★</div>
-            <h3>{{ item.title }}</h3>
-            <p style="color: var(--text-muted); margin: 0; font-size: 0.92rem;">{{ item.description }}</p>
-          </div>
-        {% endfor %}
-        {% for item in why_items %}
-          <div class="feature-card why-slide-card" aria-hidden="true">
-            <div class="feature-icon">★</div>
-            <h3>{{ item.title }}</h3>
-            <p style="color: var(--text-muted); margin: 0; font-size: 0.92rem;">{{ item.description }}</p>
-          </div>
-        {% endfor %}
+    <p class="section-intro">Strong teaching, supportive mentorship, and opportunities to grow beyond the classroom.</p>
+    <div class="auto-carousel why-carousel" data-auto-slider data-slider-uninterrupted role="region" aria-label="Why choose Rosy" aria-roledescription="carousel">
+      <div class="auto-carousel-viewport">
+        <div class="auto-carousel-track">
+          {% for item in why_items %}
+            <article class="feature-card why-slide-card auto-carousel-slide" data-slider-slide role="group" aria-roledescription="slide" aria-label="{{ item.title }}">
+              <div class="feature-icon" aria-hidden="true">★</div>
+              <h3>{{ item.title }}</h3>
+              <p style="color: var(--text-muted); margin: 0; font-size: 0.92rem;">{{ item.description }}</p>
+            </article>
+          {% endfor %}
+        </div>
       </div>
     </div>
   </div>
@@ -138,11 +208,11 @@
 {% endif %}
 
 <!-- 6. Verified Statistics & Achievements -->
-{% if stats or achievements %}
 <section class="section section-navy">
   <div class="container reveal">
-    <span class="eyebrow" style="color: #FEF6DC;">Verified Milestones</span>
-    <h2>Achievements &amp; Recognition</h2>
+    <span class="eyebrow" style="color: #FEF6DC;">Our Journey</span>
+    <h2>Milestones &amp; Achievements</h2>
+    <p class="section-intro">Celebrating Rosy's roots and the growth of our school community.</p>
     {% if stats %}
       <div class="grid grid-4" style="margin-top: 2.25rem; text-align: center;">
         {% for s in stats %}
@@ -167,9 +237,15 @@
         {% endfor %}
       </div>
     {% endif %}
+    {% if not stats and not achievements %}
+      <div class="milestone-highlight">
+        <span>Established</span>
+        <strong>{{ school.established_bs }}</strong>
+        <p>Rooted in Krishnapur, Rosy Exclusive is committed to learning and character development.</p>
+      </div>
+    {% endif %}
   </div>
 </section>
-{% endif %}
 
 <!-- 7. Facilities -->
 {% if facilities %}
@@ -177,6 +253,7 @@
   <div class="container reveal">
     <span class="eyebrow">Campus Infrastructure</span>
     <h2>Facilities</h2>
+    <p class="section-intro">Discover the spaces and resources that support learning and student life.</p>
     <div class="grid grid-3" style="margin-top: 2rem;">
       {% for fac in facilities %}
         <article class="card">
@@ -192,45 +269,26 @@
 </section>
 {% endif %}
 
-<!-- 8. Latest Notices & Upcoming Events -->
+<!-- 8. Latest Notices -->
 <section class="section">
-  <div class="container grid grid-2 reveal">
-    <div>
+  <div class="container reveal">
+    <div class="section-header">
       <span class="eyebrow">Announcements</span>
       <h2>Latest Notices</h2>
-      <div style="display: grid; gap: 1rem; margin-top: 1.5rem;">
-        {% for notice in notices %}
-          <a href="{% url 'notice_detail' notice.slug %}" class="card" style="display: block;">
-            <span class="badge">{{ notice.get_category_display }}</span>
-            <h3 style="margin-top: 0.6rem;">{{ notice.title }}</h3>
-            <p style="color: var(--text-muted); margin: 0;">{{ notice.summary }}</p>
-          </a>
-        {% empty %}
-          <p style="color: var(--text-muted);">No notices published yet. Check back soon.</p>
-        {% endfor %}
-      </div>
-      <div style="margin-top: 1.5rem;">
-        <a href="{% url 'notices' %}" class="btn btn-outline-navy">All Notices</a>
-      </div>
     </div>
-
-    <div>
-      <span class="eyebrow">Calendar</span>
-      <h2>Upcoming Events</h2>
-      <div style="display: grid; gap: 1rem; margin-top: 1.5rem;">
-        {% for ev in events %}
-          <div class="card">
-            <span class="badge">{{ ev.start_date|date:"M d, Y" }}</span>
-            <h3 style="margin-top: 0.6rem;">{{ ev.title }}</h3>
-            <p style="color: var(--text-muted); margin: 0;">{{ ev.location }}</p>
-          </div>
-        {% empty %}
-          <p style="color: var(--text-muted);">No upcoming events scheduled at the moment.</p>
-        {% endfor %}
-      </div>
-      <div style="margin-top: 1.5rem;">
-        <a href="{% url 'events' %}" class="btn btn-outline-navy">View Events</a>
-      </div>
+    <div class="grid grid-2" style="margin-top: 1.5rem;">
+      {% for notice in notices %}
+        <a href="{% url 'notice_detail' notice.slug %}" class="card" style="display: block;">
+          <span class="badge">{{ notice.get_category_display }}</span>
+          <h3 style="margin-top: 0.6rem;">{{ notice.title }}</h3>
+          <p style="color: var(--text-muted); margin: 0;">{{ notice.summary }}</p>
+        </a>
+      {% empty %}
+        <p style="color: var(--text-muted);">No notices published yet. Check back soon.</p>
+      {% endfor %}
+    </div>
+    <div style="margin-top: 1.5rem;">
+      <a href="{% url 'notices' %}" class="btn btn-outline-navy">All Notices</a>
     </div>
   </div>
 </section>

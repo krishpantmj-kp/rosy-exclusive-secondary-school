@@ -1,9 +1,9 @@
-from django.contrib.auth.models import Group, User
+from django.contrib.auth.models import User
 from django.test import Client, TestCase
 from django.urls import reverse
 
 from academics.models import AdmissionEnquiry
-from core.models import AuditLog, ContactMessage, SchoolSettings
+from core.models import AuditLog, CommunityMetric, ContactMessage, SchoolSettings
 from notifications.models import PushSubscription
 
 
@@ -22,7 +22,6 @@ class WebsitePagesAndSecurityTests(TestCase):
             "faculty",
             "facilities",
             "admissions",
-            "events",
             "gallery",
             "notices",
             "achievements",
@@ -42,6 +41,96 @@ class WebsitePagesAndSecurityTests(TestCase):
             self.assertEqual(resp.status_code, 200, f"Failed on {name}")
             self.assertIn("X-Content-Type-Options", resp.headers)
             self.assertIn("Content-Security-Policy", resp.headers)
+        self.assertRedirects(self.client.get(reverse("events")), reverse("notices"))
+
+    def test_calendar_is_removed_from_public_site(self):
+        home = self.client.get(reverse("home"))
+        for label in ("Calendar", "Upcoming Events", "View Events"):
+            self.assertNotContains(home, label)
+
+        navigation = self.client.get(reverse("facilities"))
+        self.assertNotContains(navigation, ">Events</a>")
+        gallery = self.client.get(reverse("gallery"))
+        self.assertNotContains(gallery, "Upcoming Events")
+
+    def test_pwa_manifest_and_install_entrypoint(self):
+        response = self.client.get(reverse("manifest_json"))
+        self.assertEqual(response["Content-Type"], "application/manifest+json")
+        manifest = response.json()
+        self.assertEqual(manifest["display"], "standalone")
+        self.assertEqual(manifest["scope"], "/")
+        self.assertEqual(manifest["orientation"], "any")
+        self.assertEqual(len(manifest["icons"]), 2)
+        self.assertTrue(all(icon["src"].endswith(".png") for icon in manifest["icons"]))
+
+        home = self.client.get(reverse("home"))
+        self.assertContains(home, 'id="installAppBtn"')
+        self.assertContains(home, 'id="installHelpDialog"')
+        self.assertContains(home, 'name="apple-mobile-web-app-capable" content="yes"')
+
+    def test_site_content_is_editable_from_admin(self):
+        admin_user = User.objects.create_superuser(
+            username="site-admin",
+            email="admin@example.com",
+            password="test-password",
+        )
+        self.client.force_login(admin_user)
+
+        for route in (
+            "admin:core_schoolsettings_changelist",
+            "admin:core_communitymetric_changelist",
+            "admin:core_communitydistribution_changelist",
+            "admin:core_facilitygroup_changelist",
+            "admin:core_extracurricularactivity_changelist",
+            "admin:academics_facility_changelist",
+        ):
+            response = self.client.get(reverse(route))
+            self.assertEqual(response.status_code, 200, f"Admin page unavailable: {route}")
+
+        metric = CommunityMetric.objects.get(label="Total Students")
+        response = self.client.post(
+            reverse("admin:core_communitymetric_change", args=(metric.pk,)),
+            {
+                "label": metric.label,
+                "value": "659",
+                "order": metric.order,
+                "is_published": "on",
+                "_save": "Save",
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertContains(self.client.get(reverse("home")), "659")
+
+    def test_school_community_facilities_and_activities_are_published(self):
+        home = self.client.get(reverse("home"))
+        for detail in ("658", "33", "15", "12", "485 (73.7%)", "173 (26.3%)", "Male Teachers", "Female Teachers"):
+            self.assertContains(home, detail)
+
+        facilities = self.client.get(reverse("facilities"))
+        for facility in (
+            "Well-equipped Science Laboratory",
+            "Computer Laboratory",
+            "Library",
+            "Projector Facilities",
+            "Safe Drinking Water Facility",
+            "Clean and Hygienic Toilets",
+            "School Bus / Transportation",
+            "Playground",
+            "Outdoor Sports Facilities",
+            "First Aid and Health Care",
+            "CCTV Surveillance",
+            "Internet and Wi-Fi Facilities",
+            "Extracurricular Activities (ECA) and Co-Curricular Activities (CCA)",
+            "School Canteen",
+            "Hostel Facility",
+            "Student Counselling Facility",
+        ):
+            self.assertContains(facilities, facility)
+        self.assertContains(facilities, "Deusi-Bhailo and Festival Celebrations")
+        content = facilities.content.decode()
+        self.assertEqual(content.count('class="facility-group-card reveal'), 3)
+        self.assertEqual(content.count('class="reveal-scale stagger-'), 16)
+        self.assertEqual(content.count('class="activity-card reveal'), 10)
 
     def test_admission_enquiry_submission(self):
         resp = self.client.post(
@@ -70,6 +159,22 @@ class WebsitePagesAndSecurityTests(TestCase):
         )
         self.assertEqual(resp.status_code, 302)
         self.assertEqual(ContactMessage.objects.count(), 1)
+
+    def test_contact_map_uses_school_plus_code_and_allowed_frame_origin(self):
+        response = self.client.get(reverse("contact"))
+        self.assertContains(
+            response,
+            "https://maps.google.com/maps?q=VCF6%2B629%2C%20Krishnapur%2C%20Sudurpashchim%20Province%2010400",
+        )
+        self.assertIn(
+            "frame-src 'self' https://maps.google.com https://www.google.com;",
+            response.headers["Content-Security-Policy"],
+        )
+
+    def test_homepage_shows_school_milestone_without_award_entries(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, "Milestones &amp; Achievements")
+        self.assertContains(response, "Rooted in Krishnapur")
 
     def test_push_subscribe_and_unsubscribe(self):
         payload = {

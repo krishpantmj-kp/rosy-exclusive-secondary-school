@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 
@@ -142,6 +143,112 @@ class StatisticItem(models.Model):
 
     def __str__(self):
         return f"{self.value}{self.suffix} — {self.label}"
+
+
+class CommunityMetric(models.Model):
+    label = models.CharField(max_length=100)
+    value = models.CharField(max_length=40)
+    order = models.PositiveIntegerField(default=0, db_index=True)
+    is_published = models.BooleanField(default=True, db_index=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Community Metric"
+        verbose_name_plural = "Community Metrics"
+
+    def __str__(self):
+        return f"{self.value} — {self.label}"
+
+
+class CommunityDistribution(models.Model):
+    title = models.CharField(max_length=100, unique=True)
+    first_label = models.CharField(max_length=80)
+    first_value = models.PositiveIntegerField()
+    second_label = models.CharField(max_length=80)
+    second_value = models.PositiveIntegerField()
+    show_percentages = models.BooleanField(
+        default=False,
+        help_text="Show each value's percentage beside its count.",
+    )
+    order = models.PositiveIntegerField(default=0, db_index=True)
+    is_published = models.BooleanField(default=True, db_index=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Community Distribution"
+        verbose_name_plural = "Community Distributions"
+
+    def clean(self):
+        if self.first_value + self.second_value == 0:
+            raise ValidationError("At least one distribution value must be greater than zero.")
+
+    def as_template_context(self):
+        total = self.first_value + self.second_value
+        if total == 0:
+            raise ValidationError("At least one distribution value must be greater than zero.")
+
+        first_share = self.first_value / total * 100
+        second_share = self.second_value / total * 100
+        return {
+            "title": self.title,
+            "first_label": self.first_label,
+            "first_value": self.first_value,
+            "first_percent": f"{first_share:.1f}%" if self.show_percentages else "",
+            "first_width": f"{first_share:.1f}%",
+            "second_label": self.second_label,
+            "second_value": self.second_value,
+            "second_percent": f"{second_share:.1f}%" if self.show_percentages else "",
+            "second_width": f"{second_share:.1f}%",
+        }
+
+    def __str__(self):
+        return self.title
+
+
+class FacilityGroup(models.Model):
+    title = models.CharField(max_length=100, unique=True)
+    order = models.PositiveIntegerField(default=0, db_index=True)
+    is_published = models.BooleanField(default=True, db_index=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Facilities Group"
+        verbose_name_plural = "Facilities Groups"
+
+    def __str__(self):
+        return self.title
+
+
+class FacilityListItem(models.Model):
+    group = models.ForeignKey(FacilityGroup, on_delete=models.CASCADE, related_name="items")
+    name = models.CharField(max_length=140)
+    order = models.PositiveIntegerField(default=0, db_index=True)
+    is_published = models.BooleanField(default=True, db_index=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Facility List Item"
+        verbose_name_plural = "Facility List Items"
+        constraints = [
+            models.UniqueConstraint(fields=("group", "name"), name="unique_facility_group_item"),
+        ]
+
+    def __str__(self):
+        return self.name
+
+
+class ExtracurricularActivity(models.Model):
+    title = models.CharField(max_length=160, unique=True)
+    order = models.PositiveIntegerField(default=0, db_index=True)
+    is_published = models.BooleanField(default=True, db_index=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "ECA & CCA Activity"
+        verbose_name_plural = "ECA & CCA Activities"
+
+    def __str__(self):
+        return self.title
 
 
 class FAQItem(models.Model):

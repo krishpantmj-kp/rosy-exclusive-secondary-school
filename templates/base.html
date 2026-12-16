@@ -7,13 +7,14 @@
   <title>{{ meta_title|default:school.school_name }}</title>
   <meta name="description" content="{{ meta_description|default:school.tagline }}">
   <meta name="theme-color" content="#1B3278">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rosy School">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" href="{% static 'icons/icon-192x192.png' %}" type="image/png">
   <link rel="apple-touch-icon" href="{% static 'icons/icon-192x192.png' %}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/main.css' %}?v=20261215-nav4">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}?v=20261216-v3">
   {% block extra_head %}{% endblock %}
 </head>
 <body data-vapid-key="{{ vapid_public_key }}" data-csrf="{{ csrf_token }}">
@@ -35,9 +36,11 @@
     </div>
   </div>
 
+  <button id="navBackdrop" class="nav-backdrop" type="button" aria-label="Close navigation" aria-hidden="true" tabindex="-1"></button>
+
   <!-- Primary Navigation -->
-  <header class="navbar">
-    <div class="container nav-inner">
+  <header class="navbar navbar-glass">
+    <div class="container nav-inner nav-glass-pill">
       <a href="{% url 'home' %}" class="brand">
         {% if school.logo %}
           <img src="{{ school.logo.url }}" alt="{{ school.school_name }} Logo" class="brand-logo" width="52" height="52">
@@ -48,7 +51,7 @@
         </div>
       </a>
 
-      <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
 
       <nav aria-label="Primary Navigation">
         <ul id="navLinks" class="nav-links">
@@ -61,7 +64,6 @@
             <ul class="nav-dropdown-menu">
               <li><a href="{% url 'faculty' %}">Faculty &amp; Staff</a></li>
               <li><a href="{% url 'facilities' %}">Facilities</a></li>
-              <li><a href="{% url 'events' %}">Events</a></li>
               <li><a href="{% url 'gallery' %}">Gallery</a></li>
               <li><a href="{% url 'achievements' %}">Achievements</a></li>
               <li><a href="{% url 'exam_routines' %}">Exam Routines</a></li>
@@ -72,7 +74,8 @@
             </ul>
           </li>
           <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
-          <li class="nav-admission"><a href="{% url 'admissions' %}" class="btn btn-primary">Admissions</a></li>
+          <li class="nav-install-item" hidden><button id="installAppBtn" class="nav-install-button" type="button">Install App</button></li>
+          <li class="nav-admission"><a href="{% url 'admissions' %}" class="btn nav-admissions-pill">Admissions &rarr;</a></li>
         </ul>
       </nav>
     </div>
@@ -152,7 +155,16 @@
     </div>
   </div>
 
+  <dialog id="installHelpDialog" class="install-help-dialog" aria-labelledby="installHelpTitle" aria-describedby="installHelpText">
+    <div class="push-modal">
+      <span class="eyebrow">Rosy School App</span>
+      <h2 id="installHelpTitle">Install on your device</h2>
+      <p id="installHelpText" style="color: var(--text-muted);"></p>
+      <button id="closeInstallHelp" class="btn btn-primary" type="button">Got it</button>
+    </div>
+  </dialog>
+
   <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">↑</button>
-  <script src="{% static 'js/app.js' %}?v=20261215" defer></script>
+  <script src="{% static 'js/app.js' %}?v=20261215-pwa5" defer></script>
 </body>
 </html>

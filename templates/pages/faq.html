@@ -17,12 +17,14 @@
     <div class="faq-list">
       {% for item in faqs %}
         <div class="faq-item reveal">
-          <button class="faq-question" type="button" aria-expanded="false">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-{{ forloop.counter }}">
             <span>{{ item.question }}</span>
-            <span>+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
-          <div class="faq-answer">
-            <p>{{ item.answer }}</p>
+          <div class="faq-answer" id="faq-answer-{{ forloop.counter }}" aria-hidden="true">
+            <div class="faq-answer-inner">
+              <p>{{ item.answer }}</p>
+            </div>
           </div>
         </div>
       {% empty %}

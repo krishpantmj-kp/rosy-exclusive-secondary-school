@@ -1,7 +1,8 @@
 from django.contrib import messages
+from django.db.models import Prefetch
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils import timezone
+from django.templatetags.static import static
 from django_ratelimit.decorators import ratelimit
 
 from academics.models import (
@@ -13,9 +14,21 @@ from academics.models import (
     FacultyMember,
     Testimonial,
 )
-from news_events.models import DownloadDocument, Event, GalleryAlbum, Notice
+from news_events.models import DownloadDocument, GalleryAlbum, Notice
 from .forms import AdmissionEnquiryForm, CareerApplicationForm, ContactForm
-from .models import CareerOpening, FAQItem, LegalPage, SEOMetadata, StatisticItem, WhyChooseItem
+from .models import (
+    CareerOpening,
+    CommunityDistribution,
+    CommunityMetric,
+    ExtracurricularActivity,
+    FacilityGroup,
+    FacilityListItem,
+    FAQItem,
+    LegalPage,
+    SEOMetadata,
+    StatisticItem,
+    WhyChooseItem,
+)
 
 
 def _seo(slug: str, default_title: str, default_desc: str):
@@ -38,9 +51,13 @@ def home(request):
         "why_items": WhyChooseItem.objects.filter(is_published=True)[:6],
         "facilities": Facility.objects.filter(is_published=True)[:6],
         "stats": StatisticItem.objects.filter(is_published=True)[:4],
+        "community_metrics": CommunityMetric.objects.filter(is_published=True),
+        "community_distributions": [
+            distribution.as_template_context()
+            for distribution in CommunityDistribution.objects.filter(is_published=True)
+        ],
         "achievements": Achievement.objects.filter(is_published=True)[:4],
         "notices": Notice.objects.filter(is_published=True)[:4],
-        "events": Event.objects.filter(is_published=True, start_date__gte=timezone.now())[:3],
         "albums": GalleryAlbum.objects.filter(is_published=True).prefetch_related("images")[:4],
         "testimonials": Testimonial.objects.filter(is_approved=True, is_published=True)[:4],
     }
@@ -53,6 +70,7 @@ def about(request):
         "why_items": WhyChooseItem.objects.filter(is_published=True),
         "stats": StatisticItem.objects.filter(is_published=True),
         "leadership": FacultyMember.objects.filter(is_published=True)[:6],
+        "facilities": Facility.objects.filter(is_published=True)[:6],
     }
     return render(request, "pages/about.html", ctx)
 
@@ -121,9 +139,17 @@ def faculty(request):
 
 
 def facilities(request):
+    facility_groups = FacilityGroup.objects.filter(is_published=True).prefetch_related(
+        Prefetch(
+            "items",
+            queryset=FacilityListItem.objects.filter(is_published=True),
+            to_attr="published_items",
+        )
+    )
     ctx = {
         **_seo("facilities", "Facilities", "Campus facilities and learning spaces at Rosy Exclusive Secondary School."),
-        "facilities_list": Facility.objects.filter(is_published=True),
+        "facility_groups": facility_groups,
+        "activities": ExtracurricularActivity.objects.filter(is_published=True),
     }
     return render(request, "pages/facilities.html", ctx)
 
@@ -151,13 +177,7 @@ def admissions(request):
 
 
 def events(request):
-    now = timezone.now()
-    ctx = {
-        **_seo("events", "Events", "Upcoming and past school events at Rosy Exclusive Secondary School."),
-        "upcoming_events": Event.objects.filter(is_published=True, start_date__gte=now),
-        "past_events": Event.objects.filter(is_published=True, start_date__lt=now).order_by("-start_date")[:8],
-    }
-    return render(request, "pages/events.html", ctx)
+    return redirect("notices")
 
 
 def gallery(request):
@@ -273,15 +293,18 @@ def manifest_json(request):
         "name": "Rosy Exclusive Secondary School",
         "short_name": "Rosy School",
         "description": "Official PWA of Rosy Exclusive Secondary School, Krishnapur-04, Kanchanpur, Nepal.",
+        "id": "/",
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
-        "orientation": "portrait-primary",
+        "display_override": ["standalone", "minimal-ui"],
+        "orientation": "any",
         "background_color": "#FEF6DC",
         "theme_color": "#1B3278",
+        "categories": ["education"],
         "icons": [
-            {"src": "/static/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-            {"src": "/static/icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+            {"src": static("icons/icon-192x192.png"), "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+            {"src": static("icons/icon-512x512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
         ],
     }
     return JsonResponse(data, content_type="application/manifest+json")

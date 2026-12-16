@@ -1,11 +1,16 @@
 from django.contrib import admin
-from unfold.admin import ModelAdmin
+from unfold.admin import ModelAdmin, TabularInline
 
 from .models import (
     AuditLog,
     CareerApplication,
     CareerOpening,
+    CommunityDistribution,
+    CommunityMetric,
     ContactMessage,
+    ExtracurricularActivity,
+    FacilityGroup,
+    FacilityListItem,
     FAQItem,
     LegalPage,
     SchoolSettings,
@@ -13,6 +18,10 @@ from .models import (
     StatisticItem,
     WhyChooseItem,
 )
+
+class FacilityListItemInline(TabularInline):
+    model = FacilityListItem
+    extra = 1
 
 
 @admin.register(SchoolSettings)
@@ -48,6 +57,33 @@ class WhyChooseItemAdmin(ModelAdmin):
 class StatisticItemAdmin(ModelAdmin):
     list_display = ("label", "value", "suffix", "order", "is_published")
     list_editable = ("order", "is_published")
+
+
+@admin.register(CommunityMetric)
+class CommunityMetricAdmin(ModelAdmin):
+    list_display = ("label", "value", "order", "is_published")
+    list_editable = ("order", "is_published")
+    search_fields = ("label", "value")
+
+
+@admin.register(CommunityDistribution)
+class CommunityDistributionAdmin(ModelAdmin):
+    list_display = ("title", "first_label", "first_value", "second_label", "second_value", "order", "is_published")
+    list_editable = ("order", "is_published")
+
+
+@admin.register(FacilityGroup)
+class FacilityGroupAdmin(ModelAdmin):
+    list_display = ("title", "order", "is_published")
+    list_editable = ("order", "is_published")
+    inlines = (FacilityListItemInline,)
+
+
+@admin.register(ExtracurricularActivity)
+class ExtracurricularActivityAdmin(ModelAdmin):
+    list_display = ("title", "order", "is_published")
+    list_editable = ("order", "is_published")
+    search_fields = ("title",)
 
 
 @admin.register(FAQItem)

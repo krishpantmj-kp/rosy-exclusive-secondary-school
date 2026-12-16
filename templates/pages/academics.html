@@ -4,7 +4,8 @@
   <div class="container hero-animate">
     <span class="eyebrow" style="color: #FEF6DC;">Curriculum &amp; Learning</span>
     <h1>Academic Programs</h1>
-    <p>Structured, student-focused education from foundational grades through secondary level at {{ school.school_name }}.</p>
+    <p>Structured, student-focused education from foundational grades through secondary level at {{ school.school_name
+      }}.</p>
   </div>
 </section>
 
@@ -16,45 +17,51 @@
       <h2>Our Academic Levels</h2>
       <p>Explore the grade levels and streams available at {{ school.school_name }}.</p>
     </div>
-    <div class="why-slider-viewport">
-      <div class="why-slider-track">
-        {% for program in programs %}
-          <article class="card why-slide-card" style="text-align: left; align-items: flex-start; justify-content: space-between;">
+    {% if programs %}
+    <div class="auto-carousel program-carousel" data-auto-slider role="region" aria-label="Academic programs"
+      aria-roledescription="carousel">
+      <div class="auto-carousel-viewport">
+        <div class="auto-carousel-track">
+          {% for program in programs %}
+          <article class="card auto-carousel-slide program-slide" data-slider-slide role="group"
+            aria-roledescription="slide" aria-label="{{ program.name }}">
             <div>
               {% if program.image %}
-                <img src="{{ program.image.url }}" alt="{{ program.name }}" style="width:100%; height:150px; object-fit:cover; border-radius:10px; margin-bottom:0.85rem;" loading="lazy">
+              <img src="{{ program.image.url }}" alt="{{ program.name }}" class="program-slide-image" loading="lazy">
               {% endif %}
-              <div class="feature-icon mv-icon" style="margin-bottom: 0.75rem;" aria-hidden="true">
-                {% if program.level == 'pre_primary' %}🌱{% elif program.level == 'primary' %}📚{% elif program.level == 'lower_secondary' %}🔬{% elif program.level == 'secondary' %}🎓{% else %}🏛️{% endif %}
+              <div class="feature-icon mv-icon" aria-hidden="true">
+                {% if program.level == 'pre_primary' %}🌱{% elif program.level == 'primary' %}📚{% elif program.level ==
+                'lower_secondary' %}🔬{% elif program.level == 'secondary' %}🎓{% else %}🏛️{% endif %}
               </div>
               <h3>{{ program.name }}</h3>
-              <p style="font-size:0.9rem; color:var(--text-muted);">{{ program.summary|truncatewords:22 }}</p>
+              <p>{{ program.summary|truncatewords:22 }}</p>
             </div>
-            <a href="{% url 'program_detail' program.slug %}" class="btn btn-outline" style="margin-top:0.75rem;">View Program Details</a>
+            <a href="{% url 'program_detail' program.slug %}" class="btn btn-outline-navy">View Program Details</a>
           </article>
-        {% empty %}
-          <div class="card">
-            <h3>Academic Programs</h3>
-            <p>Program details are being updated. Please contact the school office for current grade offerings.</p>
-          </div>
-        {% endfor %}
-        {% for program in programs %}
-          <article class="card why-slide-card" aria-hidden="true" style="text-align: left; align-items: flex-start; justify-content: space-between;">
-            <div>
-              {% if program.image %}
-                <img src="{{ program.image.url }}" alt="{{ program.name }}" style="width:100%; height:150px; object-fit:cover; border-radius:10px; margin-bottom:0.85rem;" loading="lazy">
-              {% endif %}
-              <div class="feature-icon mv-icon" style="margin-bottom: 0.75rem;" aria-hidden="true">
-                {% if program.level == 'pre_primary' %}🌱{% elif program.level == 'primary' %}📚{% elif program.level == 'lower_secondary' %}🔬{% elif program.level == 'secondary' %}🎓{% else %}🏛️{% endif %}
-              </div>
-              <h3>{{ program.name }}</h3>
-              <p style="font-size:0.9rem; color:var(--text-muted);">{{ program.summary|truncatewords:22 }}</p>
-            </div>
-            <a href="{% url 'program_detail' program.slug %}" class="btn btn-outline" style="margin-top:0.75rem;" tabindex="-1">View Program Details</a>
-          </article>
-        {% endfor %}
+          {% endfor %}
+        </div>
+      </div>
+      <div class="auto-carousel-controls" data-slider-controls role="group"
+        aria-label="Academic programs slider controls">
+        <button class="auto-carousel-arrow" type="button" data-slider-previous aria-label="Previous program">‹</button>
+        <div class="auto-carousel-pagination" role="group" aria-label="Choose a program">
+          {% for program in programs %}
+          <button type="button" class="auto-carousel-dot" data-slider-go="{{ forloop.counter0 }}"
+            aria-label="Show {{ program.name }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+          {% endfor %}
+        </div>
+        <button class="auto-carousel-arrow" type="button" data-slider-next aria-label="Next program">›</button>
+        <button class="auto-carousel-pause" type="button" data-slider-pause aria-label="Pause automatic rotation"
+          aria-pressed="false">Pause</button>
       </div>
     </div>
+    {% else %}
+    <div class="card">
+      <h3>Academic Programs</h3>
+      <p>Program details are being updated. Please contact the school office for current grade offerings.</p>
+    </div>
+    {% endif %}
   </div>
 </section>
 
@@ -69,13 +76,13 @@
     </div>
     <div class="grid grid-3">
       {% for r in routines %}
-        <div class="card reveal stagger-{{ forloop.counter }}">
-          <h3>{{ r.title }}</h3>
-          {% if r.exam_date %}<p style="font-size:0.9rem; color:var(--text-muted);">Date: {{ r.exam_date }}</p>{% endif %}
-          {% if r.file %}
-            <a href="{{ r.file.url }}" class="btn btn-outline" target="_blank" rel="noopener">Download Routine</a>
-          {% endif %}
-        </div>
+      <div class="card reveal stagger-{{ forloop.counter }}">
+        <h3>{{ r.title }}</h3>
+        {% if r.exam_date %}<p style="font-size:0.9rem; color:var(--text-muted);">Date: {{ r.exam_date }}</p>{% endif %}
+        {% if r.file %}
+        <a href="{{ r.file.url }}" class="btn btn-outline" target="_blank" rel="noopener">Download Routine</a>
+        {% endif %}
+      </div>
       {% endfor %}
     </div>
     <div style="text-align:center; margin-top:2rem;">
@@ -96,15 +103,15 @@
     </div>
     <div class="faq-list">
       {% for f in faqs %}
-        <div class="faq-item reveal">
-          <button class="faq-question" type="button" aria-expanded="false">
-            <span>{{ f.question }}</span>
-            <span>+</span>
-          </button>
-          <div class="faq-answer">
-            <p>{{ f.answer }}</p>
-          </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>{{ f.question }}</span>
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          <p>{{ f.answer }}</p>
         </div>
+      </div>
       {% endfor %}
     </div>
   </div>

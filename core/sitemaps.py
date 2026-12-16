@@ -15,7 +15,6 @@ class StaticViewSitemap(Sitemap):
             "faculty",
             "facilities",
             "admissions",
-            "events",
             "gallery",
             "notices",
             "achievements",

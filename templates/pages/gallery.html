@@ -1,10 +1,35 @@
 {% extends "base.html" %}
+{% load static %}
 {% block content %}
 <section class="page-hero">
   <div class="container hero-animate">
     <span class="eyebrow" style="color: #FEF6DC;">Campus Moments</span>
     <h1>Photo &amp; Video Gallery</h1>
     <p>Highlights from classrooms, events, and student activities at {{ school.school_name }}.</p>
+  </div>
+</section>
+
+<!-- Continuous Right-to-Left Student Gallery Slider -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Student Life</span>
+      <h2>Our Students &amp; Campus Moments</h2>
+    </div>
+    <div class="why-slider-viewport">
+      <div class="why-slider-track" style="animation-duration: 30s;">
+        {% for i in "1234567" %}
+          <figure class="card why-slide-card" style="padding: 0.45rem; margin: 0; flex: 0 0 360px; min-height: 0;">
+            <img src="{% static 'images/gallery/student-'|add:i|add:'.jpg' %}" alt="{{ school.school_name }} Students" class="gallery-thumb" data-full="{% static 'images/gallery/student-'|add:i|add:'.jpg' %}" data-caption="{{ school.school_name }} Students" style="width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; border-radius: 10px; cursor: pointer; filter: contrast(1.04) saturate(1.06);" decoding="async">
+          </figure>
+        {% endfor %}
+        {% for i in "1234567" %}
+          <figure class="card why-slide-card" aria-hidden="true" style="padding: 0.45rem; margin: 0; flex: 0 0 360px; min-height: 0;">
+            <img src="{% static 'images/gallery/student-'|add:i|add:'.jpg' %}" alt="" style="width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; border-radius: 10px; filter: contrast(1.04) saturate(1.06);" decoding="async">
+          </figure>
+        {% endfor %}
+      </div>
+    </div>
   </div>
 </section>
 
@@ -42,10 +67,9 @@
     <div class="cta-banner reveal-scale">
       <div>
         <h2>See More of Campus Life</h2>
-        <p>Check upcoming school events or schedule a campus visit with our office.</p>
+        <p>Explore campus photos and student activities, or plan a campus visit with our office.</p>
       </div>
       <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
-        <a href="{% url 'events' %}" class="btn btn-primary" style="background:#fff; color:#1B3278;">Upcoming Events</a>
         <a href="{% url 'contact' %}" class="btn btn-outline" style="border-color:#fff; color:#fff;">Contact Us</a>
       </div>
     </div>

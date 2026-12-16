@@ -1,180 +1,229 @@
 {% extends "base.html" %}
+{% load static %}
+
 {% block content %}
-<section class="page-hero">
-  <div class="container hero-animate">
-    <span class="eyebrow" style="color: #FEF6DC;">Estd. {{ school.established_bs }}</span>
-    <h1>About {{ school.school_name }}</h1>
-    <p>{{ school.address }} • Phone: {{ school.phone }}</p>
+<!-- 1. About Hero -->
+<section class="page-hero" style="position: relative; overflow: hidden; background: linear-gradient(115deg, rgba(10, 20, 58, 0.92) 0%, rgba(27, 50, 120, 0.84) 60%, rgba(88, 28, 135, 0.55) 100%), url('{% static 'images/hero-school-bg.jpg' %}') center/cover no-repeat;">
+  <div class="container hero-animate" style="position: relative; z-index: 2;">
+    <span class="eyebrow" style="color: #FEF6DC;">Estd. {{ school.established_bs }} • {{ school.address }}</span>
+    <h1 style="color: #FFFFFF;">About {{ school.school_name }}</h1>
+    <p style="color: #E2E8F0; max-width: 640px;">A disciplined, student-centered learning community serving families in Krishnapur-04, Kanchanpur from Pre-Primary through +2.</p>
   </div>
 </section>
 
-<!-- 1. School Introduction & History -->
+<!-- 2. Who We Are -->
 <section class="section">
   <div class="container split">
     <div class="reveal-left">
       <span class="eyebrow">Who We Are</span>
-      <h2>School Introduction &amp; History</h2>
+      <h2>Welcome to {{ school.school_name }}</h2>
       <p>{{ school.about_intro }}</p>
-      <p>Established in <strong>{{ school.established_bs }}</strong> in {{ school.address }}, {{ school.school_name }} has been serving students and families in Kanchanpur with structured schooling from foundational grades through +2 secondary level.</p>
-      <div style="margin-top: 1.5rem; display: flex; gap: 0.9rem; flex-wrap: wrap;">
+      <p>Established in <strong>{{ school.established_bs }}</strong>, {{ school.school_name }} focuses on strong academic foundations, regular assessment, and close parent-school communication.</p>
+      <div style="margin-top: 1.35rem; display: flex; gap: 0.85rem; flex-wrap: wrap;">
         <a href="{% url 'academics' %}" class="btn btn-primary">Explore Academics</a>
-        <a href="{% url 'contact' %}" class="btn btn-outline">Visit Campus</a>
+        <a href="{% url 'admissions' %}" class="btn btn-outline">Admissions</a>
       </div>
     </div>
     <div class="reveal-right">
       {% if school.hero_image %}
-        <img src="{{ school.hero_image.url }}" alt="{{ school.school_name }}" class="split-img" loading="lazy">
+        <img src="{{ school.hero_image.url }}" alt="{{ school.school_name }} Campus" class="split-img" loading="lazy">
+      {% else %}
+        <img src="{% static 'images/hero-school-bg.jpg' %}" alt="{{ school.school_name }} Campus" class="split-img" loading="lazy">
       {% endif %}
     </div>
   </div>
 </section>
 
-<!-- 2. Our Mission & Our Vision -->
+<!-- 3. Our History / Our Journey -->
 <section class="section section-alt">
   <div class="container">
-    <div class="grid grid-2">
-      <article class="card mv-card reveal-left stagger-1" style="padding: 2rem;">
-        <div class="feature-icon mv-icon" aria-hidden="true">◎</div>
-        <h3 style="margin-top: 1rem; color: #1B3278; font-size: 1.35rem;">Our Mission</h3>
-        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 0;">{{ school.mission|default:"Rosy Exclusive Secondary School is committed to providing quality education that nurtures intellectual curiosity, moral integrity, and social responsibility in a supportive learning environment." }}</p>
-      </article>
-      <article class="card mv-card reveal-right stagger-2" style="padding: 2rem;">
-        <div class="feature-icon mv-icon" aria-hidden="true">👁</div>
-        <h3 style="margin-top: 1rem; color: #1B3278; font-size: 1.35rem;">Our Vision</h3>
-        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 0;">{{ school.vision|default:"To be a leading educational institution in Kanchanpur, recognized for academic excellence, character development, and preparing confident, responsible lifelong learners." }}</p>
-      </article>
+    <div class="journey-horizontal">
+      <div class="journey-intro reveal-left">
+        <span class="journey-pill">Our History</span>
+        <h2 style="margin: 0.75rem 0 0.5rem; white-space: nowrap;">Our Journey</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">A journey of dedication, growth and commitment to education.</p>
+        <span class="journey-pill">Since {{ school.established_bs }}</span>
+      </div>
+      <div class="journey-track-wrap">
+        <div class="journey-line" aria-hidden="true"></div>
+        <div class="journey-step reveal stagger-1">
+          <div class="journey-circle" aria-hidden="true">🏫</div>
+          <h3>{{ school.established_bs }}</h3>
+          <p>Establishment<br>of the School</p>
+        </div>
+        <div class="journey-step reveal stagger-2">
+          <div class="journey-circle" aria-hidden="true">📈</div>
+          <h3>Growth</h3>
+          <p>Expanding Educational<br>Opportunities</p>
+        </div>
+        <div class="journey-step reveal stagger-3">
+          <div class="journey-circle" aria-hidden="true">🏆</div>
+          <h3>Excellence</h3>
+          <p>Inspiring Future<br>Generations</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 3. Our Journey -->
+<!-- 4. Principal's Message -->
 <section class="section">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">Milestones</span>
-      <h2>Our Journey</h2>
-      <p>Key milestones in the growth of {{ school.school_name }} since {{ school.established_bs }}.</p>
-    </div>
-    <div class="journey-timeline">
-      <div class="journey-item reveal">
-        <div class="journey-dot"></div>
-        <h3>{{ school.established_bs }} — Foundation</h3>
-        <p>{{ school.school_name }} was established in {{ school.address }} to provide disciplined, quality education for local families.</p>
-      </div>
-      <div class="journey-item reveal">
-        <div class="journey-dot"></div>
-        <h3>Primary &amp; Lower Secondary Expansion</h3>
-        <p>Expanded foundational and basic-level grades with dedicated classrooms and student-centered teaching.</p>
-      </div>
-      <div class="journey-item reveal">
-        <div class="journey-dot"></div>
-        <h3>Secondary (SEE) &amp; +2 Programs</h3>
-        <p>Strengthened secondary-level preparation and Higher Secondary (+2) education with practical labs and mentoring.</p>
-      </div>
-      <div class="journey-item reveal">
-        <div class="journey-dot"></div>
-        <h3>Modern Campus &amp; Digital Integration</h3>
-        <p>Continued upgrading campus facilities, ICT-supported learning, and parent-school communication.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4. Our Core Values -->
-<section class="section section-alt">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">What Guides Us</span>
-      <h2>Our Core Values</h2>
-    </div>
-    <div class="grid grid-4">
-      <article class="card reveal stagger-1" style="text-align: center;">
-        <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">📘</div>
-        <h3>Excellence</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">Commitment to high standards in academics, discipline, and personal growth.</p>
-      </article>
-      <article class="card reveal stagger-2" style="text-align: center;">
-        <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">🤝</div>
-        <h3>Integrity</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">Upholding honesty, ethics, and accountability in all school activities.</p>
-      </article>
-      <article class="card reveal stagger-3" style="text-align: center;">
-        <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">🌐</div>
-        <h3>Inclusivity</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">Creating a welcoming, respectful environment for every learner.</p>
-      </article>
-      <article class="card reveal stagger-4" style="text-align: center;">
-        <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">💡</div>
-        <h3>Innovation</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">Using practical, engaging teaching methods to prepare students for the future.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 5. Principal's Message with Photo -->
-{% if school.principal_message or school.principal_name %}
-<section class="section">
-  <div class="container split">
+  <div class="container split" style="align-items: center; gap: 2.5rem;">
     <div class="reveal-left">
       {% if school.principal_photo %}
-        <img src="{{ school.principal_photo.url }}" alt="{{ school.principal_name|default:'Principal' }}" class="split-img" loading="lazy">
+        <img src="{{ school.principal_photo.url }}" alt="{{ school.principal_name|default:'Madan Singh Bhandari' }}" class="split-img" style="border-radius: 18px; box-shadow: 0 18px 40px rgba(27, 50, 120, 0.18);" loading="lazy">
+      {% else %}
+        <img src="{% static 'images/principal-madan.jpg' %}" alt="Madan Singh Bhandari, Principal" class="split-img" style="border-radius: 18px; box-shadow: 0 18px 40px rgba(27, 50, 120, 0.18);" loading="lazy">
       {% endif %}
     </div>
     <div class="reveal-right">
-      <span class="eyebrow">Message</span>
-      <h2>Principal's Message</h2>
-      {% if school.principal_message %}
-        <p>{{ school.principal_message }}</p>
-      {% endif %}
-      {% if school.principal_name %}
-        <p style="margin-top: 1rem; font-weight: 700; color: var(--primary, #1B3278);">— {{ school.principal_name }}</p>
-      {% endif %}
+      <span class="journey-pill" style="margin-bottom: 0.85rem;">👤 Principal's Message</span>
+      <h2 style="font-size: clamp(1.85rem, 3vw, 2.5rem); line-height: 1.15; margin-bottom: 0.75rem; color: #1B3278;">
+        Together Towards <span style="color: #5B21B6;">Excellence</span>
+      </h2>
+      <div style="width: 56px; height: 4px; background: #5B21B6; border-radius: 999px; margin-bottom: 1rem;"></div>
+      <div style="font-size: 2.2rem; line-height: 1; color: #A5B4FC; font-family: Georgia, serif; margin-bottom: 0.35rem;">&ldquo;</div>
+      <p style="font-size: 1.02rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 1.25rem;">
+        {{ school.principal_message|default:"Education is the key to a better tomorrow. At Rosy Exclusive English Boarding Secondary School, we are committed to providing quality education, nurturing talent and building character in every student." }}
+      </p>
+      <div>
+        <div style="font-weight: 700; font-size: 1.15rem; color: #1B3278;">{{ school.principal_name|default:"Madan Singh Bhandari" }}</div>
+        <div style="font-weight: 600; color: #5B21B6; font-size: 0.95rem;">{{ school.principal_title|default:"Principal" }}</div>
+        <div style="color: var(--text-muted); font-size: 0.9rem;">{{ school.school_name }}</div>
+      </div>
     </div>
   </div>
 </section>
-{% endif %}
 
-<!-- 6. School Leadership with Photo -->
-{% if leadership %}
+<!-- 5. Our School Community -->
 <section class="section section-alt">
   <div class="container">
     <div class="section-header reveal">
-      <span class="eyebrow">Administration &amp; Faculty</span>
-      <h2>School Leadership</h2>
-      <p>Dedicated leaders and educators guiding {{ school.school_name }}.</p>
+      <span class="eyebrow">People</span>
+      <h2>Our School Community</h2>
+      <p>Students, teachers, and administrative staff working together at {{ school.school_name }}.</p>
     </div>
-    <div class="grid grid-3">
-      {% for member in leadership %}
-        <article class="card reveal stagger-{{ forloop.counter }}" style="text-align: center;">
-          {% if member.photo %}
-            <img src="{{ member.photo.url }}" alt="{{ member.name }}" style="width: 115px; height: 115px; object-fit: cover; border-radius: 999px; margin: 0 auto 1rem;" loading="lazy">
-          {% endif %}
-          <h3>{{ member.name }}</h3>
-          <p style="font-weight: 600; color: var(--primary, #1B3278); margin-bottom: 0.25rem;">{{ member.designation }}</p>
-          {% if member.department %}<p style="font-size: 0.88rem; color: var(--text-muted);">{{ member.department }}</p>{% endif %}
-        </article>
-      {% endfor %}
+    {% if stats %}
+      <div class="grid grid-4" style="margin-bottom: 2.25rem;">
+        {% for s in stats %}
+          <div class="card reveal stagger-{{ forloop.counter }}" style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700; color: #1B3278;" data-count-target="{{ s.value }}{{ s.suffix }}">{{ s.value }}{{ s.suffix }}</div>
+            <div style="font-weight: 600; margin-top: 0.35rem; color: var(--text-muted);">{{ s.label }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if leadership %}
+      <div class="grid grid-3">
+        {% for member in leadership %}
+          <article class="card reveal stagger-{{ forloop.counter }}" style="text-align: center;">
+            {% if member.photo %}
+              <img src="{{ member.photo.url }}" alt="{{ member.name }}" style="width: 105px; height: 105px; object-fit: cover; border-radius: 999px; margin: 0 auto 0.9rem;" loading="lazy">
+            {% endif %}
+            <h3>{{ member.name }}</h3>
+            <p style="font-weight: 600; color: #1B3278; margin-bottom: 0.25rem;">{{ member.designation }}</p>
+            {% if member.department %}<p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">{{ member.department }}</p>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+      <div style="text-align: center; margin-top: 1.75rem;">
+        <a href="{% url 'faculty' %}" class="btn btn-outline">Meet Full Faculty &amp; Staff</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 6. Campus & Learning Environment -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Infrastructure</span>
+      <h2>Campus &amp; Learning Environment</h2>
+      <p>Classrooms, playground, and practical learning spaces at {{ school.school_name }}.</p>
     </div>
-    <div style="text-align: center; margin-top: 2rem;">
-      <a href="{% url 'faculty' %}" class="btn btn-outline">View All Faculty &amp; Staff</a>
+    {% if facilities %}
+      <div class="grid grid-3">
+        {% for f in facilities %}
+          <article class="card reveal stagger-{{ forloop.counter }}">
+            {% if f.image %}
+              <img src="{{ f.image.url }}" alt="{{ f.name }}" style="width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 0.9rem;" loading="lazy">
+            {% endif %}
+            <h3>{{ f.name }}</h3>
+            <p style="color: var(--text-muted); margin: 0;">{{ f.description }}</p>
+          </article>
+        {% endfor %}
+      </div>
+      <div style="text-align: center; margin-top: 1.75rem;">
+        <a href="{% url 'facilities' %}" class="btn btn-outline">View All Facilities</a>
+      </div>
+    {% else %}
+      <div class="card reveal">
+        <p style="margin: 0;">Classrooms, library, science &amp; computer labs, and playground facilities are managed through the school CMS.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 7. Beyond the Classroom -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Student Life</span>
+      <h2>Beyond the Classroom</h2>
+      <p>Sports, cultural programs, competitions, and co-curricular activities that build confidence and teamwork.</p>
+    </div>
+    <div class="grid grid-4">
+      <article class="card reveal stagger-1" style="text-align: center;">
+        <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">⚽</div>
+        <h3>Sports &amp; Athletics</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Regular outdoor games, inter-house matches, and physical fitness activities.</p>
+      </article>
+      <article class="card reveal stagger-2" style="text-align: center;">
+        <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">🎭</div>
+        <h3>Cultural Programs</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Annual celebrations, music, dance, and traditional cultural events.</p>
+      </article>
+      <article class="card reveal stagger-3" style="text-align: center;">
+        <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">🎤</div>
+        <h3>Debates &amp; Quizzes</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Academic quizzes, speech contests, and leadership opportunities.</p>
+      </article>
+      <article class="card reveal stagger-4" style="text-align: center;">
+        <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">🎨</div>
+        <h3>Creative Arts</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Drawing, craft, and project exhibitions encouraging student creativity.</p>
+      </article>
     </div>
   </div>
 </section>
-{% endif %}
 
-<!-- 7. Admissions CTA -->
+<!-- 8. Visit Our School -->
 <section class="section">
-  <div class="container">
-    <div class="cta-banner reveal-scale">
-      <div>
-        <h2>Interested in Joining {{ school.school_name }}?</h2>
-        <p>Explore our academic programs or submit an admission enquiry online.</p>
+  <div class="container split" style="align-items: center;">
+    <div class="reveal-left">
+      <span class="eyebrow">Visit Us</span>
+      <h2>Visit Our School</h2>
+      <p>We welcome parents and prospective students to visit {{ school.school_name }} during office hours.</p>
+      <div style="display: grid; gap: 0.65rem; margin: 1.25rem 0;">
+        <div><strong>📍 Address:</strong> {{ school.address }}</div>
+        <div><strong>📞 Phone:</strong> <a href="tel:{{ school.phone }}">{{ school.phone }}</a></div>
+        {% if school.email %}<div><strong>✉️ Email:</strong> <a href="mailto:{{ school.email }}">{{ school.email }}</a></div>{% endif %}
+        <div><strong>🕒 Office Hours:</strong> {{ school.office_hours }}</div>
       </div>
       <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
-        <a href="{% url 'admissions' %}" class="btn btn-primary" style="background: #fff; color: #1B3278;">Apply for Admission</a>
-        <a href="{% url 'contact' %}" class="btn btn-outline" style="border-color: #fff; color: #fff;">Contact Office</a>
+        <a href="{% url 'admissions' %}" class="btn btn-primary">Admission Enquiry</a>
+        <a href="{% url 'contact' %}" class="btn btn-outline">Contact Page</a>
       </div>
+    </div>
+    <div class="card reveal-right" style="padding: 0.65rem; overflow: hidden; width: 100%; display: block;">
+      <iframe
+        title="{{ school.school_name }} Location Map"
+        src="https://maps.google.com/maps?q=Rosy%20Exclusive%20Secondary%20School%20Krishnapur%20Kanchanpur&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        style="border: 0; border-radius: 10px; display: block; width: 100%; height: 340px;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
     </div>
   </div>
 </section>

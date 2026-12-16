@@ -15,11 +15,16 @@ DEBUG = os.getenv("DEBUG", "True").lower() in ("true", "1", "yes")
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-insecure-key-change-in-production")
 
 ALLOWED_HOSTS = [
-    h.strip() for h in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h.strip()
+    h.strip() for h in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,.ngrok-free.dev").split(",") if h.strip()
 ]
+if ".ngrok-free.dev" not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(".ngrok-free.dev")
+
 CSRF_TRUSTED_ORIGINS = [
-    o.strip() for o in os.getenv("CSRF_TRUSTED_ORIGINS", "http://localhost:8000,http://127.0.0.1:8000").split(",") if o.strip()
+    o.strip() for o in os.getenv("CSRF_TRUSTED_ORIGINS", "http://localhost:8000,http://127.0.0.1:8000,https://*.ngrok-free.dev").split(",") if o.strip()
 ]
+if "https://*.ngrok-free.dev" not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append("https://*.ngrok-free.dev")
 SITE_URL = os.getenv("SITE_URL", "http://127.0.0.1:8000").rstrip("/")
 
 INSTALLED_APPS = [

@@ -8,30 +8,52 @@
   </div>
 </section>
 
-<!-- Facilities Grid -->
+<section class="section section-cream">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Campus Infrastructure</span>
+      <h2>School Facilities</h2>
+      <p>Facilities for learning, safety, wellbeing, and student life.</p>
+    </div>
+    <div class="facility-groups-grid">
+      {% for group in facility_groups %}
+        <article class="facility-group-card reveal">
+          <div class="facility-group-heading">
+            <span class="facility-group-index" aria-hidden="true">0{{ forloop.counter }}</span>
+            <div>
+              <h3>{{ group.title }}</h3>
+              <span class="facility-group-count">{{ group.published_items|length }} facilities</span>
+            </div>
+          </div>
+          <ul class="facility-item-list">
+            {% for item in group.published_items %}
+              <li class="reveal-scale stagger-{{ forloop.counter }}">
+                <span aria-hidden="true">✓</span>
+                <span>{{ item.name }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="container">
     <div class="section-header reveal">
-      <span class="eyebrow">Our Campus</span>
-      <h2>Learning &amp; Student Facilities</h2>
-      <p>Designed to support classroom instruction, practical activities, and student well-being.</p>
+      <span class="eyebrow">Beyond the Classroom</span>
+      <h2>Extracurricular &amp; Co-Curricular Activities</h2>
+      <p>Students can explore interests, build confidence, and take part in school life.</p>
     </div>
-    <div class="grid grid-3">
-      {% for f in facilities %}
-        <article class="card reveal stagger-{{ forloop.counter }}">
-          {% if f.image %}
-            <img src="{{ f.image.url }}" alt="{{ f.name }}" style="width:100%; height:190px; object-fit:cover; border-radius:10px; margin-bottom:1rem;" loading="lazy">
-          {% endif %}
-          <h3>{{ f.name }}</h3>
-          <p>{{ f.description }}</p>
-        </article>
-      {% empty %}
-        <div class="card">
-          <h3>Campus Facilities</h3>
-          <p>Facility details are managed through the school CMS and will appear here once published.</p>
-        </div>
+    <ol class="activity-grid">
+      {% for activity in activities %}
+        <li class="activity-card reveal stagger-{{ forloop.counter }}">
+          <span class="activity-number" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+          <span>{{ activity.title }}</span>
+        </li>
       {% endfor %}
-    </div>
+    </ol>
   </div>
 </section>
 

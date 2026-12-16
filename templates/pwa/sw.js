@@ -1,10 +1,13 @@
-const CACHE_NAME = "rosy-school-v2";
+{% load static %}
+const CACHE_NAME = "rosy-school-v7";
 const OFFLINE_URL = "/offline/";
 const PRECACHE_URLS = [
   "/",
   "/offline/",
-  "/static/css/main.css",
-  "/static/js/app.js",
+  "{% static 'css/main.css' %}?v=20261215-pwa5",
+  "{% static 'js/app.js' %}?v=20261215-pwa5",
+  "{% static 'icons/icon-192x192.png' %}",
+  "{% static 'icons/icon-512x512.png' %}",
   "/manifest.json"
 ];
 
