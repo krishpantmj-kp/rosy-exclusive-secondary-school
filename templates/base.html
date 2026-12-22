@@ -127,7 +127,6 @@
   <header class="navbar navbar-glass">
     <div class="container nav-inner nav-glass-pill">
       <a href="{% url 'home' %}" class="brand">
-        {% if school.logo %}
           <style>
             @keyframes rosyLogoSpin {
               from { transform: rotate(0deg); }
@@ -172,9 +171,12 @@
             }
           </style>
           <span class="brand-logo-wrap">
-            <img src="{{ school.logo.url }}" alt="{{ school.school_name }} Logo" class="brand-logo" width="52" height="52">
+            {% if school.logo %}
+              <img src="{{ school.logo.url }}" alt="{{ school.school_name }} Logo" class="brand-logo" width="52" height="52">
+            {% else %}
+              <img src="{% static 'images/rosy-logo.webp' %}" alt="{{ school.school_name }} Logo" class="brand-logo" width="52" height="52">
+            {% endif %}
           </span>
-        {% endif %}
         <div>
           <div class="brand-title">{{ school.school_name }}</div>
           <div class="brand-sub">Estd. {{ school.established_bs }} • Krishnapur-04, Kanchanpur</div>

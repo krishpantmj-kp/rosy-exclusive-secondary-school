@@ -11,6 +11,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 DJANGO_ENV = os.getenv("DJANGO_ENV", "development")
+IS_PRODUCTION = DJANGO_ENV.lower() == "production"
 IS_PRODUCTION = DJANGO_ENV == "production"
 DEBUG = os.getenv("DEBUG", "False" if IS_PRODUCTION else "True").lower() in ("true", "1", "yes")
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-insecure-key-change-in-production")
