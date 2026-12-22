@@ -18,42 +18,53 @@
       <p>Explore the grade levels and streams available at {{ school.school_name }}.</p>
     </div>
     {% if programs %}
-    <div class="auto-carousel program-carousel" data-auto-slider role="region" aria-label="Academic programs"
-      aria-roledescription="carousel">
-      <div class="auto-carousel-viewport">
-        <div class="auto-carousel-track">
-          {% for program in programs %}
-          <article class="card auto-carousel-slide program-slide" data-slider-slide role="group"
-            aria-roledescription="slide" aria-label="{{ program.name }}">
+    <style>
+      @keyframes academicsSlideLeft {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-50%, 0, 0); }
+      }
+      .academics-strip-track {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: max-content;
+        gap: 1.25rem;
+        will-change: transform;
+        animation: academicsSlideLeft 28s linear infinite !important;
+      }
+    </style>
+    <div style="width: 100%; overflow: hidden;">
+      <div class="academics-strip-track">
+        {% for program in programs %}
+          <article class="card" style="flex: 0 0 290px; width: 290px; display: flex; flex-direction: column; justify-content: space-between; margin: 0;">
             <div>
               {% if program.image %}
-              <img src="{{ program.image.url }}" alt="{{ program.name }}" class="program-slide-image" loading="lazy">
+                <img src="{{ program.image.url }}" alt="{{ program.name }}" class="program-slide-image" decoding="async">
               {% endif %}
-              <div class="feature-icon mv-icon" aria-hidden="true">
-                {% if program.level == 'pre_primary' %}🌱{% elif program.level == 'primary' %}📚{% elif program.level ==
-                'lower_secondary' %}🔬{% elif program.level == 'secondary' %}🎓{% else %}🏛️{% endif %}
+              <div class="feature-icon mv-icon" style="margin-bottom: 0.75rem;" aria-hidden="true">
+                {% if program.level == 'pre_primary' %}🌱{% elif program.level == 'primary' %}📚{% elif program.level == 'lower_secondary' %}🔬{% elif program.level == 'secondary' %}🎓{% else %}🏛️{% endif %}
               </div>
               <h3>{{ program.name }}</h3>
-              <p>{{ program.summary|truncatewords:22 }}</p>
+              <p style="font-size:0.9rem; color:var(--text-muted);">{{ program.summary|truncatewords:22 }}</p>
             </div>
-            <a href="{% url 'program_detail' program.slug %}" class="btn btn-outline-navy">View Program Details</a>
+            <a href="{% url 'program_detail' program.slug %}" class="btn btn-outline-navy" style="margin-top:0.75rem;">View Program Details</a>
           </article>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="auto-carousel-controls" data-slider-controls role="group"
-        aria-label="Academic programs slider controls">
-        <button class="auto-carousel-arrow" type="button" data-slider-previous aria-label="Previous program">‹</button>
-        <div class="auto-carousel-pagination" role="group" aria-label="Choose a program">
-          {% for program in programs %}
-          <button type="button" class="auto-carousel-dot" data-slider-go="{{ forloop.counter0 }}"
-            aria-label="Show {{ program.name }}"
-            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>
-          {% endfor %}
-        </div>
-        <button class="auto-carousel-arrow" type="button" data-slider-next aria-label="Next program">›</button>
-        <button class="auto-carousel-pause" type="button" data-slider-pause aria-label="Pause automatic rotation"
-          aria-pressed="false">Pause</button>
+        {% endfor %}
+        {% for program in programs %}
+          <article class="card" aria-hidden="true" style="flex: 0 0 290px; width: 290px; display: flex; flex-direction: column; justify-content: space-between; margin: 0;">
+            <div>
+              {% if program.image %}
+                <img src="{{ program.image.url }}" alt="" class="program-slide-image" decoding="async">
+              {% endif %}
+              <div class="feature-icon mv-icon" style="margin-bottom: 0.75rem;">
+                {% if program.level == 'pre_primary' %}🌱{% elif program.level == 'primary' %}📚{% elif program.level == 'lower_secondary' %}🔬{% elif program.level == 'secondary' %}🎓{% else %}🏛️{% endif %}
+              </div>
+              <h3>{{ program.name }}</h3>
+              <p style="font-size:0.9rem; color:var(--text-muted);">{{ program.summary|truncatewords:22 }}</p>
+            </div>
+            <a href="{% url 'program_detail' program.slug %}" class="btn btn-outline-navy" style="margin-top:0.75rem;" tabindex="-1">View Program Details</a>
+          </article>
+        {% endfor %}
       </div>
     </div>
     {% else %}

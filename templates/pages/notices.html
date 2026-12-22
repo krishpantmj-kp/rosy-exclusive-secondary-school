@@ -23,7 +23,12 @@
           </div>
           <h3><a href="{% url 'notice_detail' notice.slug %}">{{ notice.title }}</a></h3>
           <p>{{ notice.summary|default:notice.content|truncatewords:28 }}</p>
-          <a href="{% url 'notice_detail' notice.slug %}" class="btn btn-outline">Read Full Notice</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
+            <a href="{% url 'notice_detail' notice.slug %}" class="btn btn-outline">Read Full Notice</a>
+            {% if notice.attachment %}
+              <a href="{{ notice.attachment.url }}" class="btn btn-navy" download>Download</a>
+            {% endif %}
+          </div>
         </article>
       {% empty %}
         <div class="card">
@@ -47,11 +52,6 @@
         <h3>📊 Exam Results</h3>
         <p>Check published term and board examination result notices.</p>
         <a href="{% url 'exam_results' %}" class="btn btn-outline" style="margin-top:0.5rem;">View Results</a>
-      </div>
-      <div class="info-tile reveal stagger-3">
-        <h3>📥 Downloads</h3>
-        <p>Access academic calendars, forms, and school documents.</p>
-        <a href="{% url 'downloads' %}" class="btn btn-outline" style="margin-top:0.5rem;">View Downloads</a>
       </div>
     </div>
   </div>

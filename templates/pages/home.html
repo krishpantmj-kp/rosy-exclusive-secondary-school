@@ -1,6 +1,135 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block extra_head %}
+  <link rel="preload" as="image" href="{% static 'images/hero-school-bg.jpg' %}">
+  <style>
+    .hero-cinematic .hero-bg {
+      filter: none !important;
+      opacity: 1 !important;
+    }
+    .hero-cinematic .hero-overlay.hero-gradient-animated {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.55) 0%, rgba(30, 27, 75, 0.42) 55%, rgba(15, 23, 42, 0.6) 100%) !important;
+      backdrop-filter: none !important;
+    }
+    .hero-cinematic .hero-title-modern {
+      font-size: clamp(2rem, 4.2vw, 3.35rem) !important;
+      line-height: 1.15 !important;
+      letter-spacing: -0.02em !important;
+    }
+    .hero-cinematic .hero-content p {
+      font-size: clamp(0.95rem, 1.35vw, 1.12rem) !important;
+      line-height: 1.65 !important;
+      max-width: 640px !important;
+      color: rgba(255, 255, 255, 0.92) !important;
+    }
+    @media (max-width: 768px) {
+      .navbar-glass .nav-glass-pill {
+        padding: 0.5rem 0.75rem !important;
+      }
+      .navbar-glass .brand-title {
+        font-size: 0.92rem !important;
+        line-height: 1.2 !important;
+      }
+      .navbar-glass .brand-sub {
+        font-size: 0.72rem !important;
+      }
+      .navbar-glass .nav-toggle {
+        width: 40px !important;
+        height: 40px !important;
+        flex-shrink: 0 !important;
+      }
+      .hero-cinematic {
+        min-height: auto !important;
+        padding: 0.75rem 0 1.5rem !important;
+      }
+      .hero-cinematic .hero-content {
+        padding-top: 0.25rem !important;
+        text-align: center !important;
+        align-items: center !important;
+      }
+      .hero-cinematic .hero-badge-glass {
+        font-size: 0.68rem !important;
+        padding: 0.35rem 0.85rem !important;
+        margin: 0 auto 0.75rem !important;
+      }
+      .hero-cinematic .hero-title-modern {
+        font-size: clamp(1.75rem, 6.5vw, 2.15rem) !important;
+        line-height: 1.14 !important;
+        margin-bottom: 0.4rem !important;
+      }
+      .hero-cinematic .hero-since {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.65rem !important;
+        font-size: 0.9rem !important;
+        font-style: italic !important;
+        margin-bottom: 0.6rem !important;
+      }
+      .hero-cinematic .hero-since::before,
+      .hero-cinematic .hero-since::after {
+        content: "";
+        height: 1px;
+        width: 36px;
+        background: rgba(255, 255, 255, 0.35);
+      }
+      .hero-cinematic .hero-content p {
+        font-size: 0.9rem !important;
+        line-height: 1.5 !important;
+        margin: 0 auto 1rem !important;
+      }
+      .hero-cinematic .hero-actions {
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+        gap: 0.6rem !important;
+      }
+      .hero-cinematic .hero-actions .btn {
+        width: 100% !important;
+        max-width: 285px !important;
+        min-height: 44px !important;
+        border-radius: 999px !important;
+      }
+      .hero-cinematic .hero-stats-glass {
+        margin-top: 1.25rem !important;
+        padding: 0.75rem !important;
+        border-radius: 1rem !important;
+        overflow: visible !important;
+      }
+      .hero-cinematic .hero-stats-track {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.65rem !important;
+        transform: none !important;
+        width: 100% !important;
+      }
+      .hero-cinematic .hero-stat-item {
+        min-width: 0 !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        gap: 0.25rem !important;
+        padding: 0.7rem 0.5rem !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        border-radius: 0.75rem !important;
+        overflow: hidden !important;
+      }
+      .hero-cinematic .hero-stat-item strong {
+        font-size: clamp(0.95rem, 3.8vw, 1.15rem) !important;
+        line-height: 1.2 !important;
+      }
+      .hero-cinematic .hero-stat-item span {
+        font-size: clamp(0.7rem, 2.8vw, 0.82rem) !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+      }
+    }
+  </style>
+{% endblock %}
+
 {% block content %}
 <!-- 1. Cinematic Hero -->
 <section class="hero hero-cinematic">
@@ -76,13 +205,29 @@
 <section class="section">
   <div class="container split reveal">
     <div>
-      <span class="eyebrow">Welcome to Rosy Exclusive</span>
+      <style>
+        @keyframes rosyShimmer {
+          0% { background-position: 0% 50%; transform: translateY(0px); }
+          50% { background-position: 100% 50%; transform: translateY(-2px); }
+          100% { background-position: 0% 50%; transform: translateY(0px); }
+        }
+        .rosy-welcome-eyebrow {
+          display: inline-block;
+          font-size: clamp(1.15rem, 2.5vw, 1.65rem) !important;
+          font-weight: 800 !important;
+          letter-spacing: 0.08em !important;
+          background: linear-gradient(90deg, #b91c1c, #ea580c, #4f46e5, #b91c1c);
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent !important;
+          animation: rosyShimmer 4s ease-in-out infinite;
+          margin-bottom: 0.5rem;
+        }
+      </style>
+      <span class="eyebrow rosy-welcome-eyebrow">Welcome to Rosy Exclusive</span>
       <h2>A Legacy of Discipline &amp; Academic Excellence</h2>
       <p style="color: var(--text-muted); font-size: 1.05rem;">{{ school.about_intro }}</p>
-      <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-        <a href="{% url 'about' %}" class="btn btn-navy">About Us</a>
-        <a href="{% url 'contact' %}" class="btn btn-outline-navy">Visit Campus</a>
-      </div>
     </div>
     <div>
       {% if school.hero_image %}
@@ -122,15 +267,17 @@
     <p class="section-intro">Explore Rosy's learning journey, from foundational years through higher secondary study.</p>
     <div class="programs-row" style="margin-top: 2rem;">
       {% for prog in programs %}
-        <article class="card reveal stagger-{{ forloop.counter }}" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <article class="card card-program-modern reveal stagger-{{ forloop.counter }}" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
-            <span class="badge">{{ prog.get_level_display }}</span>
-            <h3 style="margin-top: 0.75rem; font-size: 1.08rem;">{{ prog.name }}</h3>
+            <div class="feature-icon mv-icon" style="margin-bottom: 0.9rem;" aria-hidden="true">
+              {% if prog.level == 'pre_primary' %}🌱{% elif prog.level == 'primary' %}📚{% elif prog.level == 'lower_secondary' %}🔬{% elif prog.level == 'secondary' %}🎓{% else %}🏛️{% endif %}
+            </div>
+            <h3 style="margin-top: 0; font-size: 1.08rem; color: #1B3278;">{{ prog.name }}</h3>
             <p style="color: var(--text-muted); font-size: 0.9rem;">{{ prog.summary }}</p>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 1.25rem; flex-wrap: wrap;">
-            <a href="{% url 'program_detail' prog.slug %}" style="font-weight: 600; font-size: 0.85rem; white-space: nowrap;">Curriculum &rsaquo;</a>
-            <a href="{% url 'admissions' %}" class="btn btn-navy" style="padding: 0.4rem 0.85rem; font-size: 0.82rem; white-space: nowrap;">Enroll Now</a>
+            <a href="{% url 'program_detail' prog.slug %}" style="font-weight: 600; font-size: 0.85rem; white-space: nowrap; color: #4F46E5;">Curriculum &rsaquo;</a>
+            <a href="{% url 'admissions' %}" class="btn btn-navy" style="padding: 0.42rem 0.9rem; font-size: 0.82rem; white-space: nowrap; border-radius: 999px;">Enroll Now</a>
           </div>
         </article>
       {% endfor %}
@@ -190,17 +337,22 @@
     <span class="eyebrow">Our Strengths</span>
     <h2>Why Choose Rosy Exclusive</h2>
     <p class="section-intro">Strong teaching, supportive mentorship, and opportunities to grow beyond the classroom.</p>
-    <div class="auto-carousel why-carousel" data-auto-slider data-slider-uninterrupted role="region" aria-label="Why choose Rosy" aria-roledescription="carousel">
-      <div class="auto-carousel-viewport">
-        <div class="auto-carousel-track">
-          {% for item in why_items %}
-            <article class="feature-card why-slide-card auto-carousel-slide" data-slider-slide role="group" aria-roledescription="slide" aria-label="{{ item.title }}">
-              <div class="feature-icon" aria-hidden="true">★</div>
-              <h3>{{ item.title }}</h3>
-              <p style="color: var(--text-muted); margin: 0; font-size: 0.92rem;">{{ item.description }}</p>
-            </article>
-          {% endfor %}
-        </div>
+    <div style="width: 100%; overflow: hidden; margin-top: 2rem;">
+      <div class="home-gallery-track" style="gap: 1.25rem;">
+        {% for item in why_items %}
+          <article class="feature-card why-slide-card" style="flex: 0 0 270px; width: 270px;">
+            <div class="feature-icon" aria-hidden="true">★</div>
+            <h3>{{ item.title }}</h3>
+            <p style="color: var(--text-muted); margin: 0; font-size: 0.92rem;">{{ item.description }}</p>
+          </article>
+        {% endfor %}
+        {% for item in why_items %}
+          <article class="feature-card why-slide-card" style="flex: 0 0 270px; width: 270px;" aria-hidden="true">
+            <div class="feature-icon">★</div>
+            <h3>{{ item.title }}</h3>
+            <p style="color: var(--text-muted); margin: 0; font-size: 0.92rem;">{{ item.description }}</p>
+          </article>
+        {% endfor %}
       </div>
     </div>
   </div>
@@ -343,6 +495,39 @@
         <a href="{% url 'admissions' %}" class="btn btn-primary" style="background: #fff; color: #1B3278;">Apply for Admission</a>
         <a href="{% url 'contact' %}" class="btn btn-outline" style="border-color: #fff; color: #fff;">Contact Us</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Continuous Student Photo Strip Above Footer -->
+<style>
+  @keyframes homeGallerySlide {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+  .home-gallery-track {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: max-content;
+    gap: 1rem;
+    will-change: transform;
+    animation: homeGallerySlide 28s linear infinite !important;
+  }
+</style>
+<section class="section" style="background: #FFFFFF; padding: 2.25rem 0; overflow: hidden;">
+  <div style="width: 100%; overflow: hidden;">
+    <div class="home-gallery-track">
+      {% for i in "1234567" %}
+        <div style="flex: 0 0 260px; width: 260px; height: 165px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);">
+          <img src="{% static 'images/gallery/student-'|add:i|add:'.jpg' %}" alt="{{ school.school_name }} Students" style="width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.04) saturate(1.06);" decoding="async">
+        </div>
+      {% endfor %}
+      {% for i in "1234567" %}
+        <div style="flex: 0 0 260px; width: 260px; height: 165px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);" aria-hidden="true">
+          <img src="{% static 'images/gallery/student-'|add:i|add:'.jpg' %}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.04) saturate(1.06);" decoding="async">
+        </div>
+      {% endfor %}
     </div>
   </div>
 </section>

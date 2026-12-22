@@ -1,0 +1,6 @@
+/* Hide Unfold command palette modal if stuck open */
+[x-data*="command"],
+#command-palette,
+div[x-show="commandOpen"] {
+  display: none !important;
+}

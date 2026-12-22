@@ -1,0 +1,28 @@
+{% extends "unfold/layouts/base.html" %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <style>
+    [x-cloak],
+    #nav-sidebar [x-show],
+    [x-show="filterOpen"] {
+      display: none !important;
+    }
+    @media (min-width: 768px) {
+      #main {
+        margin-left: 0 !important;
+        padding-left: 18rem !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+    }
+    @media (max-width: 767px) {
+      #main {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+    }
+  </style>
+{% endblock %}

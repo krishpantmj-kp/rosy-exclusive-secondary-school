@@ -39,8 +39,7 @@
   <div class="container">
     <div class="journey-horizontal">
       <div class="journey-intro reveal-left">
-        <span class="journey-pill">Our History</span>
-        <h2 style="margin: 0.75rem 0 0.5rem; white-space: nowrap;">Our Journey</h2>
+        <h2 style="margin: 0 0 0.5rem; white-space: nowrap;">Our Journey</h2>
         <p style="color: var(--text-muted); margin-bottom: 1rem;">A journey of dedication, growth and commitment to education.</p>
         <span class="journey-pill">Since {{ school.established_bs }}</span>
       </div>
@@ -92,44 +91,6 @@
         <div style="color: var(--text-muted); font-size: 0.9rem;">{{ school.school_name }}</div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- 5. Our School Community -->
-<section class="section section-alt">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">People</span>
-      <h2>Our School Community</h2>
-      <p>Students, teachers, and administrative staff working together at {{ school.school_name }}.</p>
-    </div>
-    {% if stats %}
-      <div class="grid grid-4" style="margin-bottom: 2.25rem;">
-        {% for s in stats %}
-          <div class="card reveal stagger-{{ forloop.counter }}" style="text-align: center;">
-            <div style="font-size: 2rem; font-weight: 700; color: #1B3278;" data-count-target="{{ s.value }}{{ s.suffix }}">{{ s.value }}{{ s.suffix }}</div>
-            <div style="font-weight: 600; margin-top: 0.35rem; color: var(--text-muted);">{{ s.label }}</div>
-          </div>
-        {% endfor %}
-      </div>
-    {% endif %}
-    {% if leadership %}
-      <div class="grid grid-3">
-        {% for member in leadership %}
-          <article class="card reveal stagger-{{ forloop.counter }}" style="text-align: center;">
-            {% if member.photo %}
-              <img src="{{ member.photo.url }}" alt="{{ member.name }}" style="width: 105px; height: 105px; object-fit: cover; border-radius: 999px; margin: 0 auto 0.9rem;" loading="lazy">
-            {% endif %}
-            <h3>{{ member.name }}</h3>
-            <p style="font-weight: 600; color: #1B3278; margin-bottom: 0.25rem;">{{ member.designation }}</p>
-            {% if member.department %}<p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">{{ member.department }}</p>{% endif %}
-          </article>
-        {% endfor %}
-      </div>
-      <div style="text-align: center; margin-top: 1.75rem;">
-        <a href="{% url 'faculty' %}" class="btn btn-outline">Meet Full Faculty &amp; Staff</a>
-      </div>
-    {% endif %}
   </div>
 </section>
 

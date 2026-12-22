@@ -9,11 +9,79 @@
 </section>
 <section class="section">
   <div class="container">
-    <form method="get" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem;">
-      <input type="search" name="q" value="{{ q }}" placeholder="Search result notice..." class="form-input" style="max-width: 320px;">
-      <input type="text" name="level" value="{{ level }}" placeholder="Academic level..." class="form-input" style="max-width: 240px;">
-      <button type="submit" class="btn btn-navy">Filter</button>
-    </form>
+    <div class="card" style="margin-bottom: 2.5rem; border: 1px solid #e2e8f0; background: #f8fafc;">
+      <h2 style="margin-top: 0;">Check Your Exam Grade Sheet</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1.25rem;">Enter your Roll Number and Date of Birth to view and print your official grade sheet.</p>
+      <form method="get" style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+        <input type="text" name="roll_number" value="{{ roll_number }}" placeholder="Roll Number (e.g. 12)" class="form-input" style="max-width: 240px;" required>
+        <input type="date" name="date_of_birth" value="{{ date_of_birth }}" aria-label="Date of Birth" class="form-input" style="max-width: 220px;" required>
+        <button type="submit" class="btn btn-navy">View Grade Sheet</button>
+      </form>
+
+      {% if lookup_error %}
+        <div style="margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 0.5rem; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;">
+          {{ lookup_error }}
+        </div>
+      {% endif %}
+
+      {% if grade_sheet %}
+        <div id="printable-gradesheet" style="margin-top: 1.5rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 0.75rem; padding: 1.5rem;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1rem;">
+            <div>
+              <h3 style="margin: 0;">{{ grade_sheet.student_name }}</h3>
+              <p style="margin: 0.35rem 0 0; color: var(--text-muted);">
+                <strong>Class:</strong> {{ grade_sheet.grade_class }} &nbsp;|&nbsp;
+                <strong>Exam:</strong> {{ grade_sheet.exam_term }} ({{ grade_sheet.exam_year }})
+              </p>
+              <p style="margin: 0.25rem 0 0; color: var(--text-muted);">
+                <strong>Roll No:</strong> {{ grade_sheet.roll_number }} &nbsp;|&nbsp;
+                <strong>DOB:</strong> {{ grade_sheet.date_of_birth|date:"Y-m-d" }}
+              </p>
+            </div>
+            <div style="text-align: right;">
+              <span class="badge" style="font-size: 0.9rem;">Status: {{ grade_sheet.get_result_status_display }}</span>
+              {% if grade_sheet.gpa %}<div style="margin-top: 0.5rem; font-weight: 700; font-size: 1.1rem;">GPA: {{ grade_sheet.gpa }}{% if grade_sheet.overall_grade %} ({{ grade_sheet.overall_grade }}){% endif %}</div>{% endif %}
+            </div>
+          </div>
+
+          {% if grade_sheet.subjects.all %}
+            <div style="overflow-x: auto;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+                <thead>
+                  <tr style="background: #f1f5f9; text-align: left;">
+                    <th style="padding: 0.65rem 0.75rem; border-bottom: 1px solid #cbd5e1;">Subject</th>
+                    <th style="padding: 0.65rem 0.75rem; border-bottom: 1px solid #cbd5e1;">Full Marks</th>
+                    <th style="padding: 0.65rem 0.75rem; border-bottom: 1px solid #cbd5e1;">Pass Marks</th>
+                    <th style="padding: 0.65rem 0.75rem; border-bottom: 1px solid #cbd5e1;">Obtained Marks</th>
+                    <th style="padding: 0.65rem 0.75rem; border-bottom: 1px solid #cbd5e1;">Grade</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for sub in grade_sheet.subjects.all %}
+                    <tr>
+                      <td style="padding: 0.6rem 0.75rem; border-bottom: 1px solid #e2e8f0;">{{ sub.subject_name }}</td>
+                      <td style="padding: 0.6rem 0.75rem; border-bottom: 1px solid #e2e8f0;">{{ sub.full_marks }}</td>
+                      <td style="padding: 0.6rem 0.75rem; border-bottom: 1px solid #e2e8f0;">{{ sub.pass_marks }}</td>
+                      <td style="padding: 0.6rem 0.75rem; border-bottom: 1px solid #e2e8f0; font-weight: 600;">{{ sub.obtained_marks }}</td>
+                      <td style="padding: 0.6rem 0.75rem; border-bottom: 1px solid #e2e8f0;">{{ sub.grade|default:"-" }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% endif %}
+
+          {% if grade_sheet.remarks %}
+            <p style="margin-top: 1rem; color: var(--text-muted);"><strong>Remarks:</strong> {{ grade_sheet.remarks }}</p>
+          {% endif %}
+
+          <div style="margin-top: 1.25rem;">
+            <button type="button" onclick="window.print()" class="btn btn-navy">Print Grade Sheet</button>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
     <div class="grid grid-2">
       {% for res in results %}
         <article class="card">

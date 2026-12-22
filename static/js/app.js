@@ -521,3 +521,213 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 })();
+
+
+/* Auto-prompt Notifications & Install App Suggestion Banner (2-minute Later cooldown) */
+(() => {
+  const isStandalone = () =>
+    window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+  // 1. Prompt for Notifications immediately on open, and auto-subscribe to Web Push when granted
+  const ensurePushSubscribed = async () => {
+    try {
+      if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
+      const vapidKey = document.body?.dataset?.vapidKey;
+      const csrf = document.body?.dataset?.csrf;
+      if (!vapidKey) return;
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        const padding = "=".repeat((4 - (vapidKey.length % 4)) % 4);
+        const base64 = (vapidKey + padding).replace(/-/g, "+").replace(/_/g, "/");
+        const raw = atob(base64);
+        const keyBytes = Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
+        sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes });
+      }
+      await fetch("/api/push/subscribe/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-CSRFToken": csrf || "" },
+        body: JSON.stringify(sub.toJSON()),
+      });
+    } catch (err) {
+      console.warn("Auto push subscribe skipped:", err);
+    }
+  };
+
+  const requestNotif = () => {
+    if (!("Notification" in window)) return;
+    if (Notification.permission === "granted") {
+      ensurePushSubscribed();
+      return;
+    }
+    if (Notification.permission === "default") {
+      // Show a clean tap-to-allow bar so mobile browsers (Android/iOS) allow requestPermission() on click
+      if (document.getElementById("rosyNotifPrompt")) return;
+      const bar = document.createElement("div");
+      bar.id = "rosyNotifPrompt";
+      bar.style.cssText = [
+        "position: fixed",
+        "top: 0.75rem",
+        "left: 1rem",
+        "right: 1rem",
+        "margin: 0 auto",
+        "max-width: 380px",
+        "z-index: 10000",
+        "background: #1e1b4b",
+        "color: #ffffff",
+        "padding: 0.85rem 1rem",
+        "border-radius: 0.85rem",
+        "box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35)",
+        "display: flex",
+        "align-items: center",
+        "justify-content: space-between",
+        "gap: 0.75rem",
+        "font-family: inherit",
+      ].join(";");
+      bar.innerHTML = `
+        <div style="font-size: 0.84rem; line-height: 1.35;"><strong>School Alerts:</strong> Get instant notice notifications.</div>
+        <div style="display: flex; gap: 0.4rem; flex-shrink: 0;">
+          <button type="button" id="rosyNotifBlockBtn" style="padding: 0.4rem 0.65rem; border-radius: 0.45rem; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #e2e8f0; font-size: 0.78rem; cursor: pointer;">Later</button>
+          <button type="button" id="rosyNotifAllowBtn" style="padding: 0.4rem 0.8rem; border-radius: 0.45rem; border: none; background: #4f46e5; color: #ffffff; font-size: 0.78rem; font-weight: 600; cursor: pointer;">Allow</button>
+        </div>
+      `;
+      document.body.appendChild(bar);
+      document.getElementById("rosyNotifAllowBtn")?.addEventListener("click", () => {
+        bar.remove();
+        Notification.requestPermission()
+          .then((perm) => {
+            if (perm === "granted") ensurePushSubscribed();
+          })
+          .catch(() => {});
+      });
+      document.getElementById("rosyNotifBlockBtn")?.addEventListener("click", () => {
+        bar.remove();
+      });
+    }
+  };
+  requestNotif();
+
+  // 2. Install App Suggestion Banner with "Install" and "Later" (2 min cooldown, mobile only)
+  const isMobileDevice = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const INSTALLED_KEY = "rosy_app_installed";
+  const isInstalled = () => isStandalone() || localStorage.getItem(INSTALLED_KEY) === "1";
+  if (!isMobileDevice() || isInstalled()) return;
+
+  const LATER_KEY = "rosy_install_later_at";
+  const COOLDOWN_MS = 2 * 60 * 1000;
+
+  const banner = document.createElement("div");
+  banner.id = "rosyInstallBanner";
+  banner.style.cssText = [
+    "position: fixed",
+    "bottom: 1rem",
+    "right: 1rem",
+    "left: 1rem",
+    "margin: 0 auto",
+    "z-index: 9999",
+    "max-width: 360px",
+    "background: #0f172a",
+    "color: #ffffff",
+    "padding: 1rem 1.15rem",
+    "border-radius: 0.85rem",
+    "box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35)",
+    "display: none",
+    "flex-direction: column",
+    "gap: 0.75rem",
+    "font-family: inherit",
+  ].join(";");
+
+  banner.innerHTML = `
+    <div style="font-weight: 700; font-size: 0.95rem;">Install Rosy Exclusive English Boarding School App</div>
+    <div id="rosyInstallMsg" style="font-size: 0.82rem; color: #cbd5e1;">Get quick access to notices, exam results, and school updates.</div>
+    <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+      <button type="button" id="rosyLaterBtn" style="padding: 0.45rem 0.85rem; border-radius: 0.5rem; border: 1px solid #475569; background: transparent; color: #e2e8f0; cursor: pointer; font-size: 0.82rem; font-weight: 600;">Later</button>
+      <button type="button" id="rosyInstallNowBtn" style="padding: 0.45rem 0.95rem; border-radius: 0.5rem; border: none; background: #4f46e5; color: #ffffff; cursor: pointer; font-size: 0.82rem; font-weight: 600;">Install</button>
+    </div>
+  `;
+  document.body.appendChild(banner);
+
+  const showBanner = () => {
+    if (!isInstalled()) banner.style.display = "flex";
+  };
+
+  const scheduleNextPrompt = () => {
+    const lastLater = Number(localStorage.getItem(LATER_KEY) || 0);
+    const elapsed = Date.now() - lastLater;
+    if (!lastLater || elapsed >= COOLDOWN_MS) {
+      setTimeout(showBanner, 800);
+    } else {
+      setTimeout(showBanner, COOLDOWN_MS - elapsed);
+    }
+  };
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    window.__rosyDeferredPrompt = e;
+    scheduleNextPrompt();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    window.__rosyDeferredPrompt = null;
+    localStorage.setItem(INSTALLED_KEY, "1");
+    banner.style.display = "none";
+  });
+
+  document.getElementById("rosyInstallNowBtn")?.addEventListener("click", async () => {
+    const promptEvent = window.__rosyDeferredPrompt;
+    if (promptEvent) {
+      window.__rosyDeferredPrompt = null;
+      try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice.outcome === "accepted") {
+          localStorage.setItem(INSTALLED_KEY, "1");
+          banner.style.display = "none";
+        }
+      } catch (err) {
+        console.error("Install prompt failed:", err);
+      }
+      return;
+    }
+    const msg = document.getElementById("rosyInstallMsg");
+    if (msg) {
+      msg.textContent = "Tap your browser menu (⋮ or Share) and select 'Install app' or 'Add to Home Screen'.";
+    }
+  });
+
+  document.getElementById("rosyLaterBtn")?.addEventListener("click", () => {
+    banner.style.display = "none";
+    localStorage.setItem(LATER_KEY, String(Date.now()));
+    setTimeout(showBanner, COOLDOWN_MS);
+  });
+
+  scheduleNextPrompt();
+})();
+
+
+/* Smart Auto-Hide Header on Mobile Scroll */
+(() => {
+  const navbar = document.querySelector(".navbar");
+  if (!navbar) return;
+
+  navbar.style.transition = "transform 0.25s ease";
+  let lastY = window.scrollY || 0;
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (window.innerWidth > 960) {
+        navbar.style.transform = "";
+        return;
+      }
+      const currentY = window.scrollY || 0;
+      if (currentY > lastY && currentY > 80) {
+        navbar.style.transform = "translateY(-100%)";
+      } else {
+        navbar.style.transform = "translateY(0)";
+      }
+      lastY = currentY <= 0 ? 0 : currentY;
+    },
+    { passive: true }
+  );
+})();

@@ -1,5 +1,11 @@
+import threading
+
 from django.contrib import admin
+from django.db import transaction
 from unfold.admin import ModelAdmin, TabularInline
+
+from notifications.models import NotificationCampaign
+from notifications.tasks import send_campaign_notifications
 
 from .models import DownloadDocument, Event, GalleryAlbum, GalleryImage, Notice
 
@@ -16,6 +22,25 @@ class NoticeAdmin(ModelAdmin):
     list_editable = ("is_pinned", "is_published")
     prepopulated_fields = {"slug": ("title",)}
     search_fields = ("title", "summary")
+
+    def save_model(self, request, obj, form, change):
+        was_published = False
+        if change and obj.pk:
+            was_published = Notice.objects.filter(pk=obj.pk, is_published=True).exists()
+        super().save_model(request, obj, form, change)
+        if obj.is_published and (not change or not was_published):
+            campaign = NotificationCampaign.objects.create(
+                title=obj.title[:140],
+                body=(obj.summary or "New notice published on Rosy Exclusive Secondary School.")[:240],
+                url=f"/notices/{obj.slug}/" if obj.slug else "/notices/",
+            )
+            transaction.on_commit(
+                lambda cid=campaign.id: threading.Thread(
+                    target=send_campaign_notifications,
+                    args=(cid,),
+                    daemon=True,
+                ).start()
+            )
 
 
 @admin.register(Event)

@@ -63,6 +63,10 @@ self.addEventListener("push", (event) => {
       body: data.body,
       icon: data.icon || "/static/icons/icon-192x192.png",
       badge: data.badge || "/static/icons/icon-192x192.png",
+      silent: false,
+      vibrate: [200, 100, 200],
+      tag: "rosy-notice-" + Date.now(),
+      renotify: true,
       data: { url: data.url || "/" }
     })
   );

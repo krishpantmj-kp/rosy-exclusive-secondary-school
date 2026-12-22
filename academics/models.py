@@ -165,3 +165,57 @@ class ExamResultNotice(models.Model):
 
     def __str__(self):
         return f"{self.title} ({self.exam_year})"
+
+
+class StudentGradeSheet(models.Model):
+    """Stores an individual student's exam result for Roll Number + DOB lookup."""
+
+    student_name = models.CharField(max_length=150)
+    roll_number = models.CharField(max_length=40, db_index=True)
+    date_of_birth = models.DateField(db_index=True, help_text="Student's Date of Birth (YYYY-MM-DD)")
+    grade_class = models.CharField(max_length=60, help_text="e.g. Grade 10, +2 Science")
+    exam_term = models.CharField(max_length=100, default="Final Examination", help_text="e.g. First Terminal, Final Examination")
+    exam_year = models.CharField(max_length=20, default="2083", db_index=True)
+    gpa = models.DecimalField(max_digits=4, decimal_places=2, blank=True, null=True)
+    overall_grade = models.CharField(max_length=10, blank=True, help_text="e.g. A+, A, B+")
+    result_status = models.CharField(
+        max_length=20,
+        choices=[("PASS", "Pass"), ("FAIL", "Fail"), ("WITHHELD", "Withheld")],
+        default="PASS",
+    )
+    remarks = models.CharField(max_length=255, blank=True)
+    is_published = models.BooleanField(default=True, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Student Grade Sheet"
+        verbose_name_plural = "Student Grade Sheets"
+        unique_together = ("roll_number", "date_of_birth", "exam_term", "exam_year")
+
+    def __str__(self):
+        return f"{self.student_name} (Roll: {self.roll_number} | DOB: {self.date_of_birth})"
+
+
+class SubjectGrade(models.Model):
+    """Individual subject row on a StudentGradeSheet."""
+
+    grade_sheet = models.ForeignKey(
+        StudentGradeSheet,
+        on_delete=models.CASCADE,
+        related_name="subjects",
+    )
+    subject_name = models.CharField(max_length=120)
+    full_marks = models.PositiveIntegerField(default=100)
+    pass_marks = models.PositiveIntegerField(default=40)
+    obtained_marks = models.DecimalField(max_digits=5, decimal_places=2)
+    grade = models.CharField(max_length=10, blank=True, help_text="e.g. A+, A, B+")
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Subject Grade"
+        verbose_name_plural = "Subject Grades"
+
+    def __str__(self):
+        return f"{self.subject_name}: {self.obtained_marks}"

@@ -2,6 +2,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    window.__rosyDeferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      window.__rosyDeferredPrompt = e;
+    });
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ meta_title|default:school.school_name }}</title>
@@ -14,8 +21,80 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" href="{% static 'icons/icon-192x192.png' %}" type="image/png">
   <link rel="apple-touch-icon" href="{% static 'icons/icon-192x192.png' %}">
-  <link rel="stylesheet" href="{% static 'css/main.css' %}?v=20261216-v3">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}?v=20261217-v1">
   {% block extra_head %}{% endblock %}
+  <style>
+    @media (max-width: 960px) {
+      .navbar-glass {
+        padding: 0.5rem 0.65rem !important;
+      }
+      .nav-glass-pill {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(27, 50, 120, 0.88)) !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+        border-radius: 18px !important;
+        padding: 0.55rem 0.85rem !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35) !important;
+      }
+      .navbar-glass .brand-title {
+        color: #FFFFFF !important;
+        font-size: 0.88rem !important;
+        line-height: 1.2 !important;
+      }
+      .navbar-glass .brand-sub {
+        color: #CBD5E1 !important;
+        font-size: 0.7rem !important;
+      }
+      .navbar-glass .nav-toggle {
+        color: #FFFFFF !important;
+        background: linear-gradient(135deg, #6366F1, #3B82F6) !important;
+        border: none !important;
+        border-radius: 12px !important;
+        width: 40px;
+        height: 40px;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.45);
+      }
+      .hero-cinematic {
+        padding: 1.5rem 0 2.5rem !important;
+      }
+      .navbar-glass .nav-dropdown:not(.open) .nav-dropdown-menu {
+        display: none !important;
+      }
+      .navbar-glass .nav-dropdown.open .nav-dropdown-menu {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        transform: none !important;
+        padding: 0.5rem 0.75rem !important;
+      }
+      .btn, .btn-navy, .btn-outline, .btn-outline-navy, .btn-primary {
+        min-height: 44px;
+        padding: 0.65rem 1.15rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      html, body {
+        overflow-x: hidden;
+      }
+      .navbar-glass .nav-dropdown-menu li,
+      .navbar-glass .nav-dropdown-menu li a {
+        display: block !important;
+        height: auto !important;
+        font-size: 0.95rem !important;
+        line-height: 1.4 !important;
+        color: #FFFFFF !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+      }
+    }
+  </style>
 </head>
 <body data-vapid-key="{{ vapid_public_key }}" data-csrf="{{ csrf_token }}">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -29,6 +108,12 @@
       </div>
       <div class="topbar-actions">
         <a href="tel:{{ school.phone }}">{{ school.phone }}</a>
+        <a href="https://www.facebook.com/rosyexulusive37742/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.728 0 1.325-.597 1.325-1.324V1.325C24 .597 23.403 0 22.675 0z"/>
+          </svg>
+          <span>Facebook</span>
+        </a>
         <button id="openPushSettings" type="button" class="alert-button">
           Alerts
         </button>
@@ -43,7 +128,52 @@
     <div class="container nav-inner nav-glass-pill">
       <a href="{% url 'home' %}" class="brand">
         {% if school.logo %}
-          <img src="{{ school.logo.url }}" alt="{{ school.school_name }} Logo" class="brand-logo" width="52" height="52">
+          <style>
+            @keyframes rosyLogoSpin {
+              from { transform: rotate(0deg); }
+              to { transform: rotate(360deg); }
+            }
+            .brand-logo-wrap {
+              position: relative;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              flex-shrink: 0;
+              width: 56px;
+              height: 56px;
+              aspect-ratio: 1 / 1;
+              padding: 3px;
+              border-radius: 50%;
+            }
+            @media (max-width: 640px) {
+              .brand-logo-wrap {
+                width: 46px;
+                height: 46px;
+              }
+            }
+            .brand-logo-wrap::before {
+              content: "";
+              position: absolute;
+              inset: 0;
+              border-radius: 50%;
+              background: conic-gradient(#FACC15, #4F46E5, #38BDF8, #FACC15);
+              animation: rosyLogoSpin 6s linear infinite;
+              z-index: 0;
+            }
+            .brand-logo-wrap .brand-logo {
+              position: relative;
+              z-index: 1;
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              display: block;
+              border-radius: 50%;
+              background: #ffffff;
+            }
+          </style>
+          <span class="brand-logo-wrap">
+            <img src="{{ school.logo.url }}" alt="{{ school.school_name }} Logo" class="brand-logo" width="52" height="52">
+          </span>
         {% endif %}
         <div>
           <div class="brand-title">{{ school.school_name }}</div>
@@ -68,7 +198,6 @@
               <li><a href="{% url 'achievements' %}">Achievements</a></li>
               <li><a href="{% url 'exam_routines' %}">Exam Routines</a></li>
               <li><a href="{% url 'exam_results' %}">Exam Results</a></li>
-              <li><a href="{% url 'downloads' %}">Downloads</a></li>
               <li><a href="{% url 'faq' %}">FAQ</a></li>
               <li><a href="{% url 'careers' %}">Careers</a></li>
             </ul>
@@ -93,49 +222,77 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer">
-    <div class="container grid grid-4">
+  <footer class="footer footer-modern">
+    <div class="container footer-grid">
       <div class="reveal stagger-1">
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem;">
           {% if school.logo %}
-            <img src="{{ school.logo.url }}" alt="{{ school.school_name }} Logo" class="brand-logo" width="48" height="48" style="border-radius: 999px;">
+            <img src="{{ school.logo.url }}" alt="{{ school.school_name }} Logo" class="brand-logo" width="44" height="44" style="border-radius: 999px;">
           {% endif %}
-          <h3 style="margin: 0;">{{ school.school_name }}</h3>
+          <div>
+            <h3 style="margin: 0; font-size: 1.05rem;">{{ school.school_name }}</h3>
+            <span style="font-size: 0.8rem; color: #FEF6DC;">Estd. {{ school.established_bs }}</span>
+          </div>
         </div>
-        <p>{{ school.about_intro|truncatewords:28 }}</p>
-        <p style="font-size: 0.88rem; color: #FEF6DC;">Estd. {{ school.established_bs }}</p>
+        <p style="font-size: 0.88rem; color: #CBD5E1; margin: 0;">{{ school.about_intro|truncatewords:20 }}</p>
       </div>
       <div class="reveal stagger-2">
         <h3>Quick Links</h3>
-        <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem;">
+        <ul class="footer-links-compact">
           <li><a href="{% url 'about' %}">About Us</a></li>
           <li><a href="{% url 'academics' %}">Academics</a></li>
+          <li><a href="{% url 'admissions' %}">Admissions</a></li>
+          <li><a href="{% url 'notices' %}">Notices</a></li>
+          <li><a href="{% url 'gallery' %}">Gallery</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </div>
+      <div class="reveal stagger-2">
+        <style>
+          .footer ul { list-style: none; padding: 0; margin: 0; }
+          .footer ul li { margin-bottom: 0.4rem; }
+          .footer ul li a { display: inline-block; transition: transform 0.22s ease, color 0.22s ease; }
+          .footer ul li a:hover { transform: translateX(5px); color: #FACC15; }
+          .footer-explore-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.35rem 1rem; }
+          @media (max-width: 768px) {
+            .footer-grid { gap: 1.5rem !important; }
+            .footer-grid > div {
+              padding-bottom: 1.25rem;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .footer-grid > div:last-child { border-bottom: none; padding-bottom: 0; }
+            .footer-bottom {
+              flex-direction: column !important;
+              align-items: center !important;
+              text-align: center !important;
+              gap: 0.6rem !important;
+              padding-top: 1.25rem !important;
+            }
+          }
+        </style>
+        <h3>Explore</h3>
+        <ul class="footer-explore-list">
           <li><a href="{% url 'faculty' %}">Faculty &amp; Staff</a></li>
+          <li><a href="{% url 'facilities' %}">Facilities</a></li>
+          <li><a href="{% url 'gallery' %}">Gallery</a></li>
           <li><a href="{% url 'achievements' %}">Achievements</a></li>
-          <li><a href="{% url 'downloads' %}">Downloads</a></li>
+          <li><a href="{% url 'exam_routines' %}">Exam Routines</a></li>
+          <li><a href="{% url 'exam_results' %}">Exam Results</a></li>
+          <li><a href="{% url 'faq' %}">FAQ</a></li>
+          <li><a href="{% url 'careers' %}">Careers</a></li>
         </ul>
       </div>
       <div class="reveal stagger-3">
-        <h3>Information</h3>
-        <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem;">
-          <li><a href="{% url 'admissions' %}">Admissions</a></li>
-          <li><a href="{% url 'faq' %}">FAQ</a></li>
-          <li><a href="{% url 'careers' %}">Careers</a></li>
-          <li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
-          <li><a href="{% url 'terms' %}">Terms &amp; Conditions</a></li>
-        </ul>
-      </div>
-      <div class="reveal stagger-4">
-        <h3>Contact Us</h3>
-        <p style="margin: 0 0 0.5rem;">{{ school.address }}</p>
-        <p style="margin: 0 0 0.5rem; font-size: 0.85rem;">Plus Code: {{ school.plus_code }}</p>
-        <p style="margin: 0 0 0.5rem;">Phone: <a href="tel:{{ school.phone }}">{{ school.phone }}</a></p>
-        <p style="margin: 0;">{{ school.office_hours }}</p>
+        <h3>Contact</h3>
+        <p style="margin: 0 0 0.35rem; font-size: 0.88rem;">📍 {{ school.address }}</p>
+        <p style="margin: 0 0 0.35rem; font-size: 0.88rem;">📞 <a href="tel:{{ school.phone }}">{{ school.phone }}</a></p>
+        <p style="margin: 0; font-size: 0.85rem; color: #CBD5E1;">🕒 {{ school.office_hours }}</p>
       </div>
     </div>
     <div class="container footer-bottom reveal">
-      <span>&copy; {{ current_year }} {{ school.school_name }}. All rights reserved.</span>
-      <span>Krishnapur-04, Kanchanpur, Sudurpashchim Province, Nepal</span>
+      <span>&copy; {{ current_year }} {{ school.school_name }}.</span>
+      <span>Developed ❤️ by <a href="https://masterjunction.com.np/" target="_blank" rel="noopener noreferrer" style="color: #FACC15; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;">Master Junction</a></span>
+      <span><a href="{% url 'privacy' %}">Privacy</a> • <a href="{% url 'terms' %}">Terms</a></span>
     </div>
   </footer>
 
@@ -165,6 +322,6 @@
   </dialog>
 
   <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">↑</button>
-  <script src="{% static 'js/app.js' %}?v=20261215-pwa5" defer></script>
+  <script src="{% static 'js/app.js' %}?v=20261222-pwa9" defer></script>
 </body>
 </html>

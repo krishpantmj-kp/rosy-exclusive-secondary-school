@@ -10,11 +10,12 @@ from academics.models import (
     Achievement,
     ExamResultNotice,
     ExamRoutine,
+    StudentGradeSheet,
     Facility,
     FacultyMember,
     Testimonial,
 )
-from news_events.models import DownloadDocument, GalleryAlbum, Notice
+from news_events.models import DownloadDocument, GalleryAlbum, GalleryImage, Notice
 from .forms import AdmissionEnquiryForm, CareerApplicationForm, ContactForm
 from .models import (
     CareerOpening,
@@ -116,6 +117,27 @@ def exam_routines(request):
 def exam_results(request):
     q = request.GET.get("q", "").strip()
     level = request.GET.get("level", "").strip()
+    roll_number = request.GET.get("roll_number", "").strip()
+    date_of_birth = request.GET.get("date_of_birth", "").strip()
+
+    grade_sheet = None
+    lookup_error = ""
+    if roll_number or date_of_birth:
+        if not roll_number or not date_of_birth:
+            lookup_error = "Please enter both your Roll Number and Date of Birth."
+        else:
+            grade_sheet = (
+                StudentGradeSheet.objects.filter(
+                    roll_number__iexact=roll_number,
+                    date_of_birth=date_of_birth,
+                    is_published=True,
+                )
+                .prefetch_related("subjects")
+                .first()
+            )
+            if not grade_sheet:
+                lookup_error = "No published grade sheet found for that Roll Number and Date of Birth."
+
     qs = ExamResultNotice.objects.filter(is_published=True)
     if q:
         qs = qs.filter(title__icontains=q)
@@ -126,6 +148,10 @@ def exam_results(request):
         "results": qs,
         "q": q,
         "level": level,
+        "roll_number": roll_number,
+        "date_of_birth": date_of_birth,
+        "grade_sheet": grade_sheet,
+        "lookup_error": lookup_error,
     }
     return render(request, "pages/exam_results.html", ctx)
 
@@ -181,9 +207,29 @@ def events(request):
 
 
 def gallery(request):
+    if request.method == "POST" and request.FILES.get("image"):
+        category = request.POST.get("category", "students").strip().lower()
+        caption = request.POST.get("caption", "").strip()
+        album_title = "Teachers" if category == "teachers" else "Students"
+        album_slug = "teachers" if category == "teachers" else "students"
+        album, _ = GalleryAlbum.objects.get_or_create(
+            slug=album_slug,
+            defaults={"title": album_title, "is_published": True},
+        )
+        GalleryImage.objects.create(
+            album=album,
+            image=request.FILES["image"],
+            caption=caption or album_title,
+        )
+        messages.success(request, f"Photo uploaded to {album_title} gallery.")
+        return redirect("gallery")
+
     ctx = {
         **_seo("gallery", "Photo & Video Gallery", "Campus life and event albums from Rosy Exclusive Secondary School."),
         "albums": GalleryAlbum.objects.filter(is_published=True).prefetch_related("images"),
+        "student_uploads": GalleryImage.objects.filter(album__slug="students"),
+        "teacher_uploads": GalleryImage.objects.filter(album__slug="teachers"),
+        "teachers": FacultyMember.objects.filter(is_published=True),
     }
     return render(request, "pages/gallery.html", ctx)
 

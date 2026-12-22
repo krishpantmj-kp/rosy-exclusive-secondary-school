@@ -1,0 +1,325 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<style>
+  .rosy-dash {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+  }
+  .rosy-hero {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+    color: #ffffff;
+    border-radius: 1rem;
+    padding: 1.75rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    box-shadow: 0 10px 25px -5px rgba(49, 46, 129, 0.25);
+  }
+  .rosy-hero h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .rosy-hero p {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    color: #c7d2fe;
+  }
+  .rosy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .rosy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1rem;
+    border-radius: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .rosy-btn:hover {
+    transform: translateY(-1px);
+  }
+  .rosy-btn-primary {
+    background: #ffffff;
+    color: #312e81;
+  }
+  .rosy-btn-secondary {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .rosy-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .rosy-kpi-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.9rem;
+    padding: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .rosy-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.12);
+    border-color: #c7d2fe;
+  }
+  .rosy-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .rosy-kpi-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+  }
+  .rosy-kpi-badge {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .rosy-kpi-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .rosy-kpi-sub {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+  .rosy-panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+  .rosy-panel {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.9rem;
+    overflow: hidden;
+  }
+  .rosy-panel-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .rosy-panel-header h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .rosy-panel-header a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4f46e5;
+    text-decoration: none;
+  }
+  .rosy-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .rosy-list li {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+  }
+  .rosy-list li:last-child {
+    border-bottom: none;
+  }
+  .rosy-list-title {
+    font-weight: 600;
+    color: #1e293b;
+  }
+  .rosy-list-meta {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+  .rosy-empty {
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.875rem;
+  }
+  .rosy-apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .rosy-app-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.9rem;
+    padding: 1.15rem 1.25rem;
+  }
+  .rosy-app-card h3 {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .rosy-app-models {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .rosy-model-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 0.6rem;
+    border-radius: 0.5rem;
+    background: #f8fafc;
+    font-size: 0.85rem;
+  }
+  .rosy-model-row a {
+    color: #0f172a;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .rosy-model-row a:hover {
+    color: #4f46e5;
+  }
+  .rosy-model-add {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    color: #4f46e5 !important;
+    background: #eef2ff;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.35rem;
+  }
+</style>
+
+<div class="rosy-dash">
+  <div class="rosy-hero">
+    <div>
+      <h1>Rosy Exclusive Secondary School CMS</h1>
+      <p>Manage admissions, academics, notices, events, and school content from one place.</p>
+    </div>
+    <div class="rosy-actions">
+      <a href="{% url 'admin:news_events_notice_add' %}" class="rosy-btn rosy-btn-primary">+ Add Notice</a>
+      <a href="{% url 'admin:news_events_event_add' %}" class="rosy-btn rosy-btn-secondary">+ Add Event</a>
+      <a href="{% url 'admin:academics_admissionenquiry_changelist' %}" class="rosy-btn rosy-btn-secondary">Admission Enquiries</a>
+      <a href="/" target="_blank" class="rosy-btn rosy-btn-secondary">View Live Site ↗</a>
+    </div>
+  </div>
+
+  <div class="rosy-kpi-grid">
+    {% for kpi in dashboard_kpis %}
+      <a href="{{ kpi.url }}" class="rosy-kpi-card">
+        <div class="rosy-kpi-top">
+          <span class="rosy-kpi-title">{{ kpi.title }}</span>
+          <span class="rosy-kpi-badge" style="background: {{ kpi.bg }}; color: {{ kpi.color }};">→</span>
+        </div>
+        <div class="rosy-kpi-value">{{ kpi.value }}</div>
+        <div class="rosy-kpi-sub">{{ kpi.subtitle }}</div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="rosy-panels">
+    <div class="rosy-panel">
+      <div class="rosy-panel-header">
+        <h2>Recent Admission Enquiries</h2>
+        <a href="{% url 'admin:academics_admissionenquiry_changelist' %}">View all →</a>
+      </div>
+      {% if recent_enquiries %}
+        <ul class="rosy-list">
+          {% for item in recent_enquiries %}
+            <li>
+              <div>
+                <div class="rosy-list-title">{{ item }}</div>
+                <div class="rosy-list-meta">{{ item.created_at|date:"M d, Y" }}</div>
+              </div>
+              <a href="{% url 'admin:academics_admissionenquiry_change' item.pk %}" style="color: #4f46e5; font-size: 0.8rem; font-weight: 600; text-decoration: none;">Open</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="rosy-empty">No admission enquiries yet.</div>
+      {% endif %}
+    </div>
+
+    <div class="rosy-panel">
+      <div class="rosy-panel-header">
+        <h2>Recent Notices</h2>
+        <a href="{% url 'admin:news_events_notice_changelist' %}">View all →</a>
+      </div>
+      {% if recent_notices %}
+        <ul class="rosy-list">
+          {% for item in recent_notices %}
+            <li>
+              <div>
+                <div class="rosy-list-title">{{ item }}</div>
+                <div class="rosy-list-meta">{{ item.published_at|date:"M d, Y"|default:"Draft" }}</div>
+              </div>
+              <a href="{% url 'admin:news_events_notice_change' item.pk %}" style="color: #4f46e5; font-size: 0.8rem; font-weight: 600; text-decoration: none;">Edit</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="rosy-empty">No notices published yet.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if app_list %}
+    <div class="rosy-apps-grid">
+      {% for app in app_list %}
+        <div class="rosy-app-card">
+          <h3>{{ app.name }}</h3>
+          <div class="rosy-app-models">
+            {% for model in app.models %}
+              <div class="rosy-model-row">
+                {% if model.admin_url %}
+                  <a href="{{ model.admin_url }}">{{ model.name }}</a>
+                {% else %}
+                  <span>{{ model.name }}</span>
+                {% endif %}
+                {% if model.add_url %}
+                  <a href="{{ model.add_url }}" class="rosy-model-add">+ Add</a>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

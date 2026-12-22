@@ -1,5 +1,5 @@
 from django.contrib import admin
-from unfold.admin import ModelAdmin
+from unfold.admin import ModelAdmin, TabularInline
 
 from .models import (
     AcademicProgram,
@@ -9,6 +9,8 @@ from .models import (
     ExamRoutine,
     Facility,
     FacultyMember,
+    StudentGradeSheet,
+    SubjectGrade,
     Testimonial,
 )
 
@@ -72,3 +74,27 @@ class ExamResultNoticeAdmin(ModelAdmin):
     list_display = ("title", "academic_level", "grade_class", "exam_year", "is_published", "published_at")
     list_filter = ("academic_level", "exam_year", "is_published")
     list_editable = ("is_published",)
+
+
+class SubjectGradeInline(TabularInline):
+    model = SubjectGrade
+    extra = 5
+    fields = ("subject_name", "full_marks", "pass_marks", "obtained_marks", "grade", "order")
+
+
+@admin.register(StudentGradeSheet)
+class StudentGradeSheetAdmin(ModelAdmin):
+    list_display = (
+        "student_name",
+        "roll_number",
+        "date_of_birth",
+        "grade_class",
+        "exam_term",
+        "exam_year",
+        "gpa",
+        "result_status",
+        "is_published",
+    )
+    list_filter = ("exam_year", "exam_term", "grade_class", "result_status", "is_published")
+    search_fields = ("student_name", "roll_number", "date_of_birth")
+    inlines = [SubjectGradeInline]

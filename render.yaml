@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: rosy-exclusive-school
+    runtime: python
+    plan: starter
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application --workers 3 --threads 2 --timeout 60 --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: DJANGO_ENV
+        value: production
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: "3.12.16"
+      - key: DATABASE_URL
+        sync: false
+      - key: CUSTOM_DOMAIN
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_ADMIN_EMAIL
+        value: mailto:admin@rosyschool.edu.np
