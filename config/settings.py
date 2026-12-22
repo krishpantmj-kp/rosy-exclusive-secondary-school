@@ -1,9 +1,7 @@
 """
 Django settings for Rosy Exclusive Secondary School.
 Supports SQLite locally and PostgreSQL in production via DATABASE_URL.
-"""render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
-if render_host and render_host not in ALLOWED_HOSTS:
-    ALLOWED_HOSTS.append(render_host)
+"""
 import os
 from pathlib import Path
 from urllib.parse import urlparse
