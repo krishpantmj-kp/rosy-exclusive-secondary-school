@@ -184,6 +184,12 @@ class StudentGradeSheet(models.Model):
         default="PASS",
     )
     remarks = models.CharField(max_length=255, blank=True)
+    grade_sheet_image = models.ImageField(
+        upload_to="grade_sheets/",
+        blank=True,
+        null=True,
+        help_text="Optional: upload the student's grade sheet image directly.",
+    )
     is_published = models.BooleanField(default=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

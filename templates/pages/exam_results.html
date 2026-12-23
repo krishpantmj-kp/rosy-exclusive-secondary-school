@@ -44,6 +44,12 @@
             </div>
           </div>
 
+          {% if grade_sheet.grade_sheet_image %}
+            <div style="margin: 1rem 0; text-align: center;">
+              <img src="{{ grade_sheet.grade_sheet_image.url }}" alt="{{ grade_sheet.student_name }} Grade Sheet" style="max-width: 100%; height: auto; border-radius: 0.5rem; border: 1px solid #cbd5e1;">
+            </div>
+          {% endif %}
+
           {% if grade_sheet.subjects.all %}
             <div style="overflow-x: auto;">
               <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
