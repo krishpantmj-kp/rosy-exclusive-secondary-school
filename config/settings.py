@@ -22,6 +22,7 @@ ALLOWED_HOSTS = [
 if not IS_PRODUCTION and ".ngrok-free.dev" not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(".ngrok-free.dev")
 for _host in (
+    ".vercel.app",
     "rosy-exclusive-secondary-school.vercel.app",
     "rosyexclusive.edu.np",
     "www.rosyexclusive.edu.np",
@@ -47,6 +48,7 @@ CSRF_TRUSTED_ORIGINS = [
 if not IS_PRODUCTION and "https://*.ngrok-free.dev" not in CSRF_TRUSTED_ORIGINS:
     CSRF_TRUSTED_ORIGINS.append("https://*.ngrok-free.dev")
 for _origin in (
+    "https://*.vercel.app",
     "https://rosy-exclusive-secondary-school.vercel.app",
     "https://rosyexclusive.edu.np",
     "https://www.rosyexclusive.edu.np",
