@@ -1,5 +1,55 @@
 {% extends "base.html" %}
+{% load static %}
 {% block content %}
+<style>
+  .facility-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .facility-photo-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+  }
+  .facility-photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .facility-photo-card:hover img {
+    transform: scale(1.08);
+  }
+  .facility-photo-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 0.85rem 1rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.85) 100%);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .facility-group-card {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease !important;
+  }
+  .facility-group-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px -12px rgba(27, 50, 120, 0.18) !important;
+  }
+  .facility-item-list li {
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+  .facility-item-list li:hover {
+    transform: translateX(5px);
+    color: #1B3278;
+  }
+</style>
 <section class="page-hero">
   <div class="container hero-animate">
     <span class="eyebrow" style="color: #FEF6DC;">Campus Infrastructure</span>
@@ -14,6 +64,24 @@
       <span class="eyebrow">Campus Infrastructure</span>
       <h2>School Facilities</h2>
       <p>Facilities for learning, safety, wellbeing, and student life.</p>
+    </div>
+    <div class="facility-showcase-grid">
+      <div class="facility-photo-card reveal stagger-1">
+        <img src="{% static 'images/hero-school-bg.jpg' %}" alt="School Campus Building" loading="lazy">
+        <div class="facility-photo-caption">Modern Campus &amp; Classrooms</div>
+      </div>
+      <div class="facility-photo-card reveal stagger-2">
+        <img src="{% static 'images/gallery/student-1.jpg' %}" alt="Student Learning" loading="lazy">
+        <div class="facility-photo-caption">Interactive Learning Spaces</div>
+      </div>
+      <div class="facility-photo-card reveal stagger-3">
+        <img src="{% static 'images/gallery/student-2.jpg' %}" alt="Co-Curricular Activities" loading="lazy">
+        <div class="facility-photo-caption">Sports &amp; Co-Curriculars</div>
+      </div>
+      <div class="facility-photo-card reveal stagger-4">
+        <img src="{% static 'images/gallery/student-3.jpg' %}" alt="Student Life" loading="lazy">
+        <div class="facility-photo-caption">Safe &amp; Supportive Environment</div>
+      </div>
     </div>
     <div class="facility-groups-grid">
       {% for group in facility_groups %}
