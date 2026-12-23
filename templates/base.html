@@ -227,11 +227,15 @@
     <div class="container footer-grid">
       <div class="reveal stagger-1">
         <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem;">
-          {% if school.logo %}
-            <img src="{{ school.logo.url }}" alt="{{ school.school_name }} Logo" class="brand-logo" width="44" height="44" style="border-radius: 999px;">
-          {% endif %}
+          <span class="brand-logo-wrap" style="width: 48px; height: 48px;">
+            {% if school.logo %}
+              <img src="{{ school.logo.url }}" alt="Rosy Exclusive English Boarding Secondary School Logo" class="brand-logo" width="44" height="44">
+            {% else %}
+              <img src="{% static 'images/rosy-logo.webp' %}" alt="Rosy Exclusive English Boarding Secondary School Logo" class="brand-logo" width="44" height="44">
+            {% endif %}
+          </span>
           <div>
-            <h3 style="margin: 0; font-size: 1.05rem;">{{ school.school_name }}</h3>
+            <h3 style="margin: 0; font-size: 1.05rem;">Rosy Exclusive English Boarding Secondary School</h3>
             <span style="font-size: 0.8rem; color: #FEF6DC;">Estd. {{ school.established_bs }}</span>
           </div>
         </div>
@@ -290,7 +294,7 @@
       </div>
     </div>
     <div class="container footer-bottom reveal">
-      <span>&copy; {{ current_year }} {{ school.school_name }}.</span>
+      <span>&copy; {{ current_year }} Rosy Exclusive English Boarding Secondary School. All rights reserved.</span>
       <span>Developed ❤️ by <a href="https://masterjunction.com.np/" target="_blank" rel="noopener noreferrer" style="color: #FACC15; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;">Master Junction</a></span>
       <span><a href="{% url 'privacy' %}">Privacy</a> • <a href="{% url 'terms' %}">Terms</a></span>
     </div>
