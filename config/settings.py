@@ -21,6 +21,15 @@ ALLOWED_HOSTS = [
 ]
 if not IS_PRODUCTION and ".ngrok-free.dev" not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(".ngrok-free.dev")
+for _host in (
+    "rosy-exclusive-secondary-school.vercel.app",
+    "rosyexclusive.edu.np",
+    "www.rosyexclusive.edu.np",
+    "localhost",
+    "127.0.0.1",
+):
+    if _host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_host)
 
 RENDER_EXTERNAL_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
 if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
@@ -37,6 +46,13 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 if not IS_PRODUCTION and "https://*.ngrok-free.dev" not in CSRF_TRUSTED_ORIGINS:
     CSRF_TRUSTED_ORIGINS.append("https://*.ngrok-free.dev")
+for _origin in (
+    "https://rosy-exclusive-secondary-school.vercel.app",
+    "https://rosyexclusive.edu.np",
+    "https://www.rosyexclusive.edu.np",
+):
+    if _origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(_origin)
 if RENDER_EXTERNAL_HOSTNAME:
     origin = f"https://{RENDER_EXTERNAL_HOSTNAME}"
     if origin not in CSRF_TRUSTED_ORIGINS:
