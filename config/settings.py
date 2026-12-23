@@ -132,7 +132,7 @@ if DATABASE_URL:
             "USER": parsed.username or "",
             "PASSWORD": parsed.password or "",
             "HOST": parsed.hostname or "localhost",
-            "PORT": str(parsed.port or 5432),
+            "PORT": str(6543 if (os.getenv("VERCEL") and parsed.hostname and "pooler.supabase.com" in parsed.hostname and (parsed.port or 5432) == 5432) else (parsed.port or 5432)),
             "CONN_MAX_AGE": 0 if os.getenv("VERCEL") else int(os.getenv("DB_CONN_MAX_AGE", "600")),
             "ATOMIC_REQUESTS": True,
             "OPTIONS": db_options,
