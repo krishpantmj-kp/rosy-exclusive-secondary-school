@@ -334,6 +334,22 @@
   </dialog>
 
   <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <style>
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+  </style>
+  <script>
+    document.addEventListener("contextmenu", function (e) {
+      if (e.target && e.target.tagName === "IMG") e.preventDefault();
+    });
+    document.addEventListener("dragstart", function (e) {
+      if (e.target && e.target.tagName === "IMG") e.preventDefault();
+    });
+  </script>
   <script src="{% static 'js/app.js' %}?v=20261222-pwa9" defer></script>
 </body>
 </html>
