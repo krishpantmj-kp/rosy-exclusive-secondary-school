@@ -23,6 +23,24 @@
       max-width: 640px !important;
       color: rgba(255, 255, 255, 0.92) !important;
     }
+    @media (min-width: 769px) {
+      @keyframes heroStatsMarquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .hero-cinematic .hero-stats-glass {
+        overflow: hidden !important;
+      }
+      .hero-cinematic .hero-stats-track {
+        display: flex !important;
+        width: max-content !important;
+        gap: 1rem !important;
+        animation: heroStatsMarquee 22s linear infinite !important;
+      }
+      .hero-cinematic .hero-stats-glass:hover .hero-stats-track {
+        animation-play-state: paused !important;
+      }
+    }
     @media (max-width: 768px) {
       .navbar-glass .nav-glass-pill {
         padding: 0.5rem 0.75rem !important;
