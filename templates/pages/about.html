@@ -133,27 +133,73 @@
       <h2>Beyond the Classroom</h2>
       <p>Sports, cultural programs, competitions, and co-curricular activities that build confidence and teamwork.</p>
     </div>
-    <div class="grid grid-4">
-      <article class="card reveal stagger-1" style="text-align: center;">
-        <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">⚽</div>
-        <h3>Sports &amp; Athletics</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Regular outdoor games, inter-house matches, and physical fitness activities.</p>
-      </article>
-      <article class="card reveal stagger-2" style="text-align: center;">
-        <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">🎭</div>
-        <h3>Cultural Programs</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Annual celebrations, music, dance, and traditional cultural events.</p>
-      </article>
-      <article class="card reveal stagger-3" style="text-align: center;">
-        <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">🎤</div>
-        <h3>Debates &amp; Quizzes</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Academic quizzes, speech contests, and leadership opportunities.</p>
-      </article>
-      <article class="card reveal stagger-4" style="text-align: center;">
-        <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">🎨</div>
-        <h3>Creative Arts</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Drawing, craft, and project exhibitions encouraging student creativity.</p>
-      </article>
+    <style>
+      @keyframes aboutBeyondSlide {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .about-beyond-marquee {
+        overflow: hidden;
+        width: 100%;
+        padding: 0.5rem 0 1rem;
+      }
+      .about-beyond-track {
+        display: flex;
+        gap: 1.25rem;
+        width: max-content;
+        animation: aboutBeyondSlide 28s linear infinite;
+      }
+      .about-beyond-marquee:hover .about-beyond-track {
+        animation-play-state: paused;
+      }
+      .about-beyond-track .card {
+        flex: 0 0 270px;
+        text-align: center;
+      }
+    </style>
+    <div class="about-beyond-marquee">
+      <div class="about-beyond-track">
+        <article class="card">
+          <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">⚽</div>
+          <h3>Sports &amp; Athletics</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Regular outdoor games, inter-house matches, and physical fitness activities.</p>
+        </article>
+        <article class="card">
+          <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">🎭</div>
+          <h3>Cultural Programs</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Annual celebrations, music, dance, and traditional cultural events.</p>
+        </article>
+        <article class="card">
+          <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">🎤</div>
+          <h3>Debates &amp; Quizzes</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Academic quizzes, speech contests, and leadership opportunities.</p>
+        </article>
+        <article class="card">
+          <div class="feature-icon" style="margin: 0 auto 0.85rem;" aria-hidden="true">🎨</div>
+          <h3>Creative Arts</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Drawing, craft, and project exhibitions encouraging student creativity.</p>
+        </article>
+        <article class="card" aria-hidden="true">
+          <div class="feature-icon" style="margin: 0 auto 0.85rem;">⚽</div>
+          <h3>Sports &amp; Athletics</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Regular outdoor games, inter-house matches, and physical fitness activities.</p>
+        </article>
+        <article class="card" aria-hidden="true">
+          <div class="feature-icon" style="margin: 0 auto 0.85rem;">🎭</div>
+          <h3>Cultural Programs</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Annual celebrations, music, dance, and traditional cultural events.</p>
+        </article>
+        <article class="card" aria-hidden="true">
+          <div class="feature-icon" style="margin: 0 auto 0.85rem;">🎤</div>
+          <h3>Debates &amp; Quizzes</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Academic quizzes, speech contests, and leadership opportunities.</p>
+        </article>
+        <article class="card" aria-hidden="true">
+          <div class="feature-icon" style="margin: 0 auto 0.85rem;">🎨</div>
+          <h3>Creative Arts</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Drawing, craft, and project exhibitions encouraging student creativity.</p>
+        </article>
+      </div>
     </div>
   </div>
 </section>
