@@ -486,28 +486,38 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!helpDialog.open) helpDialog.showModal();
   };
 
-  setInstallVisibility(isStandalone());
+  const INSTALLED_KEY = "rosy_app_installed";
+  const isAppInstalled = () => isStandalone() || localStorage.getItem(INSTALLED_KEY) === "1";
+
+  setInstallVisibility(isAppInstalled());
   closeHelp?.addEventListener("click", () => helpDialog?.close());
   helpDialog?.addEventListener("close", () => installBtn.focus());
 
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
+    window.__rosyDeferredPrompt = e;
   });
 
   window.addEventListener("appinstalled", () => {
     deferredPrompt = null;
+    window.__rosyDeferredPrompt = null;
+    localStorage.setItem(INSTALLED_KEY, "1");
     setInstallVisibility(true);
   });
 
   installBtn.addEventListener("click", async () => {
-    if (deferredPrompt) {
-      const promptEvent = deferredPrompt;
+    const promptEvent = deferredPrompt || window.__rosyDeferredPrompt;
+    if (promptEvent) {
       deferredPrompt = null;
+      window.__rosyDeferredPrompt = null;
       try {
         await promptEvent.prompt();
         const choice = await promptEvent.userChoice;
-        if (choice.outcome === "accepted") setInstallVisibility(true);
+        if (choice.outcome === "accepted") {
+          localStorage.setItem(INSTALLED_KEY, "1");
+          setInstallVisibility(true);
+        }
       } catch (error) {
         console.error("The PWA installation prompt could not be opened:", error);
         showInstallHelp("Your browser could not open the installation prompt. Try the browser menu and choose Install app or Add to Home Screen.");
