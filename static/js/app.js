@@ -520,14 +520,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       } catch (error) {
         console.error("The PWA installation prompt could not be opened:", error);
-        showInstallHelp("Your browser could not open the installation prompt. Try the browser menu and choose Install app or Add to Home Screen.");
       }
       return;
-    }
-    if (isAppleTouchDevice()) {
-      showInstallHelp("iPhone and iPad do not let websites open the install sheet directly. In Safari, tap Share, choose Add to Home Screen, then tap Add.");
-    } else {
-      showInstallHelp("Open your browser menu and choose Install app or Add to Home Screen. Installation requires this site to be served securely over HTTPS.");
     }
   });
 })();
