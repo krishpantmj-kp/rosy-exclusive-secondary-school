@@ -174,18 +174,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (unsubBtn) {
     unsubBtn.addEventListener("click", async () => {
-      const reg = await navigator.serviceWorker.ready;
-      const sub = await reg.pushManager.getSubscription();
-      if (sub) {
-        await fetch("/api/push/unsubscribe/", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-CSRFToken": document.body.dataset.csrf || "",
-          },
-          body: JSON.stringify({ endpoint: sub.endpoint }),
-        });
-        await sub.unsubscribe();
+      try {
+        if ("serviceWorker" in navigator) {
+          const reg = await navigator.serviceWorker.ready;
+          const sub = await reg.pushManager.getSubscription();
+          if (sub) {
+            await fetch("/api/push/unsubscribe/", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": document.body.dataset.csrf || "",
+              },
+              body: JSON.stringify({ endpoint: sub.endpoint }),
+            }).catch(() => {});
+            await sub.unsubscribe().catch(() => {});
+          }
+        }
+        const statusEl = document.getElementById("pushStatusText");
+        if (statusEl) statusEl.textContent = "You have unsubscribed from school alerts.";
+        unsubBtn.style.display = "none";
+        if (enableBtn) enableBtn.style.display = "";
+      } catch (err) {
+        console.error("Unsubscribe failed:", err);
       }
       updatePushUI();
     });
