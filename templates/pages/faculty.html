@@ -1,52 +1,128 @@
 {% extends "base.html" %}
 {% block content %}
+<style>
+  .faculty-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 2.25rem 0 1.25rem;
+    font-size: 1.45rem;
+    color: #0f172a;
+  }
+  .faculty-section-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.15rem;
+  }
+  .staff-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.1);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+  .staff-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px -12px rgba(27, 50, 120, 0.22);
+    border-color: #c7d2fe;
+  }
+  .staff-role {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .staff-name {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .staff-qual {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #475569;
+    font-weight: 500;
+  }
+</style>
+
 <section class="page-hero">
   <div class="container hero-animate">
-    <span class="eyebrow" style="color: #FEF6DC;">Our Educators</span>
+    <span class="eyebrow" style="color: #FEF6DC;">Academic Leadership &amp; Team</span>
     <h1>Faculty &amp; Staff</h1>
-    <p>Dedicated teachers and administrative staff guiding students at {{ school.school_name }}.</p>
+    <p>Dedicated educators, leadership, and administrative staff guiding students at {{ school.school_name }}.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">Teaching &amp; Administration</span>
-      <h2>Meet Our Team</h2>
-      <p>Experienced educators committed to academic clarity and student discipline.</p>
+    <h2 class="faculty-section-title reveal">
+      <span>1. Present BOD Team</span>
+      <span class="faculty-section-badge">5 Members</span>
+    </h2>
+    <div class="staff-grid">
+      <article class="staff-card reveal"><span class="staff-role">Chairperson</span><h3 class="staff-name">Mr. Prakash Bdr. Pandey</h3><p class="staff-qual">Qualification: LLM, MBA</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Member</span><h3 class="staff-name">Mr. Puskar Bahadur Bam</h3><p class="staff-qual">Qualification: M. Ed.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Member</span><h3 class="staff-name">Mr. Dil Bahadur Mahara</h3><p class="staff-qual">Qualification: MA, B.Sc. B.Ed.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Member</span><h3 class="staff-name">Mr. Nabraj Bhatt</h3><p class="staff-qual">Qualification: I.A.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Member-Secretary</span><h3 class="staff-name">Mr. Madan Singh Bhandari</h3><p class="staff-qual">Qualification: M.A., B.Ed.</p></article>
     </div>
-    <div class="grid grid-3">
-      {% for member in members %}
-        <article class="card reveal stagger-{{ forloop.counter }}" style="text-align:center;">
-          {% if member.photo %}
-            <img src="{{ member.photo.url }}" alt="{{ member.name }}" style="width:110px; height:110px; object-fit:cover; border-radius:999px; margin:0 auto 1rem;" loading="lazy">
-          {% endif %}
-          <h3>{{ member.name }}</h3>
-          <p style="font-weight:600; color:var(--primary, #1B3278); margin-bottom:0.35rem;">{{ member.designation }}</p>
-          {% if member.department %}<p style="font-size:0.9rem; color:var(--text-muted);">{{ member.department }}</p>{% endif %}
-          {% if member.qualification %}<p style="font-size:0.88rem; color:var(--text-muted);">{{ member.qualification }}</p>{% endif %}
-        </article>
-      {% empty %}
-        <div class="card">
-          <h3>Faculty Directory</h3>
-          <p>Faculty profiles will be displayed here once published in the school CMS.</p>
-        </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
 
-<section class="section section-alt">
-  <div class="container">
-    <div class="cta-banner reveal-scale">
-      <div>
-        <h2>Interested in Joining Our Teaching Team?</h2>
-        <p>Check current openings or submit your application through our Careers page.</p>
-      </div>
-      <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
-        <a href="{% url 'careers' %}" class="btn btn-primary" style="background:#fff; color:#1B3278;">View Careers</a>
-        <a href="{% url 'contact' %}" class="btn btn-outline" style="border-color:#fff; color:#fff;">Contact Office</a>
-      </div>
+    <h2 class="faculty-section-title reveal">
+      <span>2. Teaching Team</span>
+      <span class="faculty-section-badge">21 Members</span>
+    </h2>
+    <div class="staff-grid">
+      <article class="staff-card reveal"><span class="staff-role">Principal</span><h3 class="staff-name">Mr. Madan Singh Bhandari</h3><p class="staff-qual">Qualification: M.A. (English), B.Ed.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Vice-Principal</span><h3 class="staff-name">Mr. Puskar Bahadur Bam</h3><p class="staff-qual">Qualification: M.Ed. (Nepali)</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Coordinator (Grades 6–10)</span><h3 class="staff-name">Mr. Dil Bahadur Mahara</h3><p class="staff-qual">Qualification: M.A. (Sociology), B.Sc., B.Ed.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Mr. Suraj Lawad</h3><p class="staff-qual">Qualification: MBS (Account), B.Ed.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Mr. Ganesh Bahadur Thapa</h3><p class="staff-qual">Qualification: M.A. (English)</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Mr. Yagyaraj Awasthi</h3><p class="staff-qual">Qualification: B.Sc.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Coordinator (Grades 1–5)</span><h3 class="staff-name">Mr. Jagdish Singh Rawal</h3><p class="staff-qual">Qualification: I.Com.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Coordinator (Pre-Primary)</span><h3 class="staff-name">Mrs. Kamala Thapa</h3><p class="staff-qual">Qualification: B.A.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Mr. Nityanand Bist</h3><p class="staff-qual">Qualification: B.A.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Mr. Bhawani Datt Bhatt</h3><p class="staff-qual">Qualification: I.Sc.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Mr. Surendra Sunar</h3><p class="staff-qual">Qualification: B.Ed. (English)</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Ms. Sabita Rana</h3><p class="staff-qual">Qualification: B.Ed. (Nepali)</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Ms. Geeta Bohara</h3><p class="staff-qual">Qualification: I.Ed.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Ms. Renu Khadka</h3><p class="staff-qual">Qualification: B.Ed. (Nepali)</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Ms. Anu Bist</h3><p class="staff-qual">Qualification: B.Ed. (English)</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Ms. Saraswati Saud</h3><p class="staff-qual">Qualification: B.Ed. (Running)</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Ms. Padma Bist</h3><p class="staff-qual">Qualification: I.Ed.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Ms. Setu Dhami</h3><p class="staff-qual">Qualification: I.Ed.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Ms. Dharma Bhatt</h3><p class="staff-qual">Qualification: I.Ed.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Ms. Binita Khadka</h3><p class="staff-qual">Qualification: I.Ed.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Teacher</span><h3 class="staff-name">Ms. Gita Joshi</h3><p class="staff-qual">Qualification: I.Ed.</p></article>
+    </div>
+
+    <h2 class="faculty-section-title reveal">
+      <span>3. Administrative Staff</span>
+      <span class="faculty-section-badge">2 Members</span>
+    </h2>
+    <div class="staff-grid">
+      <article class="staff-card reveal"><span class="staff-role">Accountant</span><h3 class="staff-name">Mr. Nabraj Bhatt</h3><p class="staff-qual">Qualification: I.A.</p></article>
+      <article class="staff-card reveal"><span class="staff-role">Assistant Accountant</span><h3 class="staff-name">Mr. Sankar Datt Joshi</h3><p class="staff-qual">Qualification: B.Com.</p></article>
     </div>
   </div>
 </section>
