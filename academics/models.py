@@ -167,13 +167,43 @@ class ExamResultNotice(models.Model):
         return f"{self.title} ({self.exam_year})"
 
 
+class Examination(models.Model):
+    """Represents a school examination for bulk Excel result import and lookup."""
+
+    name = models.CharField(max_length=150, help_text="e.g. First Terminal Examination 2083")
+    grade_class = models.CharField(max_length=60, db_index=True, help_text="e.g. Grade 10, +2 Science")
+    section = models.CharField(max_length=30, blank=True, default="", help_text="e.g. A, B, or leave blank")
+    exam_type = models.CharField(max_length=80, default="Terminal", help_text="e.g. First Terminal, Final")
+    exam_year = models.CharField(max_length=20, default="2083", db_index=True)
+    is_published = models.BooleanField(default=False, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Examination"
+        verbose_name_plural = "Examinations"
+
+    def __str__(self):
+        sec = f" ({self.section})" if self.section else ""
+        return f"{self.name} - {self.grade_class}{sec} [{self.exam_year}]"
+
+
 class StudentGradeSheet(models.Model):
     """Stores an individual student's exam result for Roll Number + DOB lookup."""
 
+    examination = models.ForeignKey(
+        Examination,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="grade_sheets",
+    )
     student_name = models.CharField(max_length=150)
     roll_number = models.CharField(max_length=40, db_index=True)
     date_of_birth = models.DateField(db_index=True, help_text="Student's Date of Birth (YYYY-MM-DD)")
+    dob_bs = models.CharField(max_length=20, blank=True, db_index=True, help_text="Nepali DOB in BS (YYYY-MM-DD)")
     grade_class = models.CharField(max_length=60, help_text="e.g. Grade 10, +2 Science")
+    section = models.CharField(max_length=30, blank=True, default="")
     exam_term = models.CharField(max_length=100, default="Final Examination", help_text="e.g. First Terminal, Final Examination")
     exam_year = models.CharField(max_length=20, default="2083", db_index=True)
     gpa = models.DecimalField(max_digits=4, decimal_places=2, blank=True, null=True)

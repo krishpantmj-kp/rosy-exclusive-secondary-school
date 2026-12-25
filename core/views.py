@@ -10,6 +10,7 @@ from academics.models import (
     Achievement,
     ExamResultNotice,
     ExamRoutine,
+    Examination,
     StudentGradeSheet,
     Facility,
     FacultyMember,
@@ -117,24 +118,24 @@ def exam_routines(request):
 def exam_results(request):
     q = request.GET.get("q", "").strip()
     level = request.GET.get("level", "").strip()
+    exam_id = request.GET.get("exam", "").strip()
     roll_number = request.GET.get("roll_number", "").strip()
     date_of_birth = request.GET.get("date_of_birth", "").strip()
 
+    examinations = Examination.objects.filter(is_published=True)
     grade_sheet = None
     lookup_error = ""
     if roll_number or date_of_birth:
         if not roll_number or not date_of_birth:
-            lookup_error = "Please enter both your Roll Number and Date of Birth."
+            lookup_error = "Please enter both your Roll Number and Date of Birth (BS)."
         else:
-            grade_sheet = (
-                StudentGradeSheet.objects.filter(
-                    roll_number__iexact=roll_number,
-                    date_of_birth=date_of_birth,
-                    is_published=True,
-                )
-                .prefetch_related("subjects")
-                .first()
-            )
+            qs_gs = StudentGradeSheet.objects.filter(
+                roll_number__iexact=roll_number,
+                is_published=True,
+            ).filter(models.Q(dob_bs=date_of_birth) | models.Q(date_of_birth=date_of_birth))
+            if exam_id.isdigit():
+                qs_gs = qs_gs.filter(examination_id=int(exam_id))
+            grade_sheet = qs_gs.prefetch_related("subjects").first()
             if not grade_sheet:
                 lookup_error = "No published grade sheet found for that Roll Number and Date of Birth."
 
@@ -146,6 +147,8 @@ def exam_results(request):
     ctx = {
         **_seo("exam-results", "Exam Results", "Official examination result notices and publications."),
         "results": qs,
+        "examinations": examinations,
+        "exam_id": exam_id,
         "q": q,
         "level": level,
         "roll_number": roll_number,

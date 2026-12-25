@@ -1,0 +1,30 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div style="max-width: 960px; margin: 1.5rem auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 0.9rem; padding: 1.75rem;">
+  <h1 style="margin-top: 0; font-size: 1.4rem;">Bulk Import Results: {{ exam }}</h1>
+  <p style="color: #475569; margin-bottom: 1.25rem;">
+    Download the predefined Excel (.xlsx) template, fill in student rows, and upload it below.
+    <a href="{% url 'admin:academics_examination_download_template' %}" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">Download Excel Template (.xlsx)</a>
+  </p>
+
+  {% if errors %}
+    <div style="background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 1rem; border-radius: 0.6rem; margin-bottom: 1.25rem;">
+      <strong>Validation Errors Found (fix and re-upload):</strong>
+      <ul style="margin: 0.5rem 0 0 1.25rem;">
+        {% for err in errors %}<li>{{ err }}</li>{% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1.5rem;">
+    {% csrf_token %}
+    <input type="file" name="excel_file" accept=".xlsx" required style="padding: 0.45rem; border: 1px solid #cbd5e1; border-radius: 0.5rem;">
+    <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem;">
+      <input type="checkbox" name="publish_now" value="1"> Publish immediately
+    </label>
+    <button type="submit" style="padding: 0.55rem 1.25rem; background: #4f46e5; color: #fff; border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer;">Upload &amp; Import</button>
+  </form>
+
+  <a href="{% url 'admin:academics_examination_changelist' %}" style="color: #475569; text-decoration: none; font-size: 0.9rem;">← Back to Examinations</a>
+</div>
+{% endblock %}

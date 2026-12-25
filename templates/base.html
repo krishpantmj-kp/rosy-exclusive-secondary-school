@@ -189,7 +189,14 @@
         <ul id="navLinks" class="nav-links">
           <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
           <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
-          <li><a href="{% url 'academics' %}" class="{% if request.resolver_match.url_name == 'academics' or request.resolver_match.url_name == 'program_detail' %}active{% endif %}">Academics</a></li>
+          <li class="nav-dropdown">
+            <button type="button" class="nav-dropdown-trigger {% if request.resolver_match.url_name == 'academics' or request.resolver_match.url_name == 'program_detail' or request.resolver_match.url_name == 'exam_routines' or request.resolver_match.url_name == 'exam_results' %}active{% endif %}" aria-haspopup="true" aria-expanded="false">Academics <span aria-hidden="true">⌄</span></button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="{% url 'academics' %}">Academic Programs</a></li>
+              <li><a href="{% url 'exam_routines' %}">Examination Routine</a></li>
+              <li><a href="{% url 'exam_results' %}">Examination Results</a></li>
+            </ul>
+          </li>
           <li><a href="{% url 'notices' %}" class="{% if request.resolver_match.url_name == 'notices' or request.resolver_match.url_name == 'notice_detail' %}active{% endif %}">Notices</a></li>
           <li class="nav-dropdown">
             <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">Explore <span aria-hidden="true">⌄</span></button>
@@ -198,8 +205,6 @@
               <li><a href="{% url 'facilities' %}">Facilities</a></li>
               <li><a href="{% url 'gallery' %}">Gallery</a></li>
               <li><a href="{% url 'achievements' %}">Achievements</a></li>
-              <li><a href="{% url 'exam_routines' %}">Exam Routines</a></li>
-              <li><a href="{% url 'exam_results' %}">Exam Results</a></li>
               <li><a href="{% url 'careers' %}">Careers</a></li>
             </ul>
           </li>

@@ -11,11 +11,19 @@
   <div class="container">
     <div class="card" style="margin-bottom: 2.5rem; border: 1px solid #e2e8f0; background: #f8fafc;">
       <h2 style="margin-top: 0;">Check Your Exam Grade Sheet</h2>
-      <p style="color: var(--text-muted); margin-bottom: 1.25rem;">Enter your Roll Number and Date of Birth to view and print your official grade sheet.</p>
+      <p style="color: var(--text-muted); margin-bottom: 1.25rem;">Select your examination, then enter your Roll Number and Date of Birth (BS: YYYY-MM-DD) to view and print your official grade sheet.</p>
       <form method="get" style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
-        <input type="text" name="roll_number" value="{{ roll_number }}" placeholder="Roll Number (e.g. 12)" class="form-input" style="max-width: 240px;" required>
-        <input type="date" name="date_of_birth" value="{{ date_of_birth }}" aria-label="Date of Birth" class="form-input" style="max-width: 220px;" required>
-        <button type="submit" class="btn btn-navy">View Grade Sheet</button>
+        {% if examinations %}
+          <select name="exam" class="form-input" style="max-width: 280px;">
+            <option value="">All Published Examinations</option>
+            {% for ex in examinations %}
+              <option value="{{ ex.pk }}" {% if exam_id == ex.pk|stringformat:"s" %}selected{% endif %}>{{ ex }}</option>
+            {% endfor %}
+          </select>
+        {% endif %}
+        <input type="text" name="roll_number" value="{{ roll_number }}" placeholder="Roll Number (e.g. 12)" class="form-input" style="max-width: 220px;" required>
+        <input type="text" name="date_of_birth" value="{{ date_of_birth }}" placeholder="DOB in BS (YYYY-MM-DD)" pattern="\d{4}-\d{2}-\d{2}" class="form-input" style="max-width: 230px;" required>
+        <button type="submit" class="btn btn-navy">Check Result</button>
       </form>
 
       {% if lookup_error %}
