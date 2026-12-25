@@ -204,12 +204,26 @@
 <!-- 1b. Why Choose Rosy Exclusive -->
 <section class="section" style="background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);">
   <style>
-    .why-rosy-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    @keyframes whyRosySlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .why-rosy-marquee {
+      overflow: hidden;
+      width: 100%;
+      padding: 0.75rem 0 1.25rem;
+    }
+    .why-rosy-track {
+      display: flex;
       gap: 1.25rem;
+      width: max-content;
+      animation: whyRosySlide 28s linear infinite;
+    }
+    .why-rosy-marquee:hover .why-rosy-track {
+      animation-play-state: paused;
     }
     .why-rosy-card {
+      flex: 0 0 290px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-top: 4px solid #1B3278;
@@ -253,27 +267,49 @@
       <h2>Why Choose Rosy Exclusive English Boarding Secondary School</h2>
       <p>A nurturing, disciplined, and forward-looking learning environment in Krishnapur-04, Kanchanpur.</p>
     </div>
-    <div class="why-rosy-grid">
-      <article class="why-rosy-card reveal stagger-1">
-        <div class="why-rosy-icon" aria-hidden="true">🎓</div>
-        <h3>Academic Excellence</h3>
-        <p>Structured, concept-focused instruction from Pre-Primary through +2 designed for strong board and life outcomes.</p>
-      </article>
-      <article class="why-rosy-card reveal stagger-2">
-        <div class="why-rosy-icon" aria-hidden="true">👩‍🏫</div>
-        <h3>Experienced Faculty</h3>
-        <p>Dedicated, qualified teachers and coordinators who mentor every student with personal attention and care.</p>
-      </article>
-      <article class="why-rosy-card reveal stagger-3">
-        <div class="why-rosy-icon" aria-hidden="true">🛡️</div>
-        <h3>Disciplined &amp; Safe Campus</h3>
-        <p>A respectful, well-structured campus culture where student safety, character, and punctuality come first.</p>
-      </article>
-      <article class="why-rosy-card reveal stagger-4">
-        <div class="why-rosy-icon" aria-hidden="true">🏆</div>
-        <h3>Holistic Development</h3>
-        <p>Balanced focus on academics, sports, leadership, and co-curricular activities for confident, well-rounded learners.</p>
-      </article>
+    <div class="why-rosy-marquee">
+      <div class="why-rosy-track">
+        <article class="why-rosy-card">
+          <div class="why-rosy-icon" aria-hidden="true">🎓</div>
+          <h3>Academic Excellence</h3>
+          <p>Structured, concept-focused instruction from Pre-Primary through +2 designed for strong board and life outcomes.</p>
+        </article>
+        <article class="why-rosy-card">
+          <div class="why-rosy-icon" aria-hidden="true">👩‍🏫</div>
+          <h3>Experienced Faculty</h3>
+          <p>Dedicated, qualified teachers and coordinators who mentor every student with personal attention and care.</p>
+        </article>
+        <article class="why-rosy-card">
+          <div class="why-rosy-icon" aria-hidden="true">🛡️</div>
+          <h3>Disciplined &amp; Safe Campus</h3>
+          <p>A respectful, well-structured campus culture where student safety, character, and punctuality come first.</p>
+        </article>
+        <article class="why-rosy-card">
+          <div class="why-rosy-icon" aria-hidden="true">🏆</div>
+          <h3>Holistic Development</h3>
+          <p>Balanced focus on academics, sports, leadership, and co-curricular activities for confident, well-rounded learners.</p>
+        </article>
+        <article class="why-rosy-card" aria-hidden="true">
+          <div class="why-rosy-icon">🎓</div>
+          <h3>Academic Excellence</h3>
+          <p>Structured, concept-focused instruction from Pre-Primary through +2 designed for strong board and life outcomes.</p>
+        </article>
+        <article class="why-rosy-card" aria-hidden="true">
+          <div class="why-rosy-icon">👩‍🏫</div>
+          <h3>Experienced Faculty</h3>
+          <p>Dedicated, qualified teachers and coordinators who mentor every student with personal attention and care.</p>
+        </article>
+        <article class="why-rosy-card" aria-hidden="true">
+          <div class="why-rosy-icon">🛡️</div>
+          <h3>Disciplined &amp; Safe Campus</h3>
+          <p>A respectful, well-structured campus culture where student safety, character, and punctuality come first.</p>
+        </article>
+        <article class="why-rosy-card" aria-hidden="true">
+          <div class="why-rosy-icon">🏆</div>
+          <h3>Holistic Development</h3>
+          <p>Balanced focus on academics, sports, leadership, and co-curricular activities for confident, well-rounded learners.</p>
+        </article>
+      </div>
     </div>
   </div>
 </section>
