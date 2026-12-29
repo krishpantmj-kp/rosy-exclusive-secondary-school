@@ -205,6 +205,8 @@ CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
 CELERY_TIMEZONE = TIME_ZONE
 
+from django.urls import reverse_lazy
+
 # Unfold Admin Theme
 UNFOLD = {
     "DASHBOARD_CALLBACK": "config.dashboard.dashboard_callback",
@@ -221,17 +223,109 @@ UNFOLD = {
             "200": "199 210 254",
             "300": "165 180 252",
             "400": "129 140 248",
-            "500": "27 50 120",
-            "600": "23 43 104",
-            "700": "19 36 88",
-            "800": "15 29 72",
-            "900": "11 22 56",
-            "950": "7 14 38",
+            "500": "79 70 229",
+            "600": "67 56 202",
+            "700": "55 48 163",
+            "800": "49 46 129",
+            "900": "30 27 75",
+            "950": "15 23 42",
         },
     },
     "SIDEBAR": {
         "show_search": True,
-        "show_all_applications": True,
+        "show_all_applications": False,
+        "navigation": [
+            {
+                "title": "Overview",
+                "separator": False,
+                "items": [
+                    {
+                        "title": "Dashboard",
+                        "icon": "dashboard",
+                        "link": reverse_lazy("admin:index"),
+                    },
+                ],
+            },
+            {
+                "title": "Updates & Alerts",
+                "separator": True,
+                "items": [
+                    {
+                        "title": "Notices",
+                        "icon": "campaign",
+                        "link": reverse_lazy("admin:news_events_notice_changelist"),
+                    },
+                    {
+                        "title": "Events",
+                        "icon": "event",
+                        "link": reverse_lazy("admin:news_events_event_changelist"),
+                    },
+                    {
+                        "title": "Send Push Alert",
+                        "icon": "notifications_active",
+                        "link": reverse_lazy("admin:notifications_notificationcampaign_changelist"),
+                    },
+                    {
+                        "title": "Gallery Albums",
+                        "icon": "photo_library",
+                        "link": reverse_lazy("admin:news_events_galleryalbum_changelist"),
+                    },
+                ],
+            },
+            {
+                "title": "Admissions & Inbox",
+                "separator": True,
+                "items": [
+                    {
+                        "title": "Admission Enquiries",
+                        "icon": "school",
+                        "link": reverse_lazy("admin:academics_admissionenquiry_changelist"),
+                    },
+                    {
+                        "title": "Contact Messages",
+                        "icon": "mail",
+                        "link": reverse_lazy("admin:core_contactmessage_changelist"),
+                    },
+                ],
+            },
+            {
+                "title": "Academics",
+                "separator": True,
+                "items": [
+                    {
+                        "title": "Academic Programs",
+                        "icon": "menu_book",
+                        "link": reverse_lazy("admin:academics_academicprogram_changelist"),
+                    },
+                    {
+                        "title": "Faculty & Staff",
+                        "icon": "groups",
+                        "link": reverse_lazy("admin:academics_facultymember_changelist"),
+                    },
+                ],
+            },
+            {
+                "title": "Settings",
+                "separator": True,
+                "items": [
+                    {
+                        "title": "School Settings",
+                        "icon": "settings",
+                        "link": reverse_lazy("admin:core_schoolsettings_changelist"),
+                    },
+                    {
+                        "title": "Push Subscribers",
+                        "icon": "devices",
+                        "link": reverse_lazy("admin:notifications_pushsubscription_changelist"),
+                    },
+                    {
+                        "title": "Admin Users",
+                        "icon": "manage_accounts",
+                        "link": reverse_lazy("admin:auth_user_changelist"),
+                    },
+                ],
+            },
+        ],
     },
 }
 
