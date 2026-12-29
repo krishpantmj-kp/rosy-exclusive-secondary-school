@@ -6,10 +6,17 @@
   .rosy-dash {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.25rem;
     padding-bottom: 2.5rem;
+    width: 100%;
     max-width: 1280px;
+    min-width: 0;
     margin: 0 auto;
+    box-sizing: border-box;
+  }
+  .rosy-dash * {
+    box-sizing: border-box;
+    min-width: 0;
   }
   .rosy-hero {
     background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
@@ -70,7 +77,7 @@
   }
   .rosy-kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
     gap: 0.9rem;
   }
   .rosy-kpi-card {
@@ -130,7 +137,7 @@
   }
   .rosy-panels {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 1.1rem;
   }
   @media (max-width: 640px) {
