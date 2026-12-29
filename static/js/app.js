@@ -175,27 +175,32 @@ document.addEventListener("DOMContentLoaded", () => {
   if (unsubBtn) {
     unsubBtn.addEventListener("click", async () => {
       try {
-        if ("serviceWorker" in navigator) {
-          const reg = await navigator.serviceWorker.ready;
-          const sub = await reg.pushManager.getSubscription();
-          if (sub) {
-            await fetch("/api/push/unsubscribe/", {
+        if (!("Notification" in window)) return;
+        const permission = await Notification.requestPermission();
+        if (permission === "granted") {
+          try { localStorage.setItem("rosy_notif_allowed", "1"); } catch (e) {}
+          if ("serviceWorker" in navigator && vapidPublicKey) {
+            const reg = await navigator.serviceWorker.ready;
+            let sub = await reg.pushManager.getSubscription();
+            if (!sub) {
+              sub = await reg.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
+              });
+            }
+            await fetch("/api/push/subscribe/", {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
                 "X-CSRFToken": document.body.dataset.csrf || "",
               },
-              body: JSON.stringify({ endpoint: sub.endpoint }),
+              body: JSON.stringify(sub.toJSON()),
             }).catch(() => {});
-            await sub.unsubscribe().catch(() => {});
           }
+          if (statusEl) statusEl.textContent = "Notifications are allowed for school notices and events.";
         }
-        const statusEl = document.getElementById("pushStatusText");
-        if (statusEl) statusEl.textContent = "You have unsubscribed from school alerts.";
-        unsubBtn.style.display = "none";
-        if (enableBtn) enableBtn.style.display = "";
       } catch (err) {
-        console.error("Unsubscribe failed:", err);
+        console.error("Allow notifications failed:", err);
       }
       updatePushUI();
     });
