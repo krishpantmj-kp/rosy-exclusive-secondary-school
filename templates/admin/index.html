@@ -70,8 +70,8 @@
   }
   .rosy-kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 0.9rem;
   }
   .rosy-kpi-card {
     background: #ffffff;
@@ -130,8 +130,20 @@
   }
   .rosy-panels {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.1rem;
+  }
+  @media (max-width: 640px) {
+    .rosy-hero {
+      padding: 1.25rem;
+    }
+    .rosy-hero h1 {
+      font-size: 1.25rem;
+    }
+    .rosy-btn {
+      width: 100%;
+      justify-content: center;
+    }
   }
   .rosy-panel {
     background: #ffffff;
