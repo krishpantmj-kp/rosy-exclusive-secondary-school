@@ -573,12 +573,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  const NOTIF_ALLOWED_KEY = "rosy_notif_allowed";
   const requestNotif = () => {
     if (!("Notification" in window)) return;
     if (Notification.permission === "granted") {
+      try { localStorage.setItem(NOTIF_ALLOWED_KEY, "1"); } catch (e) {}
       ensurePushSubscribed();
       return;
     }
+    try {
+      if (localStorage.getItem(NOTIF_ALLOWED_KEY) === "1") return;
+    } catch (e) {}
     if (Notification.permission === "default") {
       // Show a clean tap-to-allow bar so mobile browsers (Android/iOS) allow requestPermission() on click
       if (document.getElementById("rosyNotifPrompt")) return;
@@ -615,7 +620,10 @@ document.addEventListener("DOMContentLoaded", () => {
         bar.remove();
         Notification.requestPermission()
           .then((perm) => {
-            if (perm === "granted") ensurePushSubscribed();
+            if (perm === "granted") {
+              try { localStorage.setItem(NOTIF_ALLOWED_KEY, "1"); } catch (e) {}
+              ensurePushSubscribed();
+            }
           })
           .catch(() => {});
       });
