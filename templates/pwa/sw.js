@@ -1,5 +1,5 @@
 {% load static %}
-const CACHE_NAME = "rosy-school-v7";
+const CACHE_NAME = "rosy-school-v8";
 const OFFLINE_URL = "/offline/";
 const PRECACHE_URLS = [
   "/",

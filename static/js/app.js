@@ -535,6 +535,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (isAppleTouchDevice()) {
       showInstallHelp("In Safari, tap Share (⎋), choose Add to Home Screen, then tap Add.");
+    } else {
+      showInstallHelp("To install this app, open your browser menu (⋮) and select 'Install app' or 'Add to Home Screen'.");
     }
   });
 })();
