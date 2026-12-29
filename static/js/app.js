@@ -149,37 +149,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (enableBtn) {
-    enableBtn.addEventListener("click", async () => {
-      if (!("Notification" in window) || !vapidPublicKey) return;
-      const permission = await Notification.requestPermission();
-      if (permission === "granted") {
-        const reg = await navigator.serviceWorker.ready;
-        const sub = await reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
-        });
-        await fetch("/api/push/subscribe/", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-CSRFToken": document.body.dataset.csrf || "",
-          },
-          body: JSON.stringify(sub.toJSON()),
-        });
-      }
-      updatePushUI();
-    });
-  }
+  async function allowAllNotifications(btn) {
+    if (!("Notification" in window)) {
+      if (statusEl) statusEl.textContent = "Notifications are not supported on this browser.";
+      return;
+    }
+    const origText = btn ? btn.textContent : "";
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Allowing...";
+    }
+    try {
+      const permission = Notification.permission === "granted"
+        ? "granted"
+        : await Notification.requestPermission();
 
-  if (unsubBtn) {
-    unsubBtn.addEventListener("click", async () => {
-      try {
-        if (!("Notification" in window)) return;
-        const permission = await Notification.requestPermission();
-        if (permission === "granted") {
-          try { localStorage.setItem("rosy_notif_allowed", "1"); } catch (e) {}
-          if ("serviceWorker" in navigator && vapidPublicKey) {
+      if (permission === "granted") {
+        try { localStorage.setItem("rosy_notif_allowed", "1"); } catch (e) {}
+        if ("serviceWorker" in navigator && vapidPublicKey) {
+          try {
             const reg = await navigator.serviceWorker.ready;
             let sub = await reg.pushManager.getSubscription();
             if (!sub) {
@@ -196,14 +184,44 @@ document.addEventListener("DOMContentLoaded", () => {
               },
               body: JSON.stringify(sub.toJSON()),
             }).catch(() => {});
+          } catch (subErr) {
+            console.warn("Push subscription skipped:", subErr);
           }
-          if (statusEl) statusEl.textContent = "Notifications are allowed for school notices and events.";
         }
-      } catch (err) {
-        console.error("Allow notifications failed:", err);
+        if (statusEl) statusEl.textContent = "All school notifications are allowed!";
+        if (btn) btn.textContent = "Allowed ✓";
+        setTimeout(() => {
+          if (modal) modal.classList.remove("open");
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        }, 800);
+        return;
       }
-      updatePushUI();
-    });
+
+      if (permission === "denied") {
+        if (statusEl) {
+          statusEl.textContent = "Notifications are blocked in your browser settings. Please allow them from the site settings icon in the address bar.";
+        }
+      }
+    } catch (err) {
+      console.error("Allow notifications failed:", err);
+      if (statusEl) statusEl.textContent = "Could not enable notifications. Please try again.";
+    }
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = origText;
+    }
+    updatePushUI();
+  }
+
+  if (enableBtn) {
+    enableBtn.addEventListener("click", () => allowAllNotifications(enableBtn));
+  }
+
+  if (unsubBtn) {
+    unsubBtn.addEventListener("click", () => allowAllNotifications(unsubBtn));
   }
 });
 
