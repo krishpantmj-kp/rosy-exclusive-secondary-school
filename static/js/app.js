@@ -166,27 +166,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (permission === "granted") {
         try { localStorage.setItem("rosy_notif_allowed", "1"); } catch (e) {}
+        try {
+          new Notification("Rosy Exclusive Secondary School", {
+            body: "All school notifications are now allowed!",
+            icon: "/static/icons/icon-192x192.png",
+          });
+        } catch (notifErr) {
+          console.warn("Confirmation notification skipped:", notifErr);
+        }
         if ("serviceWorker" in navigator && vapidPublicKey) {
-          try {
-            const reg = await navigator.serviceWorker.ready;
-            let sub = await reg.pushManager.getSubscription();
-            if (!sub) {
-              sub = await reg.pushManager.subscribe({
-                userVisibleOnly: true,
-                applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
-              });
-            }
-            await fetch("/api/push/subscribe/", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "X-CSRFToken": document.body.dataset.csrf || "",
-              },
-              body: JSON.stringify(sub.toJSON()),
-            }).catch(() => {});
-          } catch (subErr) {
-            console.warn("Push subscription skipped:", subErr);
-          }
+          navigator.serviceWorker.ready
+            .then(async (reg) => {
+              let sub = await reg.pushManager.getSubscription();
+              if (!sub) {
+                sub = await reg.pushManager.subscribe({
+                  userVisibleOnly: true,
+                  applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
+                });
+              }
+              await fetch("/api/push/subscribe/", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "X-CSRFToken": document.body.dataset.csrf || "",
+                },
+                body: JSON.stringify(sub.toJSON()),
+              }).catch(() => {});
+            })
+            .catch((subErr) => console.warn("Push subscription skipped:", subErr));
         }
         if (statusEl) statusEl.textContent = "All school notifications are allowed!";
         if (btn) btn.textContent = "Allowed ✓";
