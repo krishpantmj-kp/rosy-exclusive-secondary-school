@@ -11,8 +11,66 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ meta_title|default:school.school_name }}</title>
-  <meta name="description" content="{{ meta_description|default:school.tagline }}">
+  <title>{{ meta_title|default:"Rosy Exclusive Secondary School | Krishnapur-04, Kanchanpur" }}</title>
+  <meta name="description" content="{{ meta_description|default:'Rosy Exclusive English Boarding Secondary School (Estd. 2054 B.S.) in Krishnapur-04, Kanchanpur, Nepal — disciplined, nurturing, and academically strong schooling from Playgroup to Grade 12.' }}">
+  <meta name="keywords" content="Rosy Exclusive, Rosy Exclusive Secondary School, Rosy Exclusive English Boarding Secondary School, Rosy School Kanchanpur, Best School in Krishnapur, Kanchanpur School, Mahendranagar School, Nepal Boarding School">
+  <meta name="author" content="Rosy Exclusive English Boarding Secondary School">
+  <meta name="robots" content="{% if seo_noindex %}noindex, nofollow{% else %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endif %}">
+  <link rel="canonical" href="https://rosyexclusive.edu.np{{ request.path }}">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rosy Exclusive Secondary School">
+  <meta property="og:url" content="https://rosyexclusive.edu.np{{ request.path }}">
+  <meta property="og:title" content="{{ meta_title|default:'Rosy Exclusive Secondary School | Krishnapur-04, Kanchanpur' }}">
+  <meta property="og:description" content="{{ meta_description|default:'Rosy Exclusive English Boarding Secondary School (Estd. 2054 B.S.) in Krishnapur-04, Kanchanpur, Nepal.' }}">
+  <meta property="og:image" content="https://rosyexclusive.edu.np{% static 'icons/icon-512x512.png' %}">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ meta_title|default:'Rosy Exclusive Secondary School | Krishnapur-04, Kanchanpur' }}">
+  <meta name="twitter:description" content="{{ meta_description|default:'Rosy Exclusive English Boarding Secondary School (Estd. 2054 B.S.) in Krishnapur-04, Kanchanpur, Nepal.' }}">
+  <meta name="twitter:image" content="https://rosyexclusive.edu.np{% static 'icons/icon-512x512.png' %}">
+
+  <!-- Structured Data (JSON-LD) for Google Search & Knowledge Panel -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "School",
+        "@id": "https://rosyexclusive.edu.np/#school",
+        "name": "Rosy Exclusive English Boarding Secondary School",
+        "alternateName": ["Rosy Exclusive", "Rosy Exclusive Secondary School", "Rosy School"],
+        "url": "https://rosyexclusive.edu.np/",
+        "logo": "https://rosyexclusive.edu.np{% static 'icons/icon-512x512.png' %}",
+        "image": "https://rosyexclusive.edu.np{% static 'icons/icon-512x512.png' %}",
+        "description": "Rosy Exclusive English Boarding Secondary School (Estd. 2054 B.S.) in Krishnapur-04, Kanchanpur, Nepal.",
+        "telephone": "{{ school.phone|default:'099-417025' }}",
+        "email": "{{ school.email|default:'info@rosyexclusive.edu.np' }}",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Krishnapur-04",
+          "addressLocality": "Kanchanpur",
+          "addressRegion": "Sudurpashchim Province",
+          "addressCountry": "NP"
+        },
+        "sameAs": [
+          "{{ school.facebook_url|default:'https://www.facebook.com/' }}"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://rosyexclusive.edu.np/#website",
+        "url": "https://rosyexclusive.edu.np/",
+        "name": "Rosy Exclusive Secondary School",
+        "alternateName": "Rosy Exclusive",
+        "publisher": { "@id": "https://rosyexclusive.edu.np/#school" }
+      }
+    ]
+  }
+  </script>
   <meta name="theme-color" content="#1B3278">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
