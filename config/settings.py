@@ -247,7 +247,7 @@ UNFOLD = {
                 ],
             },
             {
-                "title": "Updates & Alerts",
+                "title": "Notices & Push Alerts",
                 "separator": True,
                 "items": [
                     {
@@ -256,19 +256,91 @@ UNFOLD = {
                         "link": reverse_lazy("admin:news_events_notice_changelist"),
                     },
                     {
-                        "title": "Events",
+                        "title": "Events & Calendar",
                         "icon": "event",
                         "link": reverse_lazy("admin:news_events_event_changelist"),
                     },
                     {
-                        "title": "Send Push Alert",
+                        "title": "Push Campaigns",
                         "icon": "notifications_active",
                         "link": reverse_lazy("admin:notifications_notificationcampaign_changelist"),
+                    },
+                    {
+                        "title": "Push Subscribers",
+                        "icon": "devices",
+                        "link": reverse_lazy("admin:notifications_pushsubscription_changelist"),
+                    },
+                    {
+                        "title": "Delivery Logs",
+                        "icon": "receipt_long",
+                        "link": reverse_lazy("admin:notifications_notificationdeliverylog_changelist"),
+                    },
+                ],
+            },
+            {
+                "title": "Academics & Exams",
+                "separator": True,
+                "items": [
+                    {
+                        "title": "Exam Routines",
+                        "icon": "calendar_month",
+                        "link": reverse_lazy("admin:academics_examroutine_changelist"),
+                    },
+                    {
+                        "title": "Examinations & Import",
+                        "icon": "fact_check",
+                        "link": reverse_lazy("admin:academics_examination_changelist"),
+                    },
+                    {
+                        "title": "Student Grade Sheets",
+                        "icon": "grading",
+                        "link": reverse_lazy("admin:academics_studentgradesheet_changelist"),
+                    },
+                    {
+                        "title": "Academic Programs",
+                        "icon": "menu_book",
+                        "link": reverse_lazy("admin:academics_academicprogram_changelist"),
+                    },
+                    {
+                        "title": "Faculty & Staff",
+                        "icon": "groups",
+                        "link": reverse_lazy("admin:academics_facultymember_changelist"),
+                    },
+                ],
+            },
+            {
+                "title": "Website Content",
+                "separator": True,
+                "items": [
+                    {
+                        "title": "School Settings & Hero",
+                        "icon": "tune",
+                        "link": reverse_lazy("admin:core_schoolsettings_changelist"),
                     },
                     {
                         "title": "Gallery Albums",
                         "icon": "photo_library",
                         "link": reverse_lazy("admin:news_events_galleryalbum_changelist"),
+                    },
+                    {
+                        "title": "Facilities",
+                        "icon": "apartment",
+                        "link": reverse_lazy("admin:academics_facility_changelist"),
+                    },
+                    {
+                        "title": "Achievements & Awards",
+                        "icon": "emoji_events",
+                        "link": reverse_lazy("admin:academics_achievement_changelist"),
+                    },
+                    {
+                        "title": "Testimonials",
+                        "icon": "format_quote",
+                        "link": reverse_lazy("admin:academics_testimonial_changelist"),
+                    },
+                    {
+                        "title": "Downloads & Forms",
+                        "icon": "download",
+                        "link": reverse_lazy("admin:news_events_downloaddocument_changelist"),
                     },
                 ],
             },
@@ -286,42 +358,36 @@ UNFOLD = {
                         "icon": "mail",
                         "link": reverse_lazy("admin:core_contactmessage_changelist"),
                     },
-                ],
-            },
-            {
-                "title": "Academics",
-                "separator": True,
-                "items": [
                     {
-                        "title": "Academic Programs",
-                        "icon": "menu_book",
-                        "link": reverse_lazy("admin:academics_academicprogram_changelist"),
-                    },
-                    {
-                        "title": "Faculty & Staff",
-                        "icon": "groups",
-                        "link": reverse_lazy("admin:academics_facultymember_changelist"),
+                        "title": "Career Applications",
+                        "icon": "work",
+                        "link": reverse_lazy("admin:core_careerapplication_changelist"),
                     },
                 ],
             },
             {
-                "title": "Settings",
+                "title": "System & Security",
                 "separator": True,
                 "items": [
                     {
-                        "title": "School Settings",
-                        "icon": "settings",
-                        "link": reverse_lazy("admin:core_schoolsettings_changelist"),
+                        "title": "SEO Metadata",
+                        "icon": "search",
+                        "link": reverse_lazy("admin:core_seometadata_changelist"),
                     },
                     {
-                        "title": "Push Subscribers",
-                        "icon": "devices",
-                        "link": reverse_lazy("admin:notifications_pushsubscription_changelist"),
+                        "title": "Audit Logs",
+                        "icon": "history",
+                        "link": reverse_lazy("admin:core_auditlog_changelist"),
                     },
                     {
-                        "title": "Admin Users",
+                        "title": "Staff Users",
                         "icon": "manage_accounts",
                         "link": reverse_lazy("admin:auth_user_changelist"),
+                    },
+                    {
+                        "title": "Roles & Permissions",
+                        "icon": "admin_panel_settings",
+                        "link": reverse_lazy("admin:auth_group_changelist"),
                     },
                 ],
             },

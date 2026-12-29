@@ -1,4 +1,7 @@
+import csv
 from django.contrib import admin
+from django.http import HttpResponse
+from django.utils.html import format_html
 from unfold.admin import ModelAdmin, TabularInline
 
 from .models import (
@@ -103,7 +106,20 @@ class CareerOpeningAdmin(ModelAdmin):
 class CareerApplicationAdmin(ModelAdmin):
     list_display = ("applicant_name", "opening", "phone", "email", "created_at")
     list_filter = ("opening", "created_at")
+    search_fields = ("applicant_name", "phone", "email")
     readonly_fields = ("created_at",)
+    list_per_page = 25
+    actions = ["export_as_csv"]
+
+    @admin.action(description="Export selected applications to CSV")
+    def export_as_csv(self, request, queryset):
+        response = HttpResponse(content_type="text/csv")
+        response["Content-Disposition"] = 'attachment; filename="career_applications.csv"'
+        writer = csv.writer(response)
+        writer.writerow(["Applicant Name", "Opening", "Phone", "Email", "Submitted At"])
+        for obj in queryset:
+            writer.writerow([obj.applicant_name, str(obj.opening or "General"), obj.phone, obj.email, obj.created_at])
+        return response
 
 
 @admin.register(LegalPage)
@@ -113,10 +129,27 @@ class LegalPageAdmin(ModelAdmin):
 
 @admin.register(ContactMessage)
 class ContactMessageAdmin(ModelAdmin):
-    list_display = ("name", "phone", "subject", "is_resolved", "created_at")
+    list_display = ("name", "phone", "email", "subject", "is_resolved", "created_at")
     list_filter = ("is_resolved", "created_at")
     list_editable = ("is_resolved",)
+    search_fields = ("name", "phone", "email", "subject", "message")
     readonly_fields = ("name", "email", "phone", "subject", "message", "created_at")
+    list_per_page = 25
+    actions = ["mark_resolved", "export_as_csv"]
+
+    @admin.action(description="Mark selected messages as resolved")
+    def mark_resolved(self, request, queryset):
+        queryset.update(is_resolved=True)
+
+    @admin.action(description="Export selected messages to CSV")
+    def export_as_csv(self, request, queryset):
+        response = HttpResponse(content_type="text/csv")
+        response["Content-Disposition"] = 'attachment; filename="contact_messages.csv"'
+        writer = csv.writer(response)
+        writer.writerow(["Name", "Phone", "Email", "Subject", "Message", "Resolved", "Created At"])
+        for obj in queryset:
+            writer.writerow([obj.name, obj.phone, obj.email, obj.subject, obj.message, obj.is_resolved, obj.created_at])
+        return response
 
 
 @admin.register(AuditLog)

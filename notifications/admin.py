@@ -8,9 +8,20 @@ from .tasks import send_campaign_notifications
 
 @admin.register(PushSubscription)
 class PushSubscriptionAdmin(ModelAdmin):
-    list_display = ("endpoint_short", "is_active", "failure_count", "created_at")
+    list_display = ("device_platform", "endpoint_short", "is_active", "failure_count", "created_at")
     list_filter = ("is_active",)
+    search_fields = ("endpoint", "user_agent")
     readonly_fields = ("endpoint", "p256dh", "auth", "user_agent", "created_at", "updated_at")
+    list_per_page = 30
+
+    @admin.display(description="Platform")
+    def device_platform(self, obj):
+        ua = (obj.user_agent or "").lower()
+        if "android" in ua:
+            return "Android"
+        if "iphone" in ua or "ipad" in ua or "ipod" in ua:
+            return "iOS PWA"
+        return "Desktop"
 
     @admin.display(description="Endpoint")
     def endpoint_short(self, obj):

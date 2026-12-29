@@ -103,26 +103,6 @@ class WhyChooseItem(models.Model):
         return self.title
 
 
-class CareerApplication(models.Model):
-    opening = models.ForeignKey(
-        "core.CareerOpening", on_delete=models.CASCADE, related_name="applications", null=True, blank=True
-    )
-    applicant_name = models.CharField(max_length=120)
-    phone = models.CharField(max_length=40)
-    email = models.EmailField()
-    cover_letter = models.TextField(blank=True)
-    cv_file = models.FileField(upload_to="careers/cvs/")
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        ordering = ["-created_at"]
-        verbose_name = "Career Application"
-        verbose_name_plural = "Career Applications"
-
-    def __str__(self):
-        return f"{self.applicant_name} — {self.opening or 'General'}"
-
-
 class StatisticItem(models.Model):
     """School statistics — unpublished by default until verified by administration."""
 
@@ -322,26 +302,6 @@ class LegalPage(models.Model):
 
     def __str__(self):
         return self.title
-
-
-class CareerApplication(models.Model):
-    opening = models.ForeignKey(
-        "core.CareerOpening", on_delete=models.CASCADE, related_name="applications", null=True, blank=True
-    )
-    applicant_name = models.CharField(max_length=120)
-    phone = models.CharField(max_length=40)
-    email = models.EmailField()
-    cover_letter = models.TextField(blank=True)
-    cv_file = models.FileField(upload_to="careers/cvs/")
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        ordering = ["-created_at"]
-        verbose_name = "Career Application"
-        verbose_name_plural = "Career Applications"
-
-    def __str__(self):
-        return f"{self.applicant_name} — {self.opening or 'General'}"
 
 
 class ContactMessage(models.Model):

@@ -300,6 +300,53 @@
         <div class="rosy-empty">No contact messages yet.</div>
       {% endif %}
     </div>
+    <div class="rosy-panel">
+      <div class="rosy-panel-header">
+        <h2>Push Notification Devices</h2>
+        <a href="{% url 'admin:notifications_notificationcampaign_changelist' %}">Campaigns →</a>
+      </div>
+      <div style="padding: 1rem 1.25rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; text-align: center;">
+        <div style="padding: 0.75rem; border-radius: 0.65rem; background: rgba(79,70,229,0.08);">
+          <div style="font-size: 1.35rem; font-weight: 800; color: #4f46e5;">{{ push_stats.android }}</div>
+          <div style="font-size: 0.75rem; color: #64748b;">Android</div>
+        </div>
+        <div style="padding: 0.75rem; border-radius: 0.65rem; background: rgba(14,165,233,0.08);">
+          <div style="font-size: 1.35rem; font-weight: 800; color: #0284c7;">{{ push_stats.ios }}</div>
+          <div style="font-size: 0.75rem; color: #64748b;">iOS PWA</div>
+        </div>
+        <div style="padding: 0.75rem; border-radius: 0.65rem; background: rgba(16,185,129,0.08);">
+          <div style="font-size: 1.35rem; font-weight: 800; color: #059669;">{{ push_stats.desktop }}</div>
+          <div style="font-size: 0.75rem; color: #64748b;">Desktop</div>
+        </div>
+      </div>
+      <div style="padding: 0 1.25rem 1rem; display: flex; justify-content: space-between; font-size: 0.8rem; color: #64748b;">
+        <span>Active: <strong style="color: #059669;">{{ push_stats.active }}</strong></span>
+        <span>Expired: <strong style="color: #dc2626;">{{ push_stats.expired }}</strong></span>
+        <a href="{% url 'admin:notifications_notificationdeliverylog_changelist' %}" style="color: #4f46e5; font-weight: 600; text-decoration: none;">Delivery Logs →</a>
+      </div>
+    </div>
+
+    <div class="rosy-panel">
+      <div class="rosy-panel-header">
+        <h2>Recent Admin Activity</h2>
+        <a href="{% url 'admin:core_auditlog_changelist' %}">Audit Log →</a>
+      </div>
+      {% if recent_audits %}
+        <ul class="rosy-list">
+          {% for log in recent_audits %}
+            <li>
+              <div>
+                <div class="rosy-list-title">{{ log.action }} · {{ log.model_name }}</div>
+                <div class="rosy-list-meta">{{ log.object_repr|truncatechars:45 }} · {{ log.user|default:"System" }}</div>
+              </div>
+              <span class="rosy-list-meta">{{ log.timestamp|date:"M d, H:i" }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="rosy-empty">No admin activity logged yet.</div>
+      {% endif %}
+    </div>
   </div>
 </div>
 {% endblock %}

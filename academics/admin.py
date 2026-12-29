@@ -1,3 +1,4 @@
+import csv
 import io
 import re
 from decimal import Decimal, InvalidOperation
@@ -36,10 +37,17 @@ class AcademicProgramAdmin(ModelAdmin):
 
 @admin.register(FacultyMember)
 class FacultyMemberAdmin(ModelAdmin):
-    list_display = ("name", "designation", "department", "order", "is_published")
+    list_display = ("photo_thumb", "name", "designation", "department", "order", "is_published")
     list_filter = ("department", "is_published")
     list_editable = ("order", "is_published")
     search_fields = ("name", "designation", "department")
+    list_per_page = 25
+
+    @admin.display(description="Photo")
+    def photo_thumb(self, obj):
+        if obj.photo:
+            return format_html('<img src="{}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;" />', obj.photo.url)
+        return "—"
 
 
 @admin.register(Facility)
@@ -71,6 +79,18 @@ class AdmissionEnquiryAdmin(ModelAdmin):
     list_editable = ("status",)
     search_fields = ("student_name", "parent_name", "phone")
     readonly_fields = ("created_at",)
+    list_per_page = 25
+    actions = ["export_enquiries_csv"]
+
+    @admin.action(description="Export selected enquiries to CSV")
+    def export_enquiries_csv(self, request, queryset):
+        response = HttpResponse(content_type="text/csv")
+        response["Content-Disposition"] = 'attachment; filename="admission_enquiries.csv"'
+        writer = csv.writer(response)
+        writer.writerow(["Student Name", "Parent Name", "Phone", "Grade Applying For", "Status", "Submitted At"])
+        for obj in queryset:
+            writer.writerow([obj.student_name, obj.parent_name, obj.phone, obj.grade_applying_for, obj.status, obj.created_at])
+        return response
 
 
 @admin.register(ExamRoutine)
@@ -78,6 +98,8 @@ class ExamRoutineAdmin(ModelAdmin):
     list_display = ("title", "academic_level", "grade_class", "exam_year", "is_published", "published_at")
     list_filter = ("academic_level", "exam_year", "is_published")
     list_editable = ("is_published",)
+    search_fields = ("title", "grade_class", "exam_year")
+    list_per_page = 25
 
 
 @admin.register(ExamResultNotice)
@@ -108,7 +130,24 @@ class StudentGradeSheetAdmin(ModelAdmin):
     )
     list_filter = ("exam_year", "exam_term", "grade_class", "result_status", "is_published")
     search_fields = ("student_name", "roll_number", "date_of_birth")
+    list_per_page = 30
     inlines = [SubjectGradeInline]
+    actions = ["publish_results", "export_results_csv"]
+
+    @admin.action(description="Publish selected student results")
+    def publish_results(self, request, queryset):
+        queryset.update(is_published=True)
+        self.message_user(request, "Selected student results published.", messages.SUCCESS)
+
+    @admin.action(description="Export selected results to CSV")
+    def export_results_csv(self, request, queryset):
+        response = HttpResponse(content_type="text/csv")
+        response["Content-Disposition"] = 'attachment; filename="student_results.csv"'
+        writer = csv.writer(response)
+        writer.writerow(["Roll Number", "Student Name", "Class", "Exam Term", "Year", "GPA", "Status", "Published"])
+        for obj in queryset:
+            writer.writerow([obj.roll_number, obj.student_name, obj.grade_class, obj.exam_term, obj.exam_year, obj.gpa, obj.result_status, obj.is_published])
+        return response
 
 
 @admin.register(Examination)
@@ -166,13 +205,18 @@ class ExaminationAdmin(ModelAdmin):
         errors = []
         if request.method == "POST" and request.FILES.get("excel_file"):
             f = request.FILES["excel_file"]
-            if not f.name.lower().endswith(".xlsx"):
-                errors.append("Invalid file format. Please upload a .xlsx Excel file.")
+            fname = f.name.lower()
+            if not (fname.endswith(".xlsx") or fname.endswith(".csv")):
+                errors.append("Invalid file format. Please upload a .xlsx Excel or .csv file.")
             else:
                 try:
-                    wb = load_workbook(f, data_only=True)
-                    ws = wb.active
-                    rows = list(ws.iter_rows(values_only=True))
+                    if fname.endswith(".csv"):
+                        decoded = f.read().decode("utf-8-sig")
+                        rows = list(csv.reader(io.StringIO(decoded)))
+                    else:
+                        wb = load_workbook(f, data_only=True)
+                        ws = wb.active
+                        rows = list(ws.iter_rows(values_only=True))
                     if len(rows) < 2:
                         errors.append("The Excel file contains no student data rows.")
                     else:
