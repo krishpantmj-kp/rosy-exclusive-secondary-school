@@ -34,9 +34,12 @@ class SecurityHeadersMiddleware(MiddlewareMixin):
         response.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         response.setdefault("Permissions-Policy", "geolocation=(), microphone=(), camera=(), payment=()")
         response.setdefault("Cross-Origin-Opener-Policy", "same-origin")
+        script_src = "script-src 'self' 'unsafe-inline'"
+        if request.path.startswith("/admin/"):
+            script_src = "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
         csp = (
             "default-src 'self'; "
-            "script-src 'self' 'unsafe-inline'; "
+            f"{script_src}; "
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
             "font-src 'self' https://fonts.gstatic.com data:; "
             "img-src 'self' data: blob: https:; "

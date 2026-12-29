@@ -551,19 +551,154 @@
 
 <!-- 7. Facilities -->
 {% if facilities %}
+<style>
+  .home-facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-top: 1.25rem;
+  }
+  @media (max-width: 960px) {
+    .home-facilities-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .home-facilities-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .home-facility-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid rgba(27, 50, 120, 0.09);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px -8px rgba(27, 50, 120, 0.12);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s ease;
+  }
+  .home-facility-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -12px rgba(27, 50, 120, 0.2);
+    border-color: rgba(79, 70, 229, 0.3);
+  }
+  .home-facility-media {
+    height: 145px;
+    overflow: hidden;
+  }
+  .home-facility-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-facility-card:hover .home-facility-media img {
+    transform: scale(1.06);
+  }
+  .home-facility-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.2rem 1.25rem 1.1rem;
+  }
+  .home-facility-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+  .home-facility-chip {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+    background: rgba(79, 70, 229, 0.1);
+    color: #1B3278;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .home-facility-card:hover .home-facility-chip {
+    background: #1B3278;
+    color: #ffffff;
+  }
+  .home-facility-title {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: #1B3278;
+    line-height: 1.25;
+  }
+  .home-facility-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+    flex: 1;
+  }
+  .home-facility-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(27, 50, 120, 0.07);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #4F46E5;
+    text-decoration: none;
+  }
+  .home-facility-link:hover {
+    color: #1B3278;
+  }
+  .home-facility-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+  .home-facility-card:hover .home-facility-arrow {
+    transform: translateX(3px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-facility-card,
+    .home-facility-media img,
+    .home-facility-chip,
+    .home-facility-arrow {
+      transition: none;
+    }
+  }
+</style>
 <section class="section section-surface">
   <div class="container reveal">
     <span class="eyebrow">Campus Infrastructure</span>
     <h2>Facilities</h2>
     <p class="section-intro">Discover the spaces and resources that support learning and student life.</p>
-    <div class="grid grid-3" style="margin-top: 2rem;">
+    <div class="home-facilities-grid">
       {% for fac in facilities %}
-        <article class="card">
+        <article class="home-facility-card reveal stagger-{{ forloop.counter }}">
           {% if fac.image %}
-            <img src="{{ fac.image.url }}" alt="{{ fac.name }}" class="card-img" loading="lazy">
+            <div class="home-facility-media">
+              <img src="{{ fac.image.url }}" alt="{{ fac.name }}" loading="lazy" decoding="async">
+            </div>
           {% endif %}
-          <h3>{{ fac.name }}</h3>
-          <p style="color: var(--text-muted); margin: 0;">{{ fac.description|truncatewords:24 }}</p>
+          <div class="home-facility-body">
+            <div class="home-facility-head">
+              <span class="home-facility-chip" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+              <h3 class="home-facility-title">{{ fac.name }}</h3>
+            </div>
+            <p class="home-facility-desc">{{ fac.description|truncatewords:22 }}</p>
+            <a href="{% url 'facilities' %}" class="home-facility-link">
+              Explore Facility <span class="home-facility-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </article>
       {% endfor %}
     </div>

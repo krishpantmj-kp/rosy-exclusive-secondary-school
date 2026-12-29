@@ -3,357 +3,618 @@
 
 {% block content %}
 <style>
-  .rosy-dash {
+  .fb-dash {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.15rem;
     padding-bottom: 2.5rem;
     width: 100%;
-    max-width: 1280px;
+    max-width: 1200px;
     min-width: 0;
     margin: 0 auto;
     box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Helvetica, Arial, sans-serif;
   }
-  .rosy-dash * {
+  .fb-dash * {
     box-sizing: border-box;
     min-width: 0;
   }
-  .rosy-hero {
-    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
-    color: #ffffff;
-    border-radius: 1.15rem;
-    padding: 1.75rem 2rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-    box-shadow: 0 12px 30px -8px rgba(49, 46, 129, 0.35);
-  }
-  .rosy-hero h1 {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: #ffffff;
-  }
-  .rosy-hero p {
-    margin: 0.35rem 0 0;
-    font-size: 0.9rem;
-    color: #c7d2fe;
-  }
-  .rosy-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-  }
-  .rosy-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.6rem 1.05rem;
-    border-radius: 0.65rem;
-    font-size: 0.84rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-  }
-  .rosy-btn:hover {
-    transform: translateY(-1px);
-  }
-  .rosy-btn-primary {
+
+  /* Soft Facebook-style card surface */
+  .fb-card {
     background: #ffffff;
-    color: #312e81;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    border: 1px solid #e4e6eb;
+    border-radius: 0.9rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
   }
-  .rosy-btn-accent {
-    background: #f59e0b;
-    color: #1e1b4b;
+  .dark .fb-card {
+    background: #18191a;
+    border-color: #3a3b3c;
+    box-shadow: none;
   }
-  .rosy-btn-secondary {
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-  }
-  .rosy-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
-    gap: 0.9rem;
-  }
-  .rosy-kpi-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 1rem;
-    padding: 1.25rem;
-    text-decoration: none;
-    color: inherit;
+
+  /* Top Welcome / Create Bar (Facebook Composer style) */
+  .fb-welcome {
+    padding: 1.15rem 1.35rem;
     display: flex;
     flex-direction: column;
+    gap: 0.95rem;
+  }
+  .fb-welcome-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+  .fb-user-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .fb-avatar {
+    width: 2.85rem;
+    height: 2.85rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #1877f2 0%, #0b57d0 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .fb-greeting {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #050505;
+    line-height: 1.25;
+  }
+  .dark .fb-greeting { color: #e4e6eb; }
+  .fb-sub {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    color: #65676b;
+  }
+  .dark .fb-sub { color: #b0b3b8; }
+
+  .fb-view-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.52rem 0.95rem;
+    border-radius: 0.55rem;
+    background: #e7f3ff;
+    color: #1877f2;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .fb-view-site:hover { background: #dbeafe; }
+  .dark .fb-view-site {
+    background: rgba(24, 119, 242, 0.18);
+    color: #60a5fa;
+  }
+
+  .fb-divider {
+    height: 1px;
+    background: #e4e6eb;
+    width: 100%;
+  }
+  .dark .fb-divider { background: #3a3b3c; }
+
+  /* Quick Action Strip (like Facebook Photo / Feeling / Live buttons) */
+  .fb-composer-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .fb-composer-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 0.55rem;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.6rem;
+    text-decoration: none;
+    color: #050505;
+    transition: background-color 0.15s ease, transform 0.12s ease;
   }
-  .dark .rosy-kpi-card,
-  .dark .rosy-panel {
-    background: #111827;
-    border-color: #1f2937;
+  .fb-composer-btn:hover {
+    background: #f0f2f5;
+    transform: translateY(-1px);
   }
-  .rosy-kpi-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.14);
-    border-color: #818cf8;
+  .dark .fb-composer-btn { color: #e4e6eb; }
+  .dark .fb-composer-btn:hover { background: #242526; }
+  .fb-composer-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
-  .rosy-kpi-top {
+  .fb-composer-icon .material-symbols-outlined { font-size: 1.15rem; }
+  .fb-composer-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .fb-composer-en {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .fb-composer-ne {
+    font-size: 0.72rem;
+    color: #65676b;
+  }
+  .dark .fb-composer-ne { color: #b0b3b8; }
+
+  /* Section header */
+  .fb-section-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 0 0.15rem;
+    margin-bottom: 0.65rem;
   }
-  .rosy-kpi-title {
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: #475569;
+  .fb-section-title {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #050505;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
   }
-  .dark .rosy-kpi-title { color: #94a3b8; }
-  .rosy-kpi-icon {
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 0.65rem;
+  .dark .fb-section-title { color: #e4e6eb; }
+  .fb-section-ne {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #65676b;
+  }
+  .dark .fb-section-ne { color: #b0b3b8; }
+
+  /* Facebook-style Shortcuts Grid */
+  .fb-shortcuts-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .fb-shortcut {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e4e6eb;
+    border-radius: 0.8rem;
+    padding: 0.95rem 0.85rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  .dark .fb-shortcut {
+    background: #18191a;
+    border-color: #3a3b3c;
+  }
+  .fb-shortcut:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    border-color: #1877f2;
+  }
+  .fb-shortcut-icon {
+    width: 2.55rem;
+    height: 2.55rem;
+    border-radius: 0.7rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
-  .rosy-kpi-icon .material-symbols-outlined {
-    font-size: 1.2rem;
+  .fb-shortcut-icon .material-symbols-outlined {
+    font-size: 1.4rem;
   }
-  .rosy-kpi-value {
-    font-size: 2rem;
+  .fb-shortcut-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #050505;
+    line-height: 1.2;
+  }
+  .dark .fb-shortcut-name { color: #e4e6eb; }
+  .fb-shortcut-ne {
+    font-size: 0.75rem;
+    color: #65676b;
+    margin-top: 0.1rem;
+  }
+  .dark .fb-shortcut-ne { color: #b0b3b8; }
+  .fb-badge {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.4rem;
+    border-radius: 9999px;
+    background: #e41e3f;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Clean 4-column Summary Cards */
+  .fb-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .fb-kpi {
+    padding: 1rem 1.1rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    transition: border-color 0.15s ease, transform 0.14s ease;
+  }
+  .fb-kpi:hover {
+    border-color: #1877f2;
+    transform: translateY(-1px);
+  }
+  .fb-kpi-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .fb-kpi-icon .material-symbols-outlined { font-size: 1.35rem; }
+  .fb-kpi-value {
+    font-size: 1.55rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #050505;
     line-height: 1.1;
   }
-  .dark .rosy-kpi-value { color: #f8fafc; }
-  .rosy-kpi-sub {
-    font-size: 0.78rem;
-    color: #64748b;
+  .dark .fb-kpi-value { color: #e4e6eb; }
+  .fb-kpi-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #65676b;
   }
-  .rosy-panels {
+  .dark .fb-kpi-label { color: #b0b3b8; }
+
+  /* Two-column Feed Panels */
+  .fb-feed-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 1.1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
   }
-  @media (max-width: 640px) {
-    .rosy-hero {
-      padding: 1.25rem;
-    }
-    .rosy-hero h1 {
-      font-size: 1.25rem;
-    }
-    .rosy-btn {
-      width: 100%;
-      justify-content: center;
-    }
-  }
-  .rosy-panel {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 1rem;
-    overflow: hidden;
-  }
-  .rosy-panel-header {
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid #f1f5f9;
+  .fb-panel-head {
+    padding: 0.9rem 1.15rem;
+    border-bottom: 1px solid #e4e6eb;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
-  .dark .rosy-panel-header { border-bottom-color: #1f2937; }
-  .rosy-panel-header h2 {
+  .dark .fb-panel-head { border-bottom-color: #3a3b3c; }
+  .fb-panel-head h3 {
     margin: 0;
-    font-size: 0.98rem;
+    font-size: 0.95rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #050505;
   }
-  .dark .rosy-panel-header h2 { color: #f8fafc; }
-  .rosy-panel-header a {
+  .dark .fb-panel-head h3 { color: #e4e6eb; }
+  .fb-panel-head a {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #4f46e5;
+    color: #1877f2;
     text-decoration: none;
   }
-  .rosy-list {
+  .fb-list {
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  .rosy-list li {
-    padding: 0.85rem 1.25rem;
-    border-bottom: 1px solid #f8fafc;
+  .fb-list li {
+    padding: 0.78rem 1.15rem;
+    border-bottom: 1px solid #f0f2f5;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    font-size: 0.875rem;
   }
-  .dark .rosy-list li { border-bottom-color: #1f2937; }
-  .rosy-list li:last-child { border-bottom: none; }
-  .rosy-list-title {
+  .dark .fb-list li { border-bottom-color: #2c2d2e; }
+  .fb-list li:last-child { border-bottom: none; }
+  .fb-item-title {
+    font-size: 0.86rem;
     font-weight: 600;
-    color: #1e293b;
+    color: #050505;
   }
-  .dark .rosy-list-title { color: #e2e8f0; }
-  .rosy-list-meta {
+  .dark .fb-item-title { color: #e4e6eb; }
+  .fb-item-meta {
+    font-size: 0.74rem;
+    color: #65676b;
+    margin-top: 0.1rem;
+  }
+  .dark .fb-item-meta { color: #b0b3b8; }
+  .fb-pill-link {
+    padding: 0.34rem 0.7rem;
+    border-radius: 0.45rem;
+    background: #f0f2f5;
+    color: #050505;
     font-size: 0.76rem;
-    color: #64748b;
+    font-weight: 600;
+    text-decoration: none;
+    flex-shrink: 0;
   }
-  .rosy-empty {
-    padding: 1.75rem 1.25rem;
+  .fb-pill-link:hover { background: #e4e6eb; }
+  .dark .fb-pill-link {
+    background: #3a3b3c;
+    color: #e4e6eb;
+  }
+  .fb-empty {
+    padding: 1.5rem 1.15rem;
     text-align: center;
-    color: #94a3b8;
-    font-size: 0.875rem;
+    color: #65676b;
+    font-size: 0.85rem;
+  }
+  .dark .fb-empty { color: #b0b3b8; }
+
+  .fb-device-row {
+    padding: 1rem 1.15rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    text-align: center;
+  }
+  .fb-device-box {
+    padding: 0.7rem 0.5rem;
+    border-radius: 0.65rem;
+    background: #f0f2f5;
+  }
+  .dark .fb-device-box { background: #242526; }
+  .fb-device-num {
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .fb-device-lbl {
+    font-size: 0.74rem;
+    color: #65676b;
+    margin-top: 0.15rem;
+  }
+  .dark .fb-device-lbl { color: #b0b3b8; }
+
+  @media (max-width: 1100px) {
+    .fb-shortcuts-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 900px) {
+    .fb-kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 768px) {
+    .fb-composer-actions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .fb-shortcuts-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .fb-feed-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .fb-shortcuts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>
 
-<div class="rosy-dash">
-  <div class="rosy-hero">
-    <div>
-      <h1>Rosy Exclusive Secondary School</h1>
-      <p>Manage notices, push alerts, admissions, and school updates cleanly from one place.</p>
+<div class="fb-dash">
+  <!-- 1. Welcome & Facebook-style Quick Create Bar -->
+  <div class="fb-card fb-welcome">
+    <div class="fb-welcome-top">
+      <div class="fb-user-row">
+        <div class="fb-avatar">
+          {% if request.user.first_name %}{{ request.user.first_name|slice:":1"|upper }}{% else %}{{ request.user.username|slice:":1"|upper|default:"R" }}{% endif %}
+        </div>
+        <div>
+          <h1 class="fb-greeting">
+            Namaste, {% firstof request.user.first_name request.user.username "Admin" %}!
+          </h1>
+          <p class="fb-sub">Rosy Exclusive Secondary School · सजिलो विद्यालय व्यवस्थापक (Easy Admin)</p>
+        </div>
+      </div>
+      <a href="/" target="_blank" class="fb-view-site">
+        <span class="material-symbols-outlined" style="font-size: 1rem;">open_in_new</span>
+        View Website
+      </a>
     </div>
-    <div class="rosy-actions">
-      <a href="{% url 'admin:news_events_notice_add' %}" class="rosy-btn rosy-btn-primary">+ New Notice</a>
-      <a href="{% url 'admin:notifications_notificationcampaign_add' %}" class="rosy-btn rosy-btn-accent">Send Push Alert</a>
-      <a href="{% url 'admin:news_events_event_add' %}" class="rosy-btn rosy-btn-secondary">+ Add Event</a>
-      <a href="/" target="_blank" class="rosy-btn rosy-btn-secondary">View Site ↗</a>
+
+    <div class="fb-divider"></div>
+
+    <div class="fb-composer-actions">
+      {% for action in dashboard_quick_actions %}
+        <a href="{{ action.url }}" class="fb-composer-btn">
+          <span class="fb-composer-icon" style="background: {{ action.bg }}; color: {{ action.color }};">
+            <span class="material-symbols-outlined">{{ action.icon }}</span>
+          </span>
+          <span class="fb-composer-text">
+            <span class="fb-composer-en">{{ action.label }}</span>
+            <span class="fb-composer-ne">{{ action.nepali }}</span>
+          </span>
+        </a>
+      {% endfor %}
     </div>
   </div>
 
-  <div class="rosy-kpi-grid">
-    {% for kpi in dashboard_kpis %}
-      <a href="{{ kpi.url }}" class="rosy-kpi-card">
-        <div class="rosy-kpi-top">
-          <span class="rosy-kpi-title">{{ kpi.title }}</span>
-          <span class="rosy-kpi-icon" style="background: {{ kpi.bg }}; color: {{ kpi.accent }};">
-            <span class="material-symbols-outlined">{{ kpi.icon }}</span>
+  <!-- 2. Facebook-style Shortcuts Grid -->
+  <section>
+    <div class="fb-section-head">
+      <h2 class="fb-section-title">
+        Shortcuts <span class="fb-section-ne">· छिटो सर्टकट</span>
+      </h2>
+    </div>
+    <div class="fb-shortcuts-grid">
+      {% for item in dashboard_shortcuts %}
+        <a href="{{ item.url }}" class="fb-shortcut">
+          {% if item.badge %}
+            <span class="fb-badge">{{ item.badge }}</span>
+          {% endif %}
+          <span class="fb-shortcut-icon" style="background: {{ item.bg }}; color: {{ item.color }};">
+            <span class="material-symbols-outlined">{{ item.icon }}</span>
           </span>
+          <div>
+            <div class="fb-shortcut-name">{{ item.title }}</div>
+            <div class="fb-shortcut-ne">{{ item.nepali }}</div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 3. At-a-glance Summary Numbers -->
+  <div class="fb-kpi-grid">
+    {% for kpi in dashboard_kpis %}
+      <a href="{{ kpi.url }}" class="fb-card fb-kpi">
+        <span class="fb-kpi-icon" style="background: {{ kpi.bg }}; color: {{ kpi.accent }};">
+          <span class="material-symbols-outlined">{{ kpi.icon }}</span>
+        </span>
+        <div>
+          <div class="fb-kpi-value">{{ kpi.value }}</div>
+          <div class="fb-kpi-label">{{ kpi.title }}</div>
         </div>
-        <div class="rosy-kpi-value">{{ kpi.value }}</div>
-        <div class="rosy-kpi-sub">{{ kpi.subtitle }}</div>
       </a>
     {% endfor %}
   </div>
 
-  <div class="rosy-panels">
-    <div class="rosy-panel">
-      <div class="rosy-panel-header">
-        <h2>Recent Admission Enquiries</h2>
-        <a href="{% url 'admin:academics_admissionenquiry_changelist' %}">View all →</a>
+  <!-- 4. Recent Updates Feed -->
+  <div class="fb-feed-grid">
+    <div class="fb-card">
+      <div class="fb-panel-head">
+        <h3>Admission Enquiries · भर्ना</h3>
+        <a href="{% url 'admin:academics_admissionenquiry_changelist' %}">See all</a>
       </div>
       {% if recent_enquiries %}
-        <ul class="rosy-list">
+        <ul class="fb-list">
           {% for item in recent_enquiries %}
             <li>
               <div>
-                <div class="rosy-list-title">{{ item }}</div>
-                <div class="rosy-list-meta">{{ item.created_at|date:"M d, Y" }}</div>
+                <div class="fb-item-title">{{ item }}</div>
+                <div class="fb-item-meta">{{ item.created_at|date:"M d, Y" }}</div>
               </div>
-              <a href="{% url 'admin:academics_admissionenquiry_change' item.pk %}" style="color: #4f46e5; font-size: 0.8rem; font-weight: 600; text-decoration: none;">Open</a>
+              <a href="{% url 'admin:academics_admissionenquiry_change' item.pk %}" class="fb-pill-link">Open</a>
             </li>
           {% endfor %}
         </ul>
       {% else %}
-        <div class="rosy-empty">No admission enquiries yet.</div>
+        <div class="fb-empty">No admission enquiries yet.</div>
       {% endif %}
     </div>
 
-    <div class="rosy-panel">
-      <div class="rosy-panel-header">
-        <h2>Recent Notices</h2>
-        <a href="{% url 'admin:news_events_notice_changelist' %}">View all →</a>
+    <div class="fb-card">
+      <div class="fb-panel-head">
+        <h3>Recent Notices · सूचनाहरू</h3>
+        <a href="{% url 'admin:news_events_notice_changelist' %}">See all</a>
       </div>
       {% if recent_notices %}
-        <ul class="rosy-list">
+        <ul class="fb-list">
           {% for item in recent_notices %}
             <li>
               <div>
-                <div class="rosy-list-title">{{ item }}</div>
-                <div class="rosy-list-meta">{{ item.published_at|date:"M d, Y"|default:"Draft" }}</div>
+                <div class="fb-item-title">{{ item }}</div>
+                <div class="fb-item-meta">{{ item.published_at|date:"M d, Y"|default:"Draft" }}</div>
               </div>
-              <a href="{% url 'admin:news_events_notice_change' item.pk %}" style="color: #4f46e5; font-size: 0.8rem; font-weight: 600; text-decoration: none;">Edit</a>
+              <a href="{% url 'admin:news_events_notice_change' item.pk %}" class="fb-pill-link">Edit</a>
             </li>
           {% endfor %}
         </ul>
       {% else %}
-        <div class="rosy-empty">No notices published yet.</div>
+        <div class="fb-empty">No notices published yet.</div>
       {% endif %}
     </div>
 
-    <div class="rosy-panel">
-      <div class="rosy-panel-header">
-        <h2>Recent Contact Messages</h2>
-        <a href="{% url 'admin:core_contactmessage_changelist' %}">View all →</a>
+    <div class="fb-card">
+      <div class="fb-panel-head">
+        <h3>Contact Messages · सन्देशहरू</h3>
+        <a href="{% url 'admin:core_contactmessage_changelist' %}">See all</a>
       </div>
       {% if recent_messages %}
-        <ul class="rosy-list">
+        <ul class="fb-list">
           {% for item in recent_messages %}
             <li>
               <div>
-                <div class="rosy-list-title">{{ item }}</div>
-                <div class="rosy-list-meta">{{ item.created_at|date:"M d, Y" }}</div>
+                <div class="fb-item-title">{{ item }}</div>
+                <div class="fb-item-meta">{{ item.created_at|date:"M d, Y" }}</div>
               </div>
-              <a href="{% url 'admin:core_contactmessage_change' item.pk %}" style="color: #4f46e5; font-size: 0.8rem; font-weight: 600; text-decoration: none;">Open</a>
+              <a href="{% url 'admin:core_contactmessage_change' item.pk %}" class="fb-pill-link">Open</a>
             </li>
           {% endfor %}
         </ul>
       {% else %}
-        <div class="rosy-empty">No contact messages yet.</div>
+        <div class="fb-empty">No contact messages yet.</div>
       {% endif %}
-    </div>
-    <div class="rosy-panel">
-      <div class="rosy-panel-header">
-        <h2>Push Notification Devices</h2>
-        <a href="{% url 'admin:notifications_notificationcampaign_changelist' %}">Campaigns →</a>
-      </div>
-      <div style="padding: 1rem 1.25rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; text-align: center;">
-        <div style="padding: 0.75rem; border-radius: 0.65rem; background: rgba(79,70,229,0.08);">
-          <div style="font-size: 1.35rem; font-weight: 800; color: #4f46e5;">{{ push_stats.android }}</div>
-          <div style="font-size: 0.75rem; color: #64748b;">Android</div>
-        </div>
-        <div style="padding: 0.75rem; border-radius: 0.65rem; background: rgba(14,165,233,0.08);">
-          <div style="font-size: 1.35rem; font-weight: 800; color: #0284c7;">{{ push_stats.ios }}</div>
-          <div style="font-size: 0.75rem; color: #64748b;">iOS PWA</div>
-        </div>
-        <div style="padding: 0.75rem; border-radius: 0.65rem; background: rgba(16,185,129,0.08);">
-          <div style="font-size: 1.35rem; font-weight: 800; color: #059669;">{{ push_stats.desktop }}</div>
-          <div style="font-size: 0.75rem; color: #64748b;">Desktop</div>
-        </div>
-      </div>
-      <div style="padding: 0 1.25rem 1rem; display: flex; justify-content: space-between; font-size: 0.8rem; color: #64748b;">
-        <span>Active: <strong style="color: #059669;">{{ push_stats.active }}</strong></span>
-        <span>Expired: <strong style="color: #dc2626;">{{ push_stats.expired }}</strong></span>
-        <a href="{% url 'admin:notifications_notificationdeliverylog_changelist' %}" style="color: #4f46e5; font-weight: 600; text-decoration: none;">Delivery Logs →</a>
-      </div>
     </div>
 
-    <div class="rosy-panel">
-      <div class="rosy-panel-header">
-        <h2>Recent Admin Activity</h2>
-        <a href="{% url 'admin:core_auditlog_changelist' %}">Audit Log →</a>
+    <div class="fb-card">
+      <div class="fb-panel-head">
+        <h3>Push Devices · मोबाइल अलर्ट</h3>
+        <a href="{% url 'admin:notifications_notificationcampaign_changelist' %}">Send</a>
       </div>
-      {% if recent_audits %}
-        <ul class="rosy-list">
-          {% for log in recent_audits %}
-            <li>
-              <div>
-                <div class="rosy-list-title">{{ log.action }} · {{ log.model_name }}</div>
-                <div class="rosy-list-meta">{{ log.object_repr|truncatechars:45 }} · {{ log.user|default:"System" }}</div>
-              </div>
-              <span class="rosy-list-meta">{{ log.timestamp|date:"M d, H:i" }}</span>
-            </li>
-          {% endfor %}
-        </ul>
-      {% else %}
-        <div class="rosy-empty">No admin activity logged yet.</div>
-      {% endif %}
+      <div class="fb-device-row">
+        <div class="fb-device-box">
+          <div class="fb-device-num" style="color: #1877f2;">{{ push_stats.android }}</div>
+          <div class="fb-device-lbl">Android</div>
+        </div>
+        <div class="fb-device-box">
+          <div class="fb-device-num" style="color: #0284c7;">{{ push_stats.ios }}</div>
+          <div class="fb-device-lbl">iOS PWA</div>
+        </div>
+        <div class="fb-device-box">
+          <div class="fb-device-num" style="color: #059669;">{{ push_stats.desktop }}</div>
+          <div class="fb-device-lbl">Desktop</div>
+        </div>
+      </div>
+      <div style="padding: 0 1.15rem 0.95rem; display: flex; justify-content: space-between; font-size: 0.78rem; color: #65676b;">
+        <span>Active: <strong style="color: #059669;">{{ push_stats.active }}</strong></span>
+        <span>Expired: <strong style="color: #dc2626;">{{ push_stats.expired }}</strong></span>
+        <a href="{% url 'admin:notifications_notificationdeliverylog_changelist' %}" style="color: #1877f2; font-weight: 600; text-decoration: none;">Logs →</a>
+      </div>
     </div>
+  </div>
+
+  <!-- 5. Recent Admin Activity -->
+  <div class="fb-card">
+    <div class="fb-panel-head">
+      <h3>Recent Admin Activity · हालको गतिविधि</h3>
+      <a href="{% url 'admin:core_auditlog_changelist' %}">Audit Log</a>
+    </div>
+    {% if recent_audits %}
+      <ul class="fb-list">
+        {% for log in recent_audits %}
+          <li>
+            <div>
+              <div class="fb-item-title">{{ log.action }} · {{ log.model_name }}</div>
+              <div class="fb-item-meta">{{ log.object_repr|truncatechars:60 }} · {{ log.user|default:"System" }}</div>
+            </div>
+            <span class="fb-item-meta" style="flex-shrink: 0;">{{ log.timestamp|date:"M d, H:i" }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="fb-empty">No admin activity logged yet.</div>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

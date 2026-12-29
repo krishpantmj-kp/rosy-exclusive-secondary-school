@@ -4,8 +4,7 @@
   <div class="container hero-animate">
     <span class="eyebrow" style="color: #FEF6DC;">Curriculum &amp; Learning</span>
     <h1>Academic Programs</h1>
-    <p>Structured, student-focused education from foundational grades through secondary level at {{ school.school_name
-      }}.</p>
+    <p>Structured, student-focused education from foundational grades through secondary level at {{ school.school_name }}.</p>
   </div>
 </section>
 
@@ -19,53 +18,189 @@
     </div>
     {% if programs %}
     <style>
-      @keyframes academicsSlideLeft {
-        0% { transform: translate3d(0, 0, 0); }
-        100% { transform: translate3d(-50%, 0, 0); }
-      }
-      .academics-strip-track {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        width: max-content;
+      .programs-showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1.25rem;
-        will-change: transform;
-        animation: academicsSlideLeft 28s linear infinite !important;
+        margin-top: 1.25rem;
+      }
+      @media (max-width: 960px) {
+        .programs-showcase-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .programs-showcase-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .program-ux-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: #ffffff;
+        border: 1px solid rgba(27, 50, 120, 0.1);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px -10px rgba(27, 50, 120, 0.14);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 0.28s ease;
+      }
+      .program-ux-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 32px -12px rgba(27, 50, 120, 0.22);
+        border-color: rgba(79, 70, 229, 0.32);
+      }
+      .program-ux-media {
+        position: relative;
+        height: 155px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #1B3278 0%, #3730A3 65%, #4F46E5 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .program-ux-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .program-ux-card:hover .program-ux-media img {
+        transform: scale(1.06);
+      }
+      .program-ux-media::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 0%, rgba(15, 23, 42, 0.32) 100%);
+        z-index: 1;
+        pointer-events: none;
+      }
+      .program-ux-fallback-icon {
+        font-size: 2.75rem;
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
+        z-index: 1;
+      }
+      .program-ux-badge {
+        position: absolute;
+        top: 0.7rem;
+        left: 0.7rem;
+        z-index: 2;
+        padding: 0.22rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #1B3278;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+      }
+      .program-ux-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 1.05rem 1.15rem 0.95rem;
+      }
+      .program-ux-title {
+        margin: 0 0 0.4rem;
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: #1B3278;
+        line-height: 1.3;
+      }
+      .program-ux-summary {
+        margin: 0;
+        font-size: 0.87rem;
+        line-height: 1.5;
+        color: var(--text-muted);
+        flex: 1;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .program-ux-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(27, 50, 120, 0.08);
+      }
+      .program-ux-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.42rem 0.95rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #ffffff;
+        background: #1B3278;
+        text-decoration: none;
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+      .program-ux-btn:hover {
+        background: #4F46E5;
+        transform: translateY(-1px);
+      }
+      .program-ux-btn-arrow {
+        display: inline-block;
+        transition: transform 0.2s ease;
+      }
+      .program-ux-card:hover .program-ux-btn-arrow {
+        transform: translateX(3px);
+      }
+      .program-ux-enroll {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #4F46E5;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .program-ux-enroll:hover {
+        color: #1B3278;
+        text-decoration: underline;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .program-ux-card,
+        .program-ux-media img,
+        .program-ux-btn,
+        .program-ux-btn-arrow {
+          transition: none;
+        }
       }
     </style>
-    <div style="width: 100%; overflow: hidden;">
-      <div class="academics-strip-track">
-        {% for program in programs %}
-          <article class="card" style="flex: 0 0 290px; width: 290px; display: flex; flex-direction: column; justify-content: space-between; margin: 0;">
-            <div>
-              {% if program.image %}
-                <img src="{{ program.image.url }}" alt="{{ program.name }}" class="program-slide-image" decoding="async">
-              {% endif %}
-              <div class="feature-icon mv-icon" style="margin-bottom: 0.75rem;" aria-hidden="true">
+    <div class="programs-showcase-grid">
+      {% for program in programs %}
+        <article class="program-ux-card reveal stagger-{{ forloop.counter }}">
+          <div class="program-ux-media">
+            <span class="program-ux-badge">{{ program.get_level_display }}</span>
+            {% if program.image %}
+              <img src="{{ program.image.url }}" alt="{{ program.name }}" decoding="async">
+            {% else %}
+              <span class="program-ux-fallback-icon" aria-hidden="true">
                 {% if program.level == 'pre_primary' %}🌱{% elif program.level == 'primary' %}📚{% elif program.level == 'lower_secondary' %}🔬{% elif program.level == 'secondary' %}🎓{% else %}🏛️{% endif %}
-              </div>
-              <h3>{{ program.name }}</h3>
-              <p style="font-size:0.9rem; color:var(--text-muted);">{{ program.summary|truncatewords:22 }}</p>
+              </span>
+            {% endif %}
+          </div>
+          <div class="program-ux-body">
+            <h3 class="program-ux-title">{{ program.name }}</h3>
+            <p class="program-ux-summary">{{ program.summary }}</p>
+            <div class="program-ux-footer">
+              <a href="{% url 'program_detail' program.slug %}" class="program-ux-btn">
+                View Details <span class="program-ux-btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="{% url 'admissions' %}" class="program-ux-enroll">Enroll Now</a>
             </div>
-            <a href="{% url 'program_detail' program.slug %}" class="btn btn-outline-navy" style="margin-top:0.75rem;">View Program Details</a>
-          </article>
-        {% endfor %}
-        {% for program in programs %}
-          <article class="card" aria-hidden="true" style="flex: 0 0 290px; width: 290px; display: flex; flex-direction: column; justify-content: space-between; margin: 0;">
-            <div>
-              {% if program.image %}
-                <img src="{{ program.image.url }}" alt="" class="program-slide-image" decoding="async">
-              {% endif %}
-              <div class="feature-icon mv-icon" style="margin-bottom: 0.75rem;">
-                {% if program.level == 'pre_primary' %}🌱{% elif program.level == 'primary' %}📚{% elif program.level == 'lower_secondary' %}🔬{% elif program.level == 'secondary' %}🎓{% else %}🏛️{% endif %}
-              </div>
-              <h3>{{ program.name }}</h3>
-              <p style="font-size:0.9rem; color:var(--text-muted);">{{ program.summary|truncatewords:22 }}</p>
-            </div>
-            <a href="{% url 'program_detail' program.slug %}" class="btn btn-outline-navy" style="margin-top:0.75rem;" tabindex="-1">View Program Details</a>
-          </article>
-        {% endfor %}
-      </div>
+          </div>
+        </article>
+      {% endfor %}
     </div>
     {% else %}
     <div class="card">

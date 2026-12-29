@@ -79,7 +79,7 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" href="{% static 'icons/icon-192x192.png' %}" type="image/png">
   <link rel="apple-touch-icon" href="{% static 'icons/icon-192x192.png' %}">
-  <link rel="stylesheet" href="{% static 'css/main.css' %}?v=20261217-v1">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}?v=20261229-v10">
   {% block extra_head %}{% endblock %}
   <style>
     @media (max-width: 960px) {
@@ -158,7 +158,7 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Top Utility Bar -->
-  <div class="topbar">
+  <div id="rosyTopbar" class="topbar">
     <div class="container topbar-inner">
       <div class="topbar-location">
         <span>{{ school.address }}</span>
@@ -175,6 +175,7 @@
         <button id="openPushSettings" type="button" class="alert-button">
           Alerts
         </button>
+        <button type="button" onclick="document.getElementById('rosyTopbar').style.display='none';" aria-label="Close top bar" title="Close" style="background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); color: #ffffff; width: 24px; height: 24px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 700; line-height: 1; cursor: pointer; padding: 0;">×</button>
       </div>
     </div>
   </div>
@@ -196,16 +197,16 @@
               align-items: center;
               justify-content: center;
               flex-shrink: 0;
-              width: 56px;
-              height: 56px;
+              width: 44px;
+              height: 44px;
               aspect-ratio: 1 / 1;
-              padding: 3px;
+              padding: 2px;
               border-radius: 50%;
             }
             @media (max-width: 640px) {
               .brand-logo-wrap {
-                width: 46px;
-                height: 46px;
+                width: 40px;
+                height: 40px;
               }
             }
             .brand-logo-wrap::before {
@@ -237,7 +238,6 @@
           </span>
         <div>
           <div class="brand-title">{{ school.school_name }}</div>
-          <div class="brand-sub" style="color: #B45309 !important; font-weight: 700; white-space: nowrap; font-size: clamp(0.64rem, 2.2vw, 0.78rem);">Estd. {{ school.established_bs }} • Krishnapur-04, Kanchanpur</div>
         </div>
       </a>
 
@@ -286,6 +286,104 @@
   </main>
 
   <!-- Footer -->
+  <style>
+    @keyframes footerGradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes footerOrbFloatA {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(60px, -24px) scale(1.12); }
+    }
+    @keyframes footerOrbFloatB {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-50px, 22px) scale(1.08); }
+    }
+    .footer.footer-modern {
+      position: relative;
+      overflow: hidden;
+      padding: 2.25rem 0 1.1rem !important;
+      background: linear-gradient(125deg, #0b1437 0%, #16245c 35%, #1e1b4b 68%, #0f172a 100%) !important;
+      background-size: 240% 240% !important;
+      animation: footerGradientFlow 16s ease infinite;
+      border-top: 2px solid rgba(250, 204, 21, 0.35);
+    }
+    .footer.footer-modern::before,
+    .footer.footer-modern::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .footer.footer-modern::before {
+      width: 340px;
+      height: 340px;
+      top: -120px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.38) 0%, transparent 70%);
+      animation: footerOrbFloatA 14s ease-in-out infinite;
+    }
+    .footer.footer-modern::after {
+      width: 300px;
+      height: 300px;
+      bottom: -110px;
+      right: -60px;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.2) 0%, transparent 70%);
+      animation: footerOrbFloatB 18s ease-in-out infinite;
+    }
+    .footer.footer-modern > .container {
+      position: relative;
+      z-index: 1;
+    }
+    .footer.footer-modern .footer-grid {
+      gap: 1.4rem 2rem !important;
+      padding-bottom: 1.35rem !important;
+      margin-bottom: 0 !important;
+    }
+    .footer.footer-modern h3 {
+      margin-top: 0 !important;
+      margin-bottom: 0.65rem !important;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+    }
+    .footer.footer-modern .footer-bottom {
+      margin-top: 0 !important;
+      padding-top: 0.95rem !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+      font-size: 0.82rem;
+    }
+    .footer ul { list-style: none; padding: 0; margin: 0; }
+    .footer ul li { margin-bottom: 0.32rem; }
+    .footer ul li a { display: inline-block; transition: transform 0.22s ease, color 0.22s ease; }
+    .footer ul li a:hover { transform: translateX(5px); color: #FACC15; }
+    .footer-explore-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.25rem 0.9rem; }
+    @media (max-width: 768px) {
+      .footer.footer-modern { padding: 1.75rem 0 1rem !important; }
+      .footer-grid { gap: 1.15rem !important; }
+      .footer-grid > div {
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .footer-grid > div:last-child { border-bottom: none; padding-bottom: 0; }
+      .footer-bottom {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 0.45rem !important;
+        padding-top: 0.85rem !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .footer.footer-modern,
+      .footer.footer-modern::before,
+      .footer.footer-modern::after {
+        animation: none;
+      }
+    }
+  </style>
   <footer class="footer footer-modern">
     <div class="container footer-grid">
       <div class="reveal stagger-1">
@@ -316,28 +414,6 @@
         </ul>
       </div>
       <div class="reveal stagger-2">
-        <style>
-          .footer ul { list-style: none; padding: 0; margin: 0; }
-          .footer ul li { margin-bottom: 0.4rem; }
-          .footer ul li a { display: inline-block; transition: transform 0.22s ease, color 0.22s ease; }
-          .footer ul li a:hover { transform: translateX(5px); color: #FACC15; }
-          .footer-explore-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.35rem 1rem; }
-          @media (max-width: 768px) {
-            .footer-grid { gap: 1.5rem !important; }
-            .footer-grid > div {
-              padding-bottom: 1.25rem;
-              border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            }
-            .footer-grid > div:last-child { border-bottom: none; padding-bottom: 0; }
-            .footer-bottom {
-              flex-direction: column !important;
-              align-items: center !important;
-              text-align: center !important;
-              gap: 0.6rem !important;
-              padding-top: 1.25rem !important;
-            }
-          }
-        </style>
         <h3>Explore</h3>
         <ul class="footer-explore-list">
           <li><a href="{% url 'faculty' %}">Faculty &amp; Staff</a></li>
@@ -397,12 +473,13 @@
   </dialog>
 
   <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">↑</button>
-  <div id="rosyQuickDock" style="position: fixed; right: 1rem; bottom: 5rem; z-index: 998; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem; border-radius: 1.5rem; background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);">
-    <button type="button" onclick="document.getElementById('openPushSettings')?.click()" aria-label="Notifications" title="Notifications" style="display: flex; flex-direction: column; align-items: center; gap: 0.15rem; background: transparent; border: none; color: #ffffff; cursor: pointer; padding: 0.4rem 0.5rem; font-size: 0.65rem; font-weight: 600;">
-      <span style="width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.14); display: inline-flex; align-items: center; justify-content: center; font-size: 1rem;">🔔</span>
-      <span>Alerts</span>
-    </button>
-  </div>
+  {% if school.whatsapp_number %}
+    <a href="https://wa.me/{{ school.whatsapp_number|cut:' '|cut:'+'|cut:'-' }}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" style="position: fixed; right: 1rem; bottom: 5rem; z-index: 998; width: 52px; height: 52px; border-radius: 9999px; background: #25D366; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(37, 211, 102, 0.4); text-decoration: none;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+      </svg>
+    </a>
+  {% endif %}
   <style>
     img {
       -webkit-user-drag: none;
