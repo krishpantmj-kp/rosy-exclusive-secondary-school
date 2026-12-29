@@ -79,6 +79,7 @@ def send_campaign_notifications(self, campaign_id: int):
                 data=payload,
                 vapid_private_key=settings.VAPID_PRIVATE_KEY,
                 vapid_claims={"sub": settings.VAPID_ADMIN_EMAIL},
+                headers={"Urgency": "high"},
                 ttl=86400,
             )
             with transaction.atomic():

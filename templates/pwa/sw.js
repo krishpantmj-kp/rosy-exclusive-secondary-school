@@ -1,5 +1,5 @@
 {% load static %}
-const CACHE_NAME = "rosy-school-v12";
+const CACHE_NAME = "rosy-school-v13";
 const OFFLINE_URL = "/offline/";
 const PRECACHE_URLS = [
   "/",
@@ -65,6 +65,7 @@ self.addEventListener("push", (event) => {
       badge: data.badge || "/static/icons/icon-192x192.png",
       silent: false,
       vibrate: [200, 100, 200],
+      requireInteraction: true,
       tag: "rosy-notice-" + Date.now(),
       renotify: true,
       data: { url: data.url || "/" }
