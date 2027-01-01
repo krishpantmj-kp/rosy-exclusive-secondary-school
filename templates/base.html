@@ -268,7 +268,7 @@
           </li>
           <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
           <li class="nav-install-item"><button id="installAppBtn" class="nav-install-button" type="button">Install App</button></li>
-          <li class="nav-install-item"><button id="navEnableNotifBtn" class="nav-install-button" type="button" onclick="document.querySelector('.nav-links')?.classList.remove('open'); document.getElementById('openPushSettings')?.click();">🔔 Enable Notifications</button></li>
+          <li class="nav-install-item"><button id="navEnableNotifBtn" class="nav-install-button" type="button">🔔 Enable Notifications</button></li>
           <li class="nav-admission"><a href="{% url 'admissions' %}" class="btn nav-admissions-pill">Admissions &rarr;</a></li>
         </ul>
       </nav>
@@ -536,6 +536,6 @@
       if (e.target && e.target.tagName === "IMG") e.preventDefault();
     });
   </script>
-  <script src="{% static 'js/app.js' %}?v=20261229-pwa18" defer></script>
+  <script src="{% static 'js/app.js' %}?v=20270101-pwa19" defer></script>
 </body>
 </html>

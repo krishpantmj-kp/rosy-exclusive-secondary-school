@@ -174,24 +174,34 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (notifErr) {
           console.warn("Confirmation notification skipped:", notifErr);
         }
-        if ("serviceWorker" in navigator && vapidPublicKey) {
+        if ("serviceWorker" in navigator) {
           navigator.serviceWorker.ready
             .then(async (reg) => {
-              let sub = await reg.pushManager.getSubscription();
-              if (!sub) {
-                sub = await reg.pushManager.subscribe({
-                  userVisibleOnly: true,
-                  applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
-                });
+              if (typeof reg.showNotification === "function") {
+                reg.showNotification("Rosy Exclusive Secondary School", {
+                  body: "All school notifications are now allowed!",
+                  icon: "/static/icons/icon-192x192.png",
+                  badge: "/static/icons/icon-192x192.png",
+                  vibrate: [200, 100, 200],
+                }).catch(() => {});
               }
-              await fetch("/api/push/subscribe/", {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                  "X-CSRFToken": document.body.dataset.csrf || "",
-                },
-                body: JSON.stringify(sub.toJSON()),
-              }).catch(() => {});
+              if (vapidPublicKey && "PushManager" in window) {
+                let sub = await reg.pushManager.getSubscription();
+                if (!sub) {
+                  sub = await reg.pushManager.subscribe({
+                    userVisibleOnly: true,
+                    applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
+                  });
+                }
+                await fetch("/api/push/subscribe/", {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": document.body.dataset.csrf || "",
+                  },
+                  body: JSON.stringify(sub.toJSON()),
+                }).catch(() => {});
+              }
             })
             .catch((subErr) => console.warn("Push subscription skipped:", subErr));
         }
@@ -229,6 +239,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (unsubBtn) {
     unsubBtn.addEventListener("click", () => allowAllNotifications(unsubBtn));
+  }
+
+  const navEnableNotifBtn = document.getElementById("navEnableNotifBtn");
+  if (navEnableNotifBtn) {
+    navEnableNotifBtn.addEventListener("click", () => {
+      const navList = document.getElementById("navLinks") || document.querySelector(".nav-links");
+      navList?.classList.remove("open");
+      if (isIOS() && !isStandalone()) {
+        updatePushUI();
+        modal?.classList.add("open");
+        return;
+      }
+      allowAllNotifications(navEnableNotifBtn);
+    });
   }
 });
 
