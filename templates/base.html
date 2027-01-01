@@ -376,15 +376,54 @@
         padding-top: 0.85rem !important;
       }
     }
+    @keyframes footerDriftLR {
+      0% { transform: translateX(-12vw) translateY(0) rotate(-6deg); opacity: 0; }
+      10% { opacity: 0.16; }
+      50% { transform: translateX(52vw) translateY(-10px) rotate(6deg); opacity: 0.16; }
+      90% { opacity: 0.16; }
+      100% { transform: translateX(112vw) translateY(4px) rotate(-4deg); opacity: 0; }
+    }
+    .footer-school-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .footer-float-item {
+      position: absolute;
+      left: 0;
+      font-size: 1.85rem;
+      line-height: 1;
+      opacity: 0;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.35));
+      animation: footerDriftLR 22s linear infinite;
+      will-change: transform, opacity;
+    }
+    .footer-float-item.f1 { top: 14%; animation-duration: 24s; animation-delay: 0s; font-size: 1.9rem; }
+    .footer-float-item.f2 { top: 44%; animation-duration: 28s; animation-delay: -6s; font-size: 1.65rem; }
+    .footer-float-item.f3 { top: 72%; animation-duration: 22s; animation-delay: -11s; font-size: 2rem; }
+    .footer-float-item.f4 { top: 26%; animation-duration: 26s; animation-delay: -15s; font-size: 1.7rem; }
+    .footer-float-item.f5 { top: 58%; animation-duration: 25s; animation-delay: -19s; font-size: 1.85rem; }
+    .footer-float-item.f6 { top: 82%; animation-duration: 30s; animation-delay: -3s; font-size: 1.6rem; }
     @media (prefers-reduced-motion: reduce) {
       .footer.footer-modern,
       .footer.footer-modern::before,
-      .footer.footer-modern::after {
+      .footer.footer-modern::after,
+      .footer-float-item {
         animation: none;
       }
     }
   </style>
   <footer class="footer footer-modern">
+    <div class="footer-school-bg" aria-hidden="true">
+      <span class="footer-float-item f1">📚</span>
+      <span class="footer-float-item f2">✏️</span>
+      <span class="footer-float-item f3">📖</span>
+      <span class="footer-float-item f4">🖍️</span>
+      <span class="footer-float-item f5">📘</span>
+      <span class="footer-float-item f6">✏️</span>
+    </div>
     <div class="container footer-grid">
       <div class="reveal stagger-1">
         <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem;">
