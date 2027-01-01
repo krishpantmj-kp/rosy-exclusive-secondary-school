@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import logging
 from celery import shared_task
@@ -61,15 +62,7 @@ def send_campaign_notifications(self, campaign_id: int):
     sent_count = 0
     failed_count = 0
 
-    for sub in subs:
-        log, _ = NotificationDeliveryLog.objects.get_or_create(
-            campaign=campaign,
-            subscription=sub,
-            defaults={"status": "failed", "attempt_count": 0},
-        )
-        if log.status == "sent":
-            continue
-
+    def _send_one(sub):
         try:
             webpush(
                 subscription_info={
@@ -81,7 +74,32 @@ def send_campaign_notifications(self, campaign_id: int):
                 vapid_claims={"sub": settings.VAPID_ADMIN_EMAIL},
                 headers={"Urgency": "high"},
                 ttl=86400,
+                timeout=8,
             )
+            return sub, True, 201, ""
+        except WebPushException as exc:
+            status_code = exc.response.status_code if exc.response is not None else None
+            return sub, False, status_code, str(exc)[:500]
+        except Exception as exc:
+            return sub, False, None, str(exc)[:500]
+
+    results = []
+    if subs:
+        with ThreadPoolExecutor(max_workers=min(10, len(subs))) as pool:
+            futures = [pool.submit(_send_one, sub) for sub in subs]
+            for fut in as_completed(futures):
+                results.append(fut.result())
+
+    for sub, ok, status_code, err_msg in results:
+        log, _ = NotificationDeliveryLog.objects.get_or_create(
+            campaign=campaign,
+            subscription=sub,
+            defaults={"status": "failed", "attempt_count": 0},
+        )
+        if log.status == "sent":
+            continue
+
+        if ok:
             with transaction.atomic():
                 log.status = "sent"
                 log.http_status = 201
@@ -92,13 +110,11 @@ def send_campaign_notifications(self, campaign_id: int):
                     sub.failure_count = 0
                     sub.save(update_fields=["failure_count"])
             sent_count += 1
-
-        except WebPushException as exc:
-            status_code = exc.response.status_code if exc.response is not None else None
+        else:
             with transaction.atomic():
                 log.attempt_count += 1
                 log.http_status = status_code
-                log.error_message = str(exc)[:500]
+                log.error_message = err_msg
                 if status_code in (404, 410):
                     log.status = "expired"
                     sub.is_active = False

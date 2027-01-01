@@ -35,13 +35,7 @@ class NoticeAdmin(ModelAdmin):
             body=(obj.summary or "New notice published on Rosy Exclusive Secondary School.")[:240],
             url=f"/notices/{obj.slug}/" if obj.slug else "/notices/",
         )
-        transaction.on_commit(
-            lambda cid=campaign.id: threading.Thread(
-                target=send_campaign_notifications,
-                args=(cid,),
-                daemon=True,
-            ).start()
-        )
+        transaction.on_commit(lambda cid=campaign.id: send_campaign_notifications(cid))
 
     def save_model(self, request, obj, form, change):
         was_published = False
